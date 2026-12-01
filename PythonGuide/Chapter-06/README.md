@@ -104,6 +104,7 @@ Chapter 06에서 배운 반복문과 조건문을 활용하여 다양한 문제�
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JSeong2024/oneul/main/.github/assets/logo_ONEUL_01.png"
-       width="90" alt="ONEUL">
+  <picture>
+      <img src="https://github.com/JSeong2024/oneul/blob/main/.github/assets/logo_ONEUL_01.png" width="90" alt="ONEUL">
+  </picture>
 </p>
