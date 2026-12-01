@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="banner_PythonGuide.png" width="100%" alt="Python Guide Banner">
+  <picture>
+    <img src="banner_PythonGuide.png" width="100%" alt="Python Guide Banner">
+  </picture>
 </p>
 
 <div align="center">
@@ -10,8 +12,12 @@ Python의 기본 문법부터 프로그램 설계와 실전 응용까지 단계�
 개념 설명과 예제를 통해 학습한 내용을 이해하고, 연습문제와 프로젝트를 통해 직접 활용해 볼 수 있습니다.
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Basic%20%7C%20Intermediate%20%7C%20Applied-0F766E?style=flat-square" alt="Basic, Intermediate, Applied">
+  <picture>
+    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  </picture>
+  <picture>
+    <img src="https://img.shields.io/badge/Basic%20%7C%20Intermediate%20%7C%20Applied-0F766E?style=flat-square" alt="Basic, Intermediate, Applied">
+  </picture>
 </p>
 
 [학습과정](#contents) · [학습 자료](#learning-materials) · [프로젝트 구성](#mini-project) · [시작하기](#getting-started)
@@ -377,6 +383,7 @@ Hello, Python!
 </p>
 
 <p align="center">
-  <img src="../.github/assets/logo_ONEUL_01.png"
-       width="90" alt="ONEUL">
+  <picture>
+      <img src="../.github/assets/logo_ONEUL_01.png" width="90" alt="ONEUL">
+  </picture>
 </p>
