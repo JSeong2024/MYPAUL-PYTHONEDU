@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <img src="banner_PythonGuide.png" width="100%" alt="Python Guide Banner">
+    <img src="./banner_PythonGuide.png" width="100%" alt="Python Guide Banner">
   </picture>
 </p>
 
