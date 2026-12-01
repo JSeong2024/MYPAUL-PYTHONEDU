@@ -384,6 +384,6 @@ Hello, Python!
 
 <p align="center">
   <picture>
-      <img src="../.github/assets/logo_ONEUL_01.png" width="90" alt="ONEUL">
+      <img src="https://github.com/JSeong2024/oneul/blob/main/.github/assets/logo_ONEUL_01.png" width="90" alt="ONEUL">
   </picture>
 </p>
