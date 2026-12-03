@@ -1,6 +1,6 @@
-# Chapter 02. Variables, Data Types & Operators
+# Chapter 02. Variables & Operators
 
-**변수, 자료형과 연산자**
+**변수와 연산자**
 
 프로그램에서는 숫자를 계산하거나 문장을 다루고, 계산한 결과를 나중에 다시 사용하기도 합니다. 이러한 작업을 하려면 값을 구분할 이름과 값을 계산하는 방법이 필요합니다.
 
