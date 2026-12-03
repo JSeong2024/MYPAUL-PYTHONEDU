@@ -13,7 +13,7 @@
     <tr><th align="center">Section</th><th align="center">주요 내용</th></tr>
   </thead>
   <tbody>
-    <tr><td align="left"><a href="./2.1.Variables-and-Assignment.md">2.1. Variables &amp; Assignment</a></td><td align="left">값에 이름 붙이기, 변수 이름 짓기, 여러 값 출력하기</td></tr>
+    <tr><td align="left"><a href="./2.1.Variables-and-Assignment.md">2.1. Variables</a></td><td align="left">값에 이름 붙이기, 변수 이름 짓기, 여러 값 출력하기</td></tr>
     <tr><td align="left"><a href="./2.2.Data-Types.md">2.2. Data Types</a></td><td align="left">숫자·문자열·불리언과 <code>type()</code>으로 자료형 확인하기</td></tr>
     <tr><td align="left"><a href="./2.3.Arithmetic-Operators.md">2.3. Arithmetic Operators</a></td><td align="left">기본 계산, 나눗셈·몫·나머지, 계산 순서</td></tr>
     <tr><td align="left"><a href="./2.4.Comparison-and-Logical-Operators.md">2.4. Comparison &amp; Logical Operators</a></td><td align="left">두 값 비교하기와 여러 조건 판단하기</td></tr>
