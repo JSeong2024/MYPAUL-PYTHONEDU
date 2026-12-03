@@ -48,7 +48,7 @@ Python의 기본 문법부터 프로그램 설계와 실전 응용까지 단계�
     </tr>
     <tr>
       <td align="center"><a href="./Chapter-02">02</a></td>
-      <td align="center"><strong>Variables, Data Types &amp; Operators</strong></td>
+      <td align="center"><strong>Variables &amp; Operators</strong></td>
       <td align="center">변수, 자료형, 산술·비교·논리 연산자</td>
     </tr>
     <tr>
