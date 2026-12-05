@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/56dc1d99-3cdb-4d6e-b5ea-787bacae4aba" alt="Python Intermediate" width="100%">
+  <picture>
+    <img src="https://github.com/user-attachments/assets/56dc1d99-3cdb-4d6e-b5ea-787bacae4aba" alt="Python Intermediate" width="100%">
+  </picture>
 </p>
 
 <h1 align="center">Python Intermediate</h1>
@@ -7,9 +9,15 @@
 <p align="center"><strong>2026년 2학기 · Python 중급과정</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/VS_Code-007ACC?style=flat&amp;logo=visualstudiocode&amp;logoColor=white" alt="VS Code">
-  <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=flat&amp;logo=googlecolab&amp;logoColor=white" alt="Google Colab">
+  <picture>
+    <img src="https://img.shields.io/badge/Python-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python">
+  </picture>
+  <picture>
+    <img src="https://img.shields.io/badge/VS_Code-007ACC?style=flat&amp;logo=visualstudiocode&amp;logoColor=white" alt="VS Code">
+  </picture>
+  <picture>
+    <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=flat&amp;logo=googlecolab&amp;logoColor=white" alt="Google Colab">
+  </picture>
 </p>
 
 <p align="center">
