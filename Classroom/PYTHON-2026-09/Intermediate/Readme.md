@@ -17,7 +17,6 @@
 </p>
 
 <p align="center">
-  <strong>중급과정</strong> ·
   <a href="./Lecture"><strong>강의자료</strong></a> ·
   <a href="./Project"><strong>프로젝트</strong></a> ·
   <a href="#-수업-일정">수업 일정</a> ·
@@ -95,8 +94,6 @@ Python의 핵심 개념을 바탕으로 데이터 처리, 자료구조와 알고
     </tr>
   </tbody>
 </table>
-
-예제 코드와 실습 자료는 해당 주차의 강의자료에서 확인하세요.
 
 ## 진행 중인 프로젝트
 
@@ -191,7 +188,7 @@ Python의 핵심 개념을 바탕으로 데이터 처리, 자료구조와 알고
   </tbody>
 </table>
 
-수업 일정은 변경될 수 있습니다. 최신 일정은 MYPAUL Classroom에서 확인하세요.
+수업 일정은 변경될 수 있습니다.
 
 ## 💻 MYPAUL Classroom
 
