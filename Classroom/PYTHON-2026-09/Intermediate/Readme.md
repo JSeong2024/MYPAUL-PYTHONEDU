@@ -95,7 +95,7 @@ Python의 핵심 개념을 바탕으로 데이터 처리, 자료구조와 알고
   </tbody>
 </table>
 
-## 진행 중인 프로젝트
+## 프로젝트
 
 **[Mini Project — File Manager](./Project/File-Manager)** · Week 09–12
 
