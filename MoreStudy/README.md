@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="./banner_MoreStudy.png" width="80%" alt="MoreStudy Banner">
+  <picture>
+    <img src="./banner_MoreStudy.png" width="80%" alt="MoreStudy Banner">
+  </picture>
 </p>
 
 <p align="center">
