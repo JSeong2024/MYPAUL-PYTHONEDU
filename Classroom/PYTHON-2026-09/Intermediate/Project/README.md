@@ -29,7 +29,7 @@
   </tbody>
 </table>
 
-과제별 요구사항과 제출 기한은 [과제 페이지](./File-Manager/Assignments)에서 확인하세요.
+과제별 요구사항과 제출 기한은 [과제 페이지](./File-Manager/Assignments)에서 확인해 주세요.
 
 ---
 

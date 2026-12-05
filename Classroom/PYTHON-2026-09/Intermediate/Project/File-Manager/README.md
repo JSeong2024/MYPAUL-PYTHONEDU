@@ -12,21 +12,21 @@
   <strong>프로젝트 안내</strong> ·
   <a href="./Assignments">과제</a> ·
   <a href="./Resources">학습자료</a> ·
-  <a href="./Submissions">제출물</a> ·
-  <a href="./Showcase">결과물</a>
+  <a href="./Submissions">제출 내역</a> ·
+  <a href="./Showcase">완성작</a>
 </p>
 
 ---
 
-**진행 기간**  2026.12.05. ~ 2027.01.09. (Week 09–12)
+**진행 기간** · 2026.12.05. ~ 2027.01.09. (Week 09–12)
 
-Python과 Tkinter로 폴더 안의 파일을 찾아 검색하고, 메모와 카테고리로 정리하는 프로그램을 제작합니다. 사용자가 지정한 규칙에 따라 파일을 자동 분류하며, 원본 파일은 기존 위치에 그대로 둡니다.
+Python과 Tkinter로 선택한 폴더의 파일을 검색하고, 메모와 카테고리로 정리하는 프로그램을 제작합니다. 사용자가 지정한 규칙에 따라 파일을 자동 분류하며, 원본 파일은 기존 위치에 그대로 둡니다.
 
 ## 시작하기
 
-1. [Project Guide](../../Lecture/Week-09/Project_Guide.md)에서 구현 범위와 기능별 요구사항을 확인하세요.
-2. Windows의 로컬 Python 환경에서 터미널을 열고 `python -m tkinter`를 실행하세요. 테스트 창이 열리면 Tkinter를 사용할 수 있습니다.
-3. [과제](./Assignments)에서 진행할 작업과 제출 기한을 확인하세요. 구현에 필요한 참고 자료는 [학습자료](./Resources)에서 볼 수 있습니다.
+1. [Project Guide](../../Lecture/Week-09/Project_Guide.md)에서 구현 범위와 기능별 요구사항을 확인해 주세요.
+2. Windows의 로컬 Python 환경에서 터미널을 열고 `python -m tkinter`를 실행해 주세요. 테스트 창이 열리면 Tkinter를 사용할 수 있습니다.
+3. [과제](./Assignments)에서 진행할 작업과 제출 기한을 확인해 주세요. 구현에 필요한 참고 자료는 [학습자료](./Resources)에서 볼 수 있습니다.
 
 <p align="center">
   <a href="../../Lecture/Week-09/poster_mini_project.png">

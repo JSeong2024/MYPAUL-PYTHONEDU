@@ -12,8 +12,8 @@
   <a href="..">프로젝트 안내</a> ·
   <a href="../Assignments">과제</a> ·
   <strong>학습자료</strong> ·
-  <a href="../Submissions">제출물</a> ·
-  <a href="../Showcase">결과물</a>
+  <a href="../Submissions">제출 내역</a> ·
+  <a href="../Showcase">완성작</a>
 </p>
 
 ---
