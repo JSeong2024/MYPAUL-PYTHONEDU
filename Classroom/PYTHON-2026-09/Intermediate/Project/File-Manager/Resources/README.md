@@ -20,11 +20,28 @@
 
 ## 기본 학습자료
 
-| 자료 | 학습 내용 |
-| --- | --- |
-| [Automation Programs](../../../Lecture/Week-09/Automation_Programs.md) | 자료구조, 데이터 처리, 파일 입출력, 예외 처리 |
-| [Tkinter Guide](../../../Lecture/Week-09/Tkinter_Guide.md) | 기본 위젯, 화면 배치, 이벤트 처리 |
-| [Project Guide](../../../Lecture/Week-09/Project_Guide.md) | 프로그램 사양과 기능별 구현 요구사항 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">자료</th>
+      <th align="center">학습 내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><a href="../../../Lecture/Week-09/Automation_Programs.md">Automation Programs</a></td>
+      <td align="center">자료구조, 데이터 처리, 파일 입출력, 예외 처리</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="../../../Lecture/Week-09/Tkinter_Guide.md">Tkinter Guide</a></td>
+      <td align="center">기본 위젯, 화면 배치, 이벤트 처리</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="../../../Lecture/Week-09/Project_Guide.md">Project Guide</a></td>
+      <td align="center">프로그램 사양과 기능별 구현 요구사항</td>
+    </tr>
+  </tbody>
+</table>
 
 Python 문법은 [Python Guide](../../../../../../PythonGuide)에서 찾아볼 수 있습니다.
 

@@ -12,9 +12,22 @@
 
 ## 프로젝트 목록
 
-| 프로젝트 | 진행 기간 | 주요 내용 |
-| --- | --- | --- |
-| [Mini Project — File Manager](./File-Manager) | 2026.12.05. ~ 2027.01.09. (Week 09–12) | Python과 Tkinter를 활용한 파일 관리 프로그램 제작 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">프로젝트</th>
+      <th align="center">진행 기간</th>
+      <th align="center">주요 내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><a href="./File-Manager">Mini Project — File Manager</a></td>
+      <td align="center">2026.12.05. ~ 2027.01.09. (Week 09–12)</td>
+      <td align="center">Python과 Tkinter를 활용한 파일 관리 프로그램 제작</td>
+    </tr>
+  </tbody>
+</table>
 
 과제별 요구사항과 제출 기한은 [과제 페이지](./File-Manager/Assignments)에서 확인하세요.
 
