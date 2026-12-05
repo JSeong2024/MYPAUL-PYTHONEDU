@@ -21,7 +21,9 @@
 </p>
 
 <p align="center">
+  <strong>중급과정</strong> ·
   <a href="./Lecture"><strong>강의자료</strong></a> ·
+  <a href="./Project"><strong>프로젝트</strong></a> ·
   <a href="#-수업-일정">수업 일정</a> ·
   <a href="../../../MoreStudy">추가 학습 자료</a> ·
   <a href="../Basic">기초과정</a> ·
@@ -99,6 +101,12 @@ Python의 핵심 개념을 바탕으로 데이터 처리, 자료구조와 알고
 </table>
 
 예제 코드와 실습 자료는 해당 주차의 강의자료에서 확인하세요.
+
+## 진행 중인 프로젝트
+
+**[Mini Project — File Manager](./Project/File-Manager)** · Week 09–12
+
+[과제](./Project/File-Manager/Assignments) · [학습자료](./Project/File-Manager/Resources) · [제출물](./Project/File-Manager/Submissions) · [결과물](./Project/File-Manager/Showcase)
 
 ## 📅 수업 일정
 
@@ -202,6 +210,15 @@ Windows용 학습 런처에서 강의자료, 수업 일정, 공지사항을 한�
   <a href="../">2026년 2학기 강의실</a> ·
   <a href="../Basic">Python Basic</a> ·
   <a href="../../../ABOUT.md">교육 안내</a>
+</p>
+
+<p align="center">
+  <sub>© 2026 Choi Jae-Seong · ONEUL</sub>
+  <br>
+  <sub>
+    Educational Content ·
+    <a href="../../../LICENSE-CONTENT.md">CC BY-NC 4.0</a>
+  </sub>
 </p>
 
 <p align="center">
