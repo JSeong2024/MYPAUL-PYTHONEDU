@@ -4,10 +4,6 @@
   </picture>
 </p>
 
-<h1 align="center">Python Intermediate</h1>
-
-<p align="center"><strong>2026년 2학기 · Python 중급과정</strong></p>
-
 <p align="center">
   <picture>
     <img src="https://img.shields.io/badge/Python-3776AB?style=flat&amp;logo=python&amp;logoColor=white" alt="Python">
