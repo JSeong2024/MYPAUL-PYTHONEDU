@@ -1,4 +1,4 @@
-<p align="center"><strong>PYTHON INTERMEDIATE &nbsp;·&nbsp; 보충 학습자료 02</strong></p>
+<p align="center"><strong>학습자료 02</strong></p>
 <h1 align="center">요청 집계 보고서 만들기</h1>
 <p align="center"><a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager">프로젝트 안내</a> &nbsp;·&nbsp; <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager/Resources">학습자료 목록</a> &nbsp;·&nbsp; <a href="../../Assignments/01-Repeat-Report/README.md">과제 01 →</a></p>
 
