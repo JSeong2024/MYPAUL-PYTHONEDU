@@ -91,6 +91,6 @@ copy: 1건
 
 ---
 
-<p align="center"><a href="../../Assignments/01-Repeat-Report/README.md">다음 실습 · 반복된 요청만 기록하기 →</a></p>
+<p align="center"><a href="../../Assignments/01-Repeat-Report/README.md">반복된 요청만 기록하기 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
