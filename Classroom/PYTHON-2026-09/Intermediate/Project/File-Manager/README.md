@@ -28,8 +28,8 @@ Python과 Tkinter로 선택한 폴더의 파일을 검색하고, 메모와 카�
 <table>
   <thead>
     <tr>
-      <th align="left"><a href="./Assignments">Assignments · 과제</a></th>
-      <th align="left"><a href="./Resources">Resources · 학습자료</a></th>
+      <th align="left"><a href="./Assignments">과제</a></th>
+      <th align="left"><a href="./Resources">학습자료</a></th>
     </tr>
   </thead>
   <tbody>
