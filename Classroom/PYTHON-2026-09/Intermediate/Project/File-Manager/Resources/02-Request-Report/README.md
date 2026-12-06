@@ -73,15 +73,21 @@ copy: 1건
 
 ## 인코딩
 
-UTF-8 파일에는 맨 앞에 인코딩을 알려 주는 서명(BOM)이 붙기도 합니다.
+**읽을 때도 `utf-8`을 써도 될까요?** 네. BOM은 UTF-8 파일의 맨 앞에 붙을 수 있는 서명입니다. BOM이 없는 파일은 `utf-8`과 `utf-8-sig` 중 어느 쪽으로 읽어도 같은 문자열을 얻습니다. 첫 줄에 `Print`가 적힌 파일을 비교해 보세요.
 
 <table align="center">
-<thead><tr><th>이 실습에서</th><th>인코딩</th><th>동작</th></tr></thead>
-<tbody><tr><td>입력 읽기</td><td><code>utf-8-sig</code></td><td>맨 앞에 BOM이 있으면 건너뛰고, 없으면 그대로 읽습니다.</td></tr>
-<tr><td>보고서 쓰기</td><td><code>utf-8</code></td><td>BOM 없이 UTF-8 텍스트를 저장합니다.</td></tr></tbody>
+  <thead>
+    <tr><th align="center">입력 파일</th><th align="center"><code>utf-8</code>로 읽기</th><th align="center"><code>utf-8-sig</code>로 읽기</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">BOM 없음</td><td align="center"><code>Print</code></td><td align="center"><code>Print</code></td></tr>
+    <tr><td align="center">BOM 있음</td><td align="center"><code>Print</code> 앞에 보이지 않는 문자 하나가 남음</td><td align="center"><code>Print</code></td></tr>
+  </tbody>
 </table>
 
-BOM이 있는 파일을 일반 `utf-8`로 읽으면 첫 요청 앞에 보이지 않는 문자가 남습니다. `strip()`으로도 이 문자가 지워지지 않아 첫 번째 `Print`가 뒤의 `PRINT`와 따로 집계될 수 있습니다. 쓰기에 `utf-8-sig`를 지정하면 새 파일 앞에 BOM이 들어갑니다.
+**이번 실습에서는 `requests.txt`를 `utf-8-sig`로 읽습니다.** BOM을 일반 `utf-8`로 읽으면 첫 줄 앞에 문자 하나(`\ufeff`)가 남습니다. 수업에서 사용한 `strip().lower()`도 이 문자를 지우지 않으므로, 첫 줄의 `Print`와 뒤의 `PRINT`가 서로 다른 키로 집계될 수 있습니다. `utf-8-sig`로 읽으면 두 요청 모두 `print`로 집계됩니다.
+
+**새 보고서는 `utf-8`로 씁니다.** 이렇게 만든 `report.txt`에는 BOM이 없으므로 나중에 두 방식 중 어느 쪽으로 읽어도 결과가 같습니다. 쓰기에 `utf-8-sig`를 지정하면 새 파일 앞에 BOM이 붙습니다.
 
 ---
 
