@@ -1,6 +1,12 @@
-<h1 align="center">Mini Project — File Manager</h1>
-
-<p align="center"><strong>2026년 2학기 · Python Intermediate</strong></p>
+<p align="center">
+  <picture>
+    <img src="https://github.com/user-attachments/assets/9d0b1e88-2200-4b9c-a35e-923235529d7d" width="100%" alt="Project Banner">
+  </picture>
+  <br>
+  <picture>
+    <img src="https://github.com/user-attachments/assets/92a5d9a9-ba5f-47a9-b394-f9ea413fb9ad" width="30%" alt="Project">
+  </picture>
+</p>
 
 <p align="center">
   <a href="../..">중급과정</a> ·
