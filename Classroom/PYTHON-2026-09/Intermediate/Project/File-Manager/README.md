@@ -29,9 +29,9 @@ Python과 Tkinter로 선택한 폴더의 파일을 검색하고, 메모와 카�
 3. [과제](./Assignments)에서 진행할 작업과 제출 기한을 확인해 주세요. 구현에 필요한 참고 자료는 [학습자료](./Resources)에서 볼 수 있습니다.
 
 <p align="center">
-  <a href="../../Lecture/Week-09/poster_mini_project.png">
+  <picture>
     <img src="../../Lecture/Week-09/poster_mini_project.png" width="65%" alt="File Manager 프로젝트 포스터">
-  </a>
+  </picture>
 </p>
 
 ---
