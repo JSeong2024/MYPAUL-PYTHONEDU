@@ -12,7 +12,7 @@
   <a href="..">← 프로젝트 목록</a>
 </p>
 
-<h2 align="center">Mini Project — File Manager</h2>
+---
 
 **진행 기간** · 2026.12.05. ~ 2027.01.09. (Week 09–12)
 
