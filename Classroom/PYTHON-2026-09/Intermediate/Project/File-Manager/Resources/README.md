@@ -47,7 +47,7 @@ Python 문법은 [Python Guide](../../../../../../PythonGuide)에서 찾아볼 �
 
 ## 추가 학습자료
 
-아직 등록된 추가 자료가 없습니다.
+[보충 학습자료 02 · 요청 집계 보고서 만들기](./02-Request-Report/README.md)
 
 ---
 
