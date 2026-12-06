@@ -1,6 +1,6 @@
 <p align="center"><strong>PYTHON INTERMEDIATE &nbsp;·&nbsp; 과제 01</strong></p>
 <h1 align="center">반복된 요청만 기록하기</h1>
-<p align="center"><a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager">프로젝트 안내</a> &nbsp;·&nbsp; <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager/Assignments">과제 목록</a> &nbsp;·&nbsp; <a href="../../Resources/02-Request-Report/README.md">← 보충 학습자료 02</a></p>
+<p align="center"><a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager">프로젝트 안내</a> &nbsp;·&nbsp; <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager/Assignments">과제 목록</a> &nbsp;·&nbsp; <a href="../../Resources/02-Request-Report/README.md">학습자료 02</a></p>
 
 ---
 
@@ -70,6 +70,6 @@ write_repeat_report(counts)
 
 ---
 
-<p align="center"><a href="../../Resources/02-Request-Report/README.md">← 보충 학습자료로 돌아가기</a></p>
+<p align="center"><a href="../../Resources/02-Request-Report/README.md">← 돌아가기</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
