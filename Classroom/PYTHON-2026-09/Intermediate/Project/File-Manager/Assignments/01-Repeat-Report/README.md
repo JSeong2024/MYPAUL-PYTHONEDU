@@ -54,7 +54,7 @@ write_repeat_report(counts)
 ```
 
 <details>
-<summary>[힌트] 안내 문구는 언제 써야 할까요?</summary>
+<summary>[힌트] 안내 문구는 언제 써야 할까?</summary>
 
 반복문에 들어가기 전에 기록한 항목 수를 0으로 두세요. 보고서에 요청을 쓸 때만 1을 더하면, 반복이 끝난 뒤 안내 문구가 필요한지 판단할 수 있습니다.
 
