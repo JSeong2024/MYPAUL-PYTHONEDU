@@ -25,17 +25,17 @@ Python과 Tkinter로 선택한 폴더의 파일을 검색하고, 메모와 카�
 
 ## 프로젝트 자료
 
-<table>
+<table align="center">
   <thead>
     <tr>
-      <th align="left"><a href="./Assignments">과제</a></th>
-      <th align="left"><a href="./Resources">학습자료</a></th>
+      <th align="center"><a href="./Assignments">과제</a></th>
+      <th align="center"><a href="./Resources">학습자료</a></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>과제별 요구사항, 제출 방법 및 기한</td>
-      <td>실습 예제와 구현에 필요한 참고 자료</td>
+      <td align="center">과제별 요구사항, 제출 방법 및 기한</td>
+      <td align="center">실습 예제와 구현에 필요한 참고 자료</td>
     </tr>
   </tbody>
 </table>
