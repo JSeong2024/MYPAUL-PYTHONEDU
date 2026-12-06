@@ -13,7 +13,7 @@
 
 ## 과제 목록
 
-[과제 01 · 반복된 요청만 기록하기](./01-Repeat-Report/README.md)
+[과제 01. 반복된 요청만 기록하기](./01-Repeat-Report/README.md)
 
 ## 제출 안내
 
