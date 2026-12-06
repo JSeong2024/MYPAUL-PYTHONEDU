@@ -1,6 +1,8 @@
-<h1 align="center">Assignments</h1>
-
-<p align="center"><strong>Mini Project — File Manager</strong></p>
+<p align="center">
+  <pictrue>
+    <img src="https://github.com/user-attachments/assets/ff924643-192e-4c5d-8d78-d0d66092d5ad" width="100%" alt="image"/>
+  </pictrue>
+</p>
 
 <p align="center">
   <a href="../../..">중급과정</a> ·
