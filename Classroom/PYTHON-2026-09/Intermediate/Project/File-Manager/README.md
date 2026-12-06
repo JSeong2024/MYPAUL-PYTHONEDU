@@ -9,18 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="../..">중급과정</a> ·
-  <a href="../../Lecture">강의자료</a> ·
-  <a href="../../Project">프로젝트 목록</a>
+  <a href="..">← 프로젝트 목록</a>
 </p>
 
-<p align="center">
-  <strong>프로젝트 안내</strong> ·
-  <a href="./Assignments">과제</a> ·
-  <a href="./Resources">학습자료</a> ·
-  <a href="./Submissions">제출 내역</a> ·
-  <a href="./Showcase">완성작</a>
-</p>
+<h2 align="center">Mini Project — File Manager</h2>
 
 ---
 
@@ -32,7 +24,25 @@ Python과 Tkinter로 선택한 폴더의 파일을 검색하고, 메모와 카�
 
 1. [Project Guide](../../Lecture/Week-09/Project_Guide.md)에서 구현 범위와 기능별 요구사항을 확인해 주세요.
 2. Windows의 로컬 Python 환경에서 터미널을 열고 `python -m tkinter`를 실행해 주세요. 테스트 창이 열리면 Tkinter를 사용할 수 있습니다.
-3. [과제](./Assignments)에서 진행할 작업과 제출 기한을 확인해 주세요. 구현에 필요한 참고 자료는 [학습자료](./Resources)에서 볼 수 있습니다.
+
+## 프로젝트 자료
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><a href="./Assignments">Assignments · 과제</a></th>
+      <th align="left"><a href="./Resources">Resources · 학습자료</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>과제별 요구사항, 제출 방법 및 기한</td>
+      <td>실습 예제와 구현에 필요한 참고 자료</td>
+    </tr>
+  </tbody>
+</table>
+
+[제출 내역](./Submissions) · [완성작](./Showcase)
 
 <p align="center">
   <picture>

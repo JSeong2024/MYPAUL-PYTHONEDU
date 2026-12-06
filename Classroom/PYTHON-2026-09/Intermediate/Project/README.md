@@ -3,9 +3,7 @@
 <p align="center"><strong>2026년 2학기 · Python Intermediate</strong></p>
 
 <p align="center">
-  <a href="..">중급과정</a> ·
-  <a href="../Lecture">강의자료</a> ·
-  <strong>프로젝트</strong>
+  <a href="..">← 중급과정</a>
 </p>
 
 ---
@@ -28,8 +26,6 @@
     </tr>
   </tbody>
 </table>
-
-과제별 요구사항과 제출 기한은 [과제 페이지](./File-Manager/Assignments)에서 확인해 주세요.
 
 ---
 

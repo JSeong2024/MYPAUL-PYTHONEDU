@@ -1,11 +1,10 @@
 <p align="center"><strong>학습자료 02</strong></p>
 <h1 align="center">요청 집계 보고서 만들기</h1>
-<p align="center"><a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager">프로젝트 안내</a> &nbsp;·&nbsp; <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager/Resources">학습자료 목록</a> &nbsp;·&nbsp; <a href="../../Assignments/01-Repeat-Report/README.md">과제 01 →</a></p>
+<p align="center">
+  <a href="..">← 학습자료 목록</a>
+</p>
 
 ---
-
-[입력 준비](#input)　·　[보고서 작성](#write)　·　[인코딩](#encoding)
-
 9주차에는 요청 이름과 건수를 딕셔너리에 모았습니다. 이번에는 마지막 줄의 `print(counts)` 자리에 파일 쓰기 코드를 넣어, 프로그램을 종료한 뒤에도 다시 열어 볼 수 있는 보고서를 만듭니다.
 
 <a id="input"></a>
@@ -91,6 +90,6 @@ copy: 1건
 
 ---
 
-<p align="center"><a href="../../Assignments/01-Repeat-Report/README.md">과제 01 →</a></p>
+<p align="center"><a href="../../Assignments/01-Repeat-Report/README.md">과제 01 · 반복된 요청만 기록하기 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>

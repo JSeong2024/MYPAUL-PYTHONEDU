@@ -3,17 +3,7 @@
 <p align="center"><strong>Mini Project — File Manager</strong></p>
 
 <p align="center">
-  <a href="../../..">중급과정</a> ·
-  <a href="../../../Lecture">강의자료</a> ·
-  <a href="../../../Project">프로젝트 목록</a>
-</p>
-
-<p align="center">
-  <a href="..">프로젝트 안내</a> ·
-  <a href="../Assignments">과제</a> ·
-  <a href="../Resources">학습자료</a> ·
-  <a href="../Submissions">제출 내역</a> ·
-  <strong>완성작</strong>
+  <a href="..">← 프로젝트 안내</a>
 </p>
 
 ---
