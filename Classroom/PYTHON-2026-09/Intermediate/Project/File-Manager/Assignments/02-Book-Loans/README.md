@@ -46,6 +46,6 @@
 
 ---
 
-<p align="center"><a href="../../Resources/03-Participant-Records/README.md">← 학습자료 03 · 같은 이름의 참가자 구분하기</a> &nbsp;·&nbsp; <a href="../">과제 목록</a></p>
+<p align="center"><a href="../../Resources/03-Participant-Records/README.md">학습자료 03</a> &nbsp;·&nbsp; <a href="../">과제 목록</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
