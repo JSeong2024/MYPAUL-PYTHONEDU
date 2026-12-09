@@ -13,7 +13,13 @@
 
 ## 과제 목록
 
-[과제 01. 반복된 요청만 기록하기](./01-Repeat-Report/README.md)
+<table align="center">
+  <thead><tr><th align="center">과제</th><th align="center">학습 내용</th></tr></thead>
+  <tbody>
+    <tr><td align="center"><a href="./01-Repeat-Report/README.md">과제 01. 반복된 요청만 기록하기</a></td><td align="center">두 번 이상 나온 요청만 보고서에 기록하기</td></tr>
+    <tr><td align="center"><a href="./02-Book-Loans/README.md">과제 02. 같은 제목의 책 대여하기</a></td><td align="center">책 한 권을 골라 대여·반납 상태 바꾸기</td></tr>
+  </tbody>
+</table>
 
 ## 제출 안내
 
