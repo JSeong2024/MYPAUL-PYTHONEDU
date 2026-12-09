@@ -3,7 +3,7 @@
 <p align="center"><strong>2026년 2학기 파이썬 중급과정</strong></p>
 
 <p align="center">
-  <a href="..">← 중급과정</a>
+  <a href="..">← 강의실</a>
 </p>
 
 ---
