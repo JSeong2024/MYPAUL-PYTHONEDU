@@ -1,6 +1,6 @@
 <p align="center"><strong>학습자료 03</strong></p>
 <h1 align="center">같은 이름의 참가자 구분하기</h1>
-<p align="center"><a href="../">← 학습자료 목록</a> &nbsp;·&nbsp; <a href="#change">신청 변경</a> &nbsp;·&nbsp; <a href="#check">확인 문제</a></p>
+<p align="center"><a href="../">← 학습자료 목록</a>
 
 ---
 
@@ -51,6 +51,6 @@
 
 ---
 
-<p align="center"><a href="../">← 학습자료 목록</a> &nbsp;·&nbsp; <a href="../../Assignments/02-Book-Loans/README.md">과제 02 · 같은 제목의 책 대여하기 →</a></p>
+<p align="center"><a href="../">← 학습자료 목록</a> &nbsp;·&nbsp; <a href="../../Assignments/02-Book-Loans/README.md">과제 02 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
