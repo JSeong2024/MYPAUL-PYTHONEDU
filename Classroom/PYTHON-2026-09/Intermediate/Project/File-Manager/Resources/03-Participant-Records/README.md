@@ -1,6 +1,6 @@
 <p align="center"><strong>학습자료 03</strong></p>
 <h1 align="center">같은 이름의 참가자 구분하기</h1>
-<p align="center"><a href="../">← 학습자료 목록</a>
+<p align="center"><a href="../">← 학습자료 목록</a></p>
 
 ---
 
@@ -17,7 +17,7 @@
   </tbody>
 </table>
 
-어느 줄을 고쳐야 할까요? 접수대에서 한 가지 더 물어볼 수 있다면 무엇을 묻겠어요?
+어느 학생의 신청을 바꿔야 할까요? 그 학생을 찾으려면 무엇을 더 물어봐야 할까요?
 
 <a id="change"></a>
 
