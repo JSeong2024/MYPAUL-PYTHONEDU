@@ -41,8 +41,8 @@ Python 문법은 [Python Guide](../../../../../../PythonGuide)에서 찾아볼 �
 <table align="center">
   <thead><tr><th align="center">자료</th><th align="center">학습 내용</th></tr></thead>
   <tbody>
-    <tr><td align="center"><a href="./02-Request-Report/README.md">학습자료 02. 요청 집계 보고서 만들기</a></td><td align="center">요청별 건수를 집계해 파일에 기록하기</td></tr>
-    <tr><td align="center"><a href="./03-Participant-Records/README.md">학습자료 03. 같은 이름의 참가자 구분하기</a></td><td align="center">명단에서 한 사람의 신청을 찾아 변경하기</td></tr>
+    <tr><td align="center"><a href="./02-Request-Report/README.md">02. 요청 집계 보고서 만들기</a></td><td align="center">요청별 건수를 집계해 파일에 기록하기</td></tr>
+    <tr><td align="center"><a href="./03-Participant-Records/README.md">03. 같은 이름의 참가자 구분하기</a></td><td align="center">명단에서 한 사람의 신청을 찾아 변경하기</td></tr>
   </tbody>
 </table>
 
