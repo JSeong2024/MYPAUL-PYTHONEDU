@@ -1,6 +1,6 @@
 <p align="center"><strong>과제 02</strong></p>
 <h1 align="center">같은 제목의 책 대여하기</h1>
-<p align="center"><a href="../">← 과제 목록</a> &nbsp;·&nbsp; <a href="#check">실행 점검</a> &nbsp;·&nbsp; <a href="#submit">제출</a></p>
+<p align="center"><a href="../">← 과제 목록</a>
 
 ---
 
