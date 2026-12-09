@@ -5,8 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="..">← 프로젝트 안내</a> ·
-  <a href="../Resources">학습자료</a>
+  <a href="..">← 프로젝트 안내</a>
 </p>
 
 ---

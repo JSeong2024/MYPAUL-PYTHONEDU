@@ -3,8 +3,7 @@
 <p align="center"><strong>Mini Project — File Manager</strong></p>
 
 <p align="center">
-  <a href="..">← 프로젝트 안내</a> ·
-  <a href="../Assignments">과제</a>
+  <a href="..">← 프로젝트 안내</a>
 </p>
 
 ---
