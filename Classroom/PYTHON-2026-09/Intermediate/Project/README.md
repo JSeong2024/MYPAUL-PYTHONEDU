@@ -21,11 +21,13 @@
   <tbody>
     <tr>
       <td align="center"><a href="./File-Manager">Mini Project — File Manager</a></td>
-      <td align="center">2026.12.05. ~ 2027.01.09. (Week 09–12)</td>
+      <td align="center">2026.12.05. ~ 2027.01.03.</td>
       <td align="center">Python과 Tkinter를 활용한 파일 관리 프로그램 제작</td>
     </tr>
   </tbody>
 </table>
+
+프로젝트 개발 및 제출은 2027년 1월 3일(일)까지 진행합니다. 최종 발표는 1월 9일(토) 12주차 수업에서 진행합니다.
 
 ---
 
