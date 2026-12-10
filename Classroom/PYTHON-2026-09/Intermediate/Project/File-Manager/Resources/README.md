@@ -30,6 +30,10 @@
       <td align="center"><a href="../../../Lecture/Week-09/Project_Guide.md">Project Guide</a></td>
       <td align="center">프로그램 사양과 기능별 구현 요구사항</td>
     </tr>
+    <tr>
+      <td align="center"><a href="../../../Lecture/Week-10/">Week 10 — File System &amp; Data Processing</a></td>
+      <td align="center">로컬 폴더 탐색, 검색 및 필터링, GUI 연결</td>
+    </tr>
   </tbody>
 </table>
 

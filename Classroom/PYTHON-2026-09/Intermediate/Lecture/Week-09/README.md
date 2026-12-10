@@ -46,7 +46,7 @@ Python을 활용한 자동화 프로그램의 개념과 GUI 프로그래밍을 �
 
 ---
 
-[← Lecture 목록](../)
+<p align="center"><a href="../">← Lecture 목록</a> &nbsp;·&nbsp; <a href="../Week-10/">Week 10 →</a></p>
 
 <p align="center">
   <a href="https://github.com/JSeong2024/oneul">
