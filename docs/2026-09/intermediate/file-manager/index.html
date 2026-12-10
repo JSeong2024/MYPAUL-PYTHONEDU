@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ONEUL Classroom</title>
+    <link rel="stylesheet" href="assets/fonts/pretendard.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="materials.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="countdown.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" id="skip-link">본문 바로가기</a>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#home"
+          ><img src="assets/logo.webp" width="43" height="29" alt="" />ONEUL
+          Classroom</a
+        >
+        <nav aria-label="주 메뉴"></nav>
+        <span class="term">2026.09　중급과정</span>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="landing">
+        <div class="hero">
+          <h1>File Manager</h1>
+          <strong>파일 관리 프로그램 만들기</strong>
+          <p>2026.12.05 — 2027.01.03</p>
+          <a class="cta" href="#project">프로젝트 소개 보기　›</a>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="catalog">
+        <div class="catalog-heading">
+          <h2 id="listing">학습자료와 과제</h2>
+          <section id="project-countdown" class="project-countdown" aria-label="프로젝트 일정" hidden>
+            <div class="countdown-label">
+              <strong id="countdown-title"></strong>
+              <span id="countdown-date"></span>
+            </div>
+            <div id="countdown-clock" class="countdown-clock" role="timer" aria-live="off"></div>
+            <strong id="countdown-status" class="countdown-status" hidden></strong>
+          </section>
+        </div>
+        <div class="tools">
+          <div id="tabs"></div>
+          <div class="search-field">
+            <input
+              type="search"
+              id="query"
+              aria-label="제목 또는 내용 검색"
+              placeholder="제목 또는 내용 검색"
+            />
+            <button
+              type="button"
+              id="clear-query"
+              hidden
+              aria-label="검색어 지우기"
+            >
+              지우기
+            </button>
+          </div>
+        </div>
+        <div class="columns">
+          <span>번호</span><span>구분</span><span>제목</span>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <section id="page" hidden></section>
+    </main>
+    <footer>
+      © 2026 Choi Jae-Seong · ONEUL　<a
+        href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md"
+        >CC BY-NC 4.0</a
+      >
+    </footer>
+  </body>
+</html>

@@ -27,6 +27,10 @@
   <a href="./ABOUT.md">교육 안내</a>
 </p>
 
+<p align="center">
+  <a href="https://jseong2024.github.io/MYPAUL-PYTHONEDU/docs/2026-09/intermediate/file-manager/"><img src="https://img.shields.io/badge/ONEUL_Classroom-파일_매니저_강의실-183D63?style=flat" alt="파일 매니저 강의실 열기"></a>
+</p>
+
 
 ---
 
