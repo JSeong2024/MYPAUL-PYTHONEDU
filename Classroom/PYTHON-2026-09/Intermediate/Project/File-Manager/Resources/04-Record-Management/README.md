@@ -1,6 +1,6 @@
 <p align="center"><strong>학습자료 04</strong></p>
 <h1 align="center">데이터의 조회와 관리</h1>
-<p align="center"><a href="../../Assignments/02-Book-Loans/README.md">과제 03</a></p>
+<p align="center"><a href="../../Assignments/03-Lost-and-Found/README.md">과제 03</a></p>
 
 ---
 
