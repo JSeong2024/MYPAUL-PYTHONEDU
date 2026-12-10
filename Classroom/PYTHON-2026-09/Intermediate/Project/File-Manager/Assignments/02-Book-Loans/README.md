@@ -1,6 +1,6 @@
 <p align="center"><strong>과제 02</strong></p>
 <h1 align="center">같은 제목의 책 대여하기</h1>
-<p align="center"><a href="../../Resources/03-Participant-Records/README.md">학습자료 03</a></p>
+<p align="center"><a href="../../Resources/02-Participant-Records/README.md">학습자료 02</a></p>
 
 ---
 

@@ -1,4 +1,4 @@
-<p align="center"><strong>학습자료 02</strong></p>
+<p align="center"><strong>학습자료 01</strong></p>
 <h1 align="center">요청 집계 보고서 만들기</h1>
 <p align="center"><a href="../../Assignments/01-Repeat-Report/README.md">과제 01</a></p>
 
@@ -88,6 +88,6 @@ copy: 1건
 
 ---
 
-<p align="center"><a href="../03-Participant-Records/README.md">다음 학습자료 →</a></p>
+<p align="center"><a href="../02-Participant-Records/README.md">다음 학습자료 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>

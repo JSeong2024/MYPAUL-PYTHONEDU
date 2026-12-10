@@ -1,6 +1,6 @@
 <p align="center"><strong>과제 03</strong></p>
 <h1 align="center">분실물 관리 프로그램 만들기</h1>
-<p align="center"><a href="../../Resources/04-Record-Management/README.md">학습자료 04</a></p>
+<p align="center"><a href="../../Resources/03-Record-Management/README.md">학습자료 03</a></p>
 
 ---
 

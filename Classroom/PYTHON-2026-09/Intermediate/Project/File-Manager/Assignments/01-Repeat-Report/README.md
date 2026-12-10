@@ -1,6 +1,6 @@
 <p align="center"><strong>과제 01</strong></p>
 <h1 align="center">반복된 요청만 기록하기</h1>
-<p align="center"><a href="../../Resources/02-Request-Report/README.md">학습자료 02</a></p>
+<p align="center"><a href="../../Resources/01-Request-Report/README.md">학습자료 01</a></p>
 
 ---
 같은 요청이 여러 번 들어왔는지 한눈에 확인할 수 있는 보고서를 작성하세요.

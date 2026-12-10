@@ -1,4 +1,4 @@
-<p align="center"><strong>학습자료 04</strong></p>
+<p align="center"><strong>학습자료 03</strong></p>
 <h1 align="center">데이터의 조회와 관리</h1>
 <p align="center"><a href="../../Assignments/03-Lost-and-Found/README.md">과제 03</a></p>
 
@@ -320,6 +320,6 @@ filter_kind(records, "음성")
 
 ---
 
-<p align="center"><a href="../03-Participant-Records/README.md">← 이전 학습자료</a></p>
+<p align="center"><a href="../02-Participant-Records/README.md">← 이전 학습자료</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
