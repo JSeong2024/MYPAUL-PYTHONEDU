@@ -59,6 +59,25 @@ nav a {
 nav a[aria-current] {
   border-color: #15395f;
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.github-link {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+.github-link:hover {
+  background: #e1edff;
+}
+.header-actions .term {
+  white-space: nowrap;
+}
 .term,
 .tag {
   border-radius: 24px;
@@ -290,7 +309,7 @@ hr {
     display: block;
     margin: 0;
   }
-  .term {
+  .header-actions {
     margin-left: auto;
   }
 }
