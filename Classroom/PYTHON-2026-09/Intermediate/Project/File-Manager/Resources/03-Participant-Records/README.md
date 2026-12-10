@@ -51,6 +51,10 @@
 
 ---
 
-<p align="center"><a href="../../Assignments/02-Book-Loans/README.md">과제 02</a></p>
+<p align="center">
+  <a href="../02-Request-Report/README.md">← 이전 학습자료</a>
+  &nbsp;&nbsp;│&nbsp;&nbsp;
+  <a href="../../Assignments/02-Book-Loans/README.md">과제 02 →</a>
+</p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
