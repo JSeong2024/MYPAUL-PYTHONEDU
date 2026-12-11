@@ -39,9 +39,9 @@ Python을 활용한 자동화 프로그램의 개념과 GUI 프로그래밍을 �
 [프로젝트 안내 및 과제 보기](../../Project/File-Manager)
 
 <p align="center">
-  <a href="./poster_mini_project.png">
+  <picture>
     <img src="./poster_mini_project.png" width="65%" alt="Mini Project — File Manager">
-  </a>
+  </picture>
 </p>
 
 ---
