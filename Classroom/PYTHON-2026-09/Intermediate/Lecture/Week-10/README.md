@@ -1,6 +1,6 @@
 # Week 10 — File System & Data Processing
 
-파일 시스템을 탐색하고, 수집한 파일 정보를 검색과 필터링에 활용합니다. 지난 차시에 배운 자료구조, 함수, Tkinter를 실제 파일 조회 기능과 연결합니다.
+파일 시스템을 탐색하고, 수집한 파일 정보를 검색과 필터링에 활용합니다.
 
 <p align="center">
   <a href="../Week-09/">← Week 09</a>
