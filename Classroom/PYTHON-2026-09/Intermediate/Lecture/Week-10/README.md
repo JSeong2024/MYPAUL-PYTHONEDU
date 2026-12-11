@@ -31,14 +31,34 @@
 
 ## Mini Project — File Manager
 
-이번 차시에서는 실제 파일을 조회하는 기능을 구현합니다. 다음 차시에는 메모와 카테고리 관리, 자동 분류 규칙, 데이터 저장 및 복원 기능을 통합합니다.
+이번 차시에서는 실제 파일을 조회하는 기능을 구현합니다.
 
-| 진행 점검 | 확인할 내용 |
-|:---|:---|
-| 파일 탐색 | 지정 폴더와 하위 폴더의 파일을 확인하고 수집 상한에 맞게 처리 |
-| 검색 및 필터 | 파일 이름·메모로 검색하고 확장자 조건과 함께 조회 |
-| GUI 연결 | 폴더 선택, 파일 목록 표시, 새로고침 및 조건 초기화 |
-| 예외 처리 | 선택 취소, 빈 폴더, 잘못된 탐색 상한, 접근 실패 처리 |
+<table align="center">
+  <thead>
+    <tr>
+      <th>진행 점검</th>
+      <th>확인할 내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">파일 탐색</td>
+      <td>지정 폴더와 하위 폴더의 파일을 확인하고 수집 상한에 맞게 처리</td>
+    </tr>
+    <tr>
+      <td align="center">검색 및 필터</td>
+      <td>파일 이름·메모로 검색하고 확장자 조건과 함께 조회</td>
+    </tr>
+    <tr>
+      <td align="center">GUI 연결</td>
+      <td>폴더 선택, 파일 목록 표시, 새로고침 및 조건 초기화</td>
+    </tr>
+    <tr>
+      <td align="center">예외 처리</td>
+      <td>선택 취소, 빈 폴더, 잘못된 탐색 상한, 접근 실패 처리</td>
+    </tr>
+  </tbody>
+</table>
 
 프로젝트의 전체 요구사항과 제출 기준은 [Project Guide](../Week-09/Project_Guide.md)를 참고하세요. 수업 중 구현한 기능은 [학습자료 03](../../Project/File-Manager/Resources/03-Record-Management/) 및 [과제 03](../../Project/File-Manager/Assignments/03-Lost-and-Found/)과 함께 복습할 수 있습니다.
 
