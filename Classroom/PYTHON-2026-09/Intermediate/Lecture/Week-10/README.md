@@ -7,7 +7,7 @@
   &nbsp;&nbsp;│&nbsp;&nbsp;
   <a href="../../Project/File-Manager/">프로젝트 안내</a>
   &nbsp;&nbsp;│&nbsp;&nbsp;
-  <a href="https://jseong2024.github.io/MYPAUL-PYTHONEDU/docs/2026-09/intermediate/file-manager/">웹 강의실</a>
+  <a href="https://jseong2024.github.io/MYPAUL-PYTHONEDU/docs/2026-09/intermediate/file-manager/">프로젝트 페이지</a>
 </p>
 
 ## Learning Materials
