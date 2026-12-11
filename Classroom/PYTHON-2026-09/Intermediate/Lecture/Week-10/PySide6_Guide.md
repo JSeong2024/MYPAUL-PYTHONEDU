@@ -1,43 +1,353 @@
-# PySide6 기초
+# PySide6 Guide
 
-<p align="center"><a href="./README.md">← Week 10</a></p>
+<p align="center"><a href="./README.md">← Week 10</a> &nbsp;│&nbsp; <a href="./GUI_Integration.md">GUI Integration →</a></p>
 
----
+PySide6는 Python에서 Qt를 사용할 수 있도록 제공하는 라이브러리입니다. 이 자료에서는 Qt Widgets를 이용하여 프로그램의 화면을 구성하고, 화면과 데이터 처리 함수를 연결하는 방법을 다룹니다.
 
-Week 09에서는 Tkinter를 이용하여 창을 만들고 위젯을 배치했으며, 버튼을 누르면 지정한 함수가 실행되도록 구성했습니다. PySide6에서도 이러한 방식으로 프로그램을 작성할 수 있습니다. 다만 위젯의 이름과 배치 방법, 이벤트를 연결하는 문법이 달라집니다.
+File Manager를 제작하면서 필요한 항목을 찾아 참고하세요. 처음 사용하는 경우에는 기본 창과 위젯, 레이아웃을 먼저 살펴보는 것이 좋습니다. 파일 탐색과 검색, 필터링 등은 [File System](./File_System.md)과 [Data Processing](./Data_Processing.md)을 참고합니다.
 
-PySide6는 Qt를 Python에서 사용할 수 있도록 제공하는 공식 라이브러리입니다. 이번 과정에서는 Qt Widgets를 사용하며, 별도의 클래스 정의 없이 함수와 위젯을 중심으로 화면을 구성합니다.
+## 목차
+
+| 작업 | 참고할 내용 |
+|:---|:---|
+| 창 만들기 | [설치 및 기본 창](#1-기본-창-만들기) |
+| 화면에 요소 추가하기 | [위젯 종류](#21-주요-위젯) · [입력값 가져오기](#22-값-가져오기와-변경하기) |
+| 원하는 위치에 배치하기 | [좌표](#31-좌표를-이용한-배치) · [세로](#32-세로-배치) · [가로](#33-가로-배치) · [격자](#34-격자-배치) · [병합](#35-여러-셀에-걸쳐-배치하기) · [중첩](#36-레이아웃-중첩) |
+| 위치와 크기 조절하기 | [상단·중앙·하단](#41-세로-방향-정렬) · [좌측·우측](#42-가로-방향-정렬) · [비율](#43-공간-배분-비율) · [크기](#44-위젯의-크기) · [여백](#45-여백과-간격) |
+| 입력 또는 버튼 제어하기 | [활성화·읽기 전용](#5-위젯의-상태-변경) · [이벤트 연결](#6-이벤트와-함수-연결) |
+| 목록 표시하기 | [표 구성](#71-표의-행과-열) · [표 갱신](#72-조회-결과로-표-갱신하기) |
+| 폴더 선택과 오류 안내 | [대화상자](#8-대화상자) |
+| 디자인 변경하기 | [QSS 스타일](#9-qss-스타일링) |
+| 코드가 동작하지 않을 때 | [문제 해결](#10-자주-발생하는-문제) · [공식 문서](#reference) |
+
+> 그림은 위젯과 레이아웃의 동작을 설명하기 위한 모식도입니다. 점선, 색상 및 주석은 실제 실행 화면에 자동으로 표시되지 않으며, 운영체제와 Qt 스타일에 따라 위젯의 모양이 달라질 수 있습니다. 그림에 포함된 코드보다 본문의 예제 코드를 기준으로 사용하세요.
 
 ## 1. 기본 창 만들기
 
-[실습 준비](./README.md#실습-준비)를 마친 뒤 다음 코드를 작성하고 실행하세요.
+[실습 준비](./README.md#실습-준비)에 따라 PySide6를 설치합니다. 설치 여부는 다음 명령으로 확인할 수 있습니다. 가상 환경을 사용한다면 해당 환경의 Python으로 실행합니다.
+
+```bash
+python -m pip show PySide6
+```
+
+다음 코드는 제목이 있는 빈 창을 표시합니다.
 
 ```python
 from PySide6.QtWidgets import QApplication, QWidget
 
 app = QApplication([])
 window = QWidget()
-window.setWindowTitle("첫 번째 프로그램")
+window.setWindowTitle("자료 검색")
 window.resize(480, 240)
 
 window.show()
 app.exec()
 ```
 
+<p align="center">
+  <img src="./assets/pyside6/fig-01.png" width="90%" alt="기본 창의 구조" />
+  <br>
+  <sub>그림 10-1. 기본 창의 구조</sub>
+</p>
+
+`QApplication`은 GUI 프로그램의 실행 환경입니다. 위젯을 생성하기 전에 한 번만 생성합니다. `QWidget`은 기본 창 또는 다른 위젯을 담는 영역으로 사용할 수 있습니다. 그림의 입력 상자와 버튼은 이후 예제에서 추가합니다.
+
 | 코드 | 역할 |
 |:---|:---|
-| `QApplication([])` | GUI 프로그램을 실행할 환경 생성 |
-| `QWidget()` | 기본 창 생성 |
-| `setWindowTitle()` | 창 제목 설정 |
-| `resize()` | 창의 초기 크기 설정 |
+| `setWindowTitle()` | 제목 표시줄의 제목 지정 |
+| `resize(w, h)` | 창 또는 위젯의 크기 지정 |
 | `show()` | 창 표시 |
-| `app.exec()` | 이벤트를 기다리고 처리하는 반복 실행 시작 |
+| `app.exec()` | 이벤트를 처리하는 반복 실행 시작 |
 
-`QApplication`은 위젯을 만들기 전에 한 번만 생성합니다. `app.exec()`가 실행된 이후에는 사용자가 창을 닫을 때까지 버튼 클릭, 입력, 창 크기 변경 등의 이벤트를 처리합니다.
+이후에 나오는 코드는 기본 창 예제 또는 해당 절에서 안내하는 예제의 `window.show()` 앞에 작성합니다. `app = QApplication([])`부터 `app.exec()`까지 포함된 코드는 별도 파일에서 실행합니다. 일부 코드는 이미 만들어 둔 위젯의 배치나 상태만 변경하는 예시이므로, 해당 위젯을 먼저 생성합니다. 필요한 위젯이나 레이아웃은 `PySide6.QtWidgets`에서 가져옵니다.
 
-## 2. 위젯과 레이아웃
+[목차로 이동](#pyside6-guide)
 
-창 안에 표시되는 버튼, 입력 상자, 안내 문구 등을 위젯이라고 합니다. 레이아웃은 위젯을 일정한 방식으로 배치하고 창 크기가 달라졌을 때 위치와 크기를 조정합니다.
+## 2. 위젯 추가하기
+
+### 2.1 주요 위젯
+
+창 안에 표시되는 안내 문구, 입력 상자, 버튼 등을 위젯(widget)이라고 합니다. 위젯을 생성하는 것과 창에 배치하는 것은 서로 다른 작업입니다. 생성한 위젯을 레이아웃에 추가하거나 부모 위젯과 좌표를 지정하여 화면에 배치합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-02.png" width="90%" alt="주요 위젯의 종류" />
+  <br>
+  <sub>그림 10-2. 주요 위젯의 종류</sub>
+</p>
+
+| 위젯 | 용도 | 예시 |
+|:---|:---|:---|
+| `QLabel` | 문구나 정보 표시 | `QLabel("이름")` |
+| `QLineEdit` | 한 줄 입력 | `QLineEdit()` |
+| `QPushButton` | 버튼 | `QPushButton("검색")` |
+| `QComboBox` | 목록에서 하나 선택 | `QComboBox()` |
+| `QCheckBox` | 옵션 선택·해제 | `QCheckBox("옵션 사용")` |
+| `QSpinBox` | 정수 입력 및 증감 | `QSpinBox()` |
+| `QTableWidget` | 표 형태의 데이터 표시 | `QTableWidget(2, 2)` |
+| `QPlainTextEdit` | 여러 줄 입력 | `QPlainTextEdit()` |
+| `QListWidget` | 목록 표시 | `QListWidget()` |
+
+다음 예제에서는 그림의 주요 위젯을 세 열에 나누어 배치하고, 표는 세 열 전체에 걸쳐 표시합니다. `QGridLayout`의 자세한 사용법은 3절에서 다룹니다.
+
+```python
+from PySide6.QtWidgets import (
+    QApplication, QWidget, QGridLayout, QLabel, QLineEdit,
+    QPushButton, QComboBox, QCheckBox, QSpinBox,
+    QTableWidget, QTableWidgetItem
+)
+
+app = QApplication([])
+window = QWidget()
+window.setWindowTitle("주요 위젯")
+window.resize(480, 400)
+
+label = QLabel("여기에 텍스트를 표시합니다.")
+entry = QLineEdit()
+entry.setPlaceholderText("텍스트 입력")
+button = QPushButton("클릭하기")
+combo = QComboBox()
+combo.addItems(["항목 1", "항목 2"])
+check = QCheckBox("옵션 사용")
+check.setChecked(True)
+spin = QSpinBox()
+spin.setRange(1, 100)
+spin.setValue(1)
+
+table = QTableWidget(2, 2)
+table.setHorizontalHeaderLabels(["이름", "점수"])
+for i, row in enumerate([["김학생", 90], ["이학생", 85]]):
+    for j, value in enumerate(row):
+        table.setItem(i, j, QTableWidgetItem(str(value)))
+
+layout = QGridLayout(window)
+layout.addWidget(label, 0, 0)
+layout.addWidget(entry, 0, 1)
+layout.addWidget(button, 0, 2)
+layout.addWidget(combo, 1, 0)
+layout.addWidget(check, 1, 1)
+layout.addWidget(spin, 1, 2)
+layout.addWidget(table, 2, 0, 1, 3)
+
+window.show()
+app.exec()
+```
+
+### 2.2 값 가져오기와 변경하기
+
+입력한 값은 위젯마다 정해진 메서드로 가져옵니다. `setPlaceholderText()`는 입력값이 비어 있을 때 표시할 안내 문구를 지정하는 메서드입니다. 실제로 입력된 값은 `text()`로 가져옵니다.
+
+| 위젯 | 값 가져오기 | 값 변경하기 |
+|:---|:---|:---|
+| `QLabel` | `text()` | `setText("문구")` |
+| `QLineEdit` | `text()` | `setText("문자열")`, `clear()` |
+| `QComboBox` | `currentText()`, `currentData()` | `setCurrentIndex(0)` |
+| `QCheckBox` | `isChecked()` | `setChecked(True)` |
+| `QSpinBox` | `value()` | `setValue(10)` |
+| `QPlainTextEdit` | `toPlainText()` | `setPlainText("내용")`, `clear()` |
+
+`QLineEdit`의 반환값은 문자열입니다. 수량이나 개수처럼 정수 입력이 필요할 때는 `QSpinBox`를 사용하거나 문자열을 검사한 뒤 `int()`로 변환합니다. 콤보 상자에는 표시 문구와 실제 조건값을 구분하여 저장할 수도 있습니다.
+
+```python
+combo.clear()
+combo.addItem("전체", None)
+combo.addItem("확장자 없음", "")
+combo.addItem("PDF", ".pdf")
+
+ext = combo.currentData()
+```
+
+위 예제에서 `None`은 전체 파일, 빈 문자열은 확장자가 없는 파일만 조회하는 조건으로 사용할 수 있습니다.
+
+[목차로 이동](#pyside6-guide)
+
+## 3. 원하는 위치에 배치하기
+
+### 3.1 좌표를 이용한 배치
+
+위젯의 부모(parent)를 지정하면 부모 위젯을 기준으로 위치를 설정할 수 있습니다. 기본 창 내부의 왼쪽 위가 원점 `(0, 0)`이며, 오른쪽으로 갈수록 x가, 아래쪽으로 갈수록 y가 증가합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-03.png" width="90%" alt="부모 위젯 내부의 좌표 체계" />
+  <br>
+  <sub>그림 10-3. 부모 위젯 내부의 좌표 체계</sub>
+</p>
+
+```python
+from PySide6.QtWidgets import QPushButton
+
+button = QPushButton("버튼", window)
+button.move(100, 50)
+```
+
+`QPushButton("버튼", window)`에서 `window`는 버튼의 부모 위젯입니다. `move(100, 50)`은 버튼의 왼쪽 위를 원점에서 오른쪽으로 100, 아래로 50만큼 이동시킵니다. Qt의 좌표와 크기는 보통 논리 픽셀 단위입니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-04.png" width="90%" alt="setGeometry()를 이용한 위치와 크기 지정" />
+  <br>
+  <sub>그림 10-4. setGeometry()를 이용한 위치와 크기 지정</sub>
+</p>
+
+```python
+from PySide6.QtWidgets import QLineEdit
+
+entry = QLineEdit(window)
+entry.setPlaceholderText("검색어")
+entry.setGeometry(20, 60, 300, 30)
+```
+
+| 메서드 | 역할 |
+|:---|:---|
+| `move(x, y)` | 왼쪽 위의 위치 지정 |
+| `resize(w, h)` | 너비와 높이 지정 |
+| `setGeometry(x, y, w, h)` | 위치와 크기를 동시에 지정 |
+
+좌표를 직접 지정하면 원하는 위치에 정확히 놓을 수 있지만, 창 크기가 달라져도 위젯이 자동으로 재배치되지 않습니다. 창 크기에 맞춰 화면을 조정하려면 레이아웃을 사용합니다. 레이아웃이 관리하는 위젯에는 `move()`나 `setGeometry()`로 배치 위치를 따로 지정하지 않습니다.
+
+### 3.2 세로 배치
+
+`QVBoxLayout`은 위젯을 추가한 순서대로 위에서 아래로 배치합니다. `QVBoxLayout(window)`는 기본 창에 레이아웃을 설정하는 코드입니다. 창의 전체 레이아웃은 하나만 설정합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-05.png" width="90%" alt="QVBoxLayout을 이용한 세로 배치" />
+  <br>
+  <sub>그림 10-5. QVBoxLayout을 이용한 세로 배치</sub>
+</p>
+
+그림에서는 마지막에 저장 버튼과 초기화 버튼을 가로로 묶었습니다. 이때 가로 레이아웃은 위젯이 아니므로 그림 하단의 `addWidget(QHBoxLayout(...))` 대신 `addLayout(row)`를 사용해야 합니다. 다음 코드와 같이 작성합니다.
+
+```python
+from PySide6.QtWidgets import (
+    QApplication, QWidget, QLabel, QLineEdit,
+    QPushButton, QVBoxLayout, QHBoxLayout
+)
+
+app = QApplication([])
+window = QWidget()
+window.setWindowTitle("사용자 정보")
+window.resize(420, 200)
+
+name = QLineEdit()
+name.setPlaceholderText("이름")
+email = QLineEdit()
+email.setPlaceholderText("이메일")
+save_btn = QPushButton("저장")
+reset_btn = QPushButton("초기화")
+
+row = QHBoxLayout()
+row.addWidget(save_btn)
+row.addWidget(reset_btn)
+
+layout = QVBoxLayout(window)
+layout.addWidget(QLabel("사용자 정보"))
+layout.addWidget(name)
+layout.addWidget(email)
+layout.addLayout(row)
+
+window.show()
+app.exec()
+```
+
+버튼도 세로로 배치하려면 `layout.addLayout(row)` 대신 `layout.addWidget(save_btn)`과 `layout.addWidget(reset_btn)`을 사용하고, 별도의 `row`를 만들지 않습니다.
+
+### 3.3 가로 배치
+
+`QHBoxLayout`은 기본적으로 왼쪽에서 오른쪽으로 위젯을 배치합니다. 검색어 입력, 조건 선택, 검색 버튼처럼 함께 사용하는 기능을 한 줄에 배치할 때 적합합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-06.png" width="90%" alt="QHBoxLayout을 이용한 가로 배치" />
+  <br>
+  <sub>그림 10-6. QHBoxLayout을 이용한 가로 배치</sub>
+</p>
+
+```python
+from PySide6.QtWidgets import (
+    QHBoxLayout, QLineEdit, QComboBox, QPushButton
+)
+
+line_edit = QLineEdit()
+line_edit.setPlaceholderText("검색어")
+combo_box = QComboBox()
+combo_box.addItems(["전체", "PDF", "TXT"])
+search_btn = QPushButton("검색")
+reset_btn = QPushButton("초기화")
+
+layout = QHBoxLayout(window)
+layout.addWidget(line_edit)
+layout.addWidget(combo_box)
+layout.addWidget(search_btn)
+layout.addWidget(reset_btn)
+```
+
+여러 위젯을 추가한다고 해서 각 위젯의 너비가 항상 같아지는 것은 아닙니다. 위젯의 기본 크기, 크기 정책 및 공간 배분 비율에 따라 너비가 달라집니다.
+
+### 3.4 격자 배치
+
+`QGridLayout`은 행과 열의 번호를 지정하여 위젯을 배치합니다. 행과 열은 모두 0부터 시작합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-07.png" width="90%" alt="QGridLayout의 행과 열" />
+  <br>
+  <sub>그림 10-7. QGridLayout의 행과 열</sub>
+</p>
+
+```python
+from PySide6.QtWidgets import QGridLayout, QLabel, QLineEdit, QPushButton
+
+label = QLabel("사용자 정보 입력")
+entry = QLineEdit()
+button = QPushButton("확인")
+
+layout = QGridLayout(window)
+layout.addWidget(label, 0, 0, 1, 2)
+layout.addWidget(entry, 1, 0)
+layout.addWidget(button, 1, 1)
+```
+
+`addWidget(label, 0, 0, 1, 2)`는 0행 0열에서 시작하여 1개의 행과 2개의 열을 차지하도록 배치한다는 의미입니다. 뒤의 두 인수를 생략하면 한 칸을 차지합니다.
+
+### 3.5 여러 셀에 걸쳐 배치하기
+
+여러 행 또는 열에 걸쳐 하나의 위젯을 배치할 수 있습니다. `rowSpan`은 차지할 행의 개수, `columnSpan`은 차지할 열의 개수입니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-08.png" width="90%" alt="격자 레이아웃에서 행과 열 병합" />
+  <br>
+  <sub>그림 10-8. 격자 레이아웃에서 행과 열 병합</sub>
+</p>
+
+그림은 총 3개의 열을 사용합니다. 제목과 회원가입 버튼을 전체 너비에 걸쳐 배치하려면 그림의 `columnSpan=2`가 아니라 `columnSpan=3`으로 지정합니다. 확인 버튼은 1행 2열에서 시작하여 두 행을 차지합니다.
+
+```python
+from PySide6.QtWidgets import QGridLayout, QLabel, QLineEdit, QPushButton
+
+id_edit = QLineEdit()
+id_edit.setPlaceholderText("아이디를 입력하세요.")
+pw_edit = QLineEdit()
+pw_edit.setPlaceholderText("비밀번호를 입력하세요.")
+pw_edit.setEchoMode(QLineEdit.EchoMode.Password)
+ok_button = QPushButton("확인")
+ok_button.setMinimumHeight(60)
+
+layout = QGridLayout(window)
+layout.addWidget(QLabel("회원 정보 입력"), 0, 0, 1, 3)
+layout.addWidget(QLabel("아이디"), 1, 0)
+layout.addWidget(id_edit, 1, 1)
+layout.addWidget(QLabel("비밀번호"), 2, 0)
+layout.addWidget(pw_edit, 2, 1)
+layout.addWidget(ok_button, 1, 2, 2, 1)
+layout.addWidget(QPushButton("회원가입"), 3, 0, 1, 3)
+layout.setColumnStretch(1, 1)
+```
+
+### 3.6 레이아웃 중첩
+
+레이아웃 안에 다른 레이아웃을 추가하면 가로와 세로 방향을 함께 사용할 수 있습니다. 위젯은 `addWidget()`, 레이아웃은 `addLayout()`으로 추가합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-09.png" width="90%" alt="세로 레이아웃과 가로 레이아웃의 조합" />
+  <br>
+  <sub>그림 10-9. 세로 레이아웃과 가로 레이아웃의 조합</sub>
+</p>
 
 ```python
 from PySide6.QtWidgets import (
@@ -67,26 +377,251 @@ window.show()
 app.exec()
 ```
 
-위 예제에서 안내 문구는 위쪽에 배치되고, 입력 상자와 버튼은 아래쪽에서 가로로 배치됩니다. 아직 검색 버튼의 동작은 연결하지 않았습니다.
+전체 레이아웃에는 안내 문구와 가로 레이아웃이 순서대로 추가됩니다. 가로 레이아웃 안에는 입력 상자와 검색 버튼이 들어갑니다. 아래 그림처럼 가로 레이아웃을 여러 개 만들 수도 있습니다.
 
-| 레이아웃 | 역할 |
+<p align="center">
+  <img src="./assets/pyside6/fig-10.png" width="90%" alt="여러 레이아웃을 조합한 파일 관리 화면의 구조" />
+  <br>
+  <sub>그림 10-10. 여러 레이아웃을 조합한 파일 관리 화면의 구조</sub>
+</p>
+
+다음은 화면을 구역별로 나누는 방법을 보여주는 예시입니다. 이미 생성한 위젯을 각 구역에 배치하는 코드이며, 파일 조회 기능을 구현하는 코드는 아닙니다.
+
+```python
+from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout
+
+folder_row = QHBoxLayout()
+folder_row.addWidget(folder_label)
+folder_row.addWidget(path_entry)
+folder_row.addWidget(open_button)
+
+filter_row = QHBoxLayout()
+filter_row.addWidget(search_entry)
+filter_row.addWidget(type_combo)
+filter_row.addWidget(refresh_button)
+
+status_row = QHBoxLayout()
+status_row.addWidget(status_label)
+status_row.addStretch()
+
+layout = QVBoxLayout(window)
+layout.addLayout(folder_row)
+layout.addLayout(filter_row)
+layout.addWidget(table, 1)
+layout.addLayout(status_row)
+```
+
+각 변수는 해당 기능의 위젯을 미리 생성한 뒤 사용합니다. `addWidget(table, 1)`은 남는 세로 공간을 표가 활용하도록 설정합니다. 폴더 선택, 파일 검색, 표 갱신 등은 각 기능에 맞는 함수와 연결합니다. 프로젝트의 실제 화면 구성은 [GUI Integration](./GUI_Integration.md)을 참고하여 직접 설계합니다.
+
+[목차로 이동](#pyside6-guide)
+
+## 4. 화면 구성 조절하기
+
+### 4.1 세로 방향 정렬
+
+레이아웃에 위젯을 추가하는 순서는 배치 방향을 결정하지만, 첫 번째 위젯이 반드시 창의 상단에 붙는 것은 아닙니다. `addStretch()`를 사용하면 남는 공간을 특정 위치에 배정할 수 있습니다.
+
+아래 세 가지 코드는 3.6절의 자료 검색 예제에서 `layout = QVBoxLayout(window)`부터 `layout.addLayout(row)`까지의 부분을 각각 교체하여 사용합니다. 세 가지 중 하나만 적용합니다.
+
+#### 상단에 배치하기
+
+<p align="center">
+  <img src="./assets/pyside6/fig-11.png" width="90%" alt="위젯 아래에 여유 공간을 추가한 상단 배치" />
+  <br>
+  <sub>그림 10-11. 위젯 아래에 여유 공간을 추가한 상단 배치</sub>
+</p>
+
+```python
+layout = QVBoxLayout(window)
+layout.addWidget(label)
+layout.addLayout(row)
+layout.addStretch()
+```
+
+위젯 아래의 여유 공간이 늘어나므로 안내 문구와 검색 영역이 위쪽에 배치됩니다.
+
+#### 중앙에 배치하기
+
+<p align="center">
+  <img src="./assets/pyside6/fig-12.png" width="90%" alt="위젯 위와 아래에 여유 공간을 추가한 중앙 배치" />
+  <br>
+  <sub>그림 10-12. 위젯 위와 아래에 여유 공간을 추가한 중앙 배치</sub>
+</p>
+
+```python
+layout = QVBoxLayout(window)
+layout.addStretch()
+layout.addWidget(label)
+layout.addLayout(row)
+layout.addStretch()
+```
+
+위쪽과 아래쪽에 남는 공간을 나누어 배정합니다. 그림 속 `layout. =`는 오기이며, 본문의 `layout =`으로 작성합니다.
+
+#### 하단에 배치하기
+
+<p align="center">
+  <img src="./assets/pyside6/fig-13.png" width="90%" alt="위젯 위에 여유 공간을 추가한 하단 배치" />
+  <br>
+  <sub>그림 10-13. 위젯 위에 여유 공간을 추가한 하단 배치</sub>
+</p>
+
+```python
+layout = QVBoxLayout(window)
+layout.addStretch()
+layout.addWidget(label)
+layout.addLayout(row)
+```
+
+위쪽의 여유 공간이 늘어나면서 위젯은 아래쪽으로 배치됩니다. 그림 왼쪽의 '위로 밀어줍니다'라는 문구와 달리 실제 배치 방향은 아래쪽입니다. `addStretch()` 영역은 실제 창에 색상이나 테두리가 표시되는 위젯이 아닙니다.
+
+### 4.2 가로 방향 정렬
+
+가로 레이아웃에도 같은 원리를 적용할 수 있습니다. 3.2절의 저장·초기화 버튼을 배치하는 `row` 부분을 다음 중 하나로 교체합니다.
+
+#### 왼쪽에 배치하기
+
+<p align="center">
+  <img src="./assets/pyside6/fig-14.png" width="90%" alt="버튼 오른쪽에 여유 공간을 추가한 좌측 배치" />
+  <br>
+  <sub>그림 10-14. 버튼 오른쪽에 여유 공간을 추가한 좌측 배치</sub>
+</p>
+
+```python
+row = QHBoxLayout()
+row.addWidget(save_btn)
+row.addWidget(reset_btn)
+row.addStretch()
+```
+
+#### 오른쪽에 배치하기
+
+<p align="center">
+  <img src="./assets/pyside6/fig-15.png" width="90%" alt="버튼 왼쪽에 여유 공간을 추가한 우측 배치" />
+  <br>
+  <sub>그림 10-15. 버튼 왼쪽에 여유 공간을 추가한 우측 배치</sub>
+</p>
+
+```python
+row = QHBoxLayout()
+row.addStretch()
+row.addWidget(save_btn)
+row.addWidget(reset_btn)
+```
+
+버튼의 양쪽에 `addStretch()`를 추가하면 가로 방향의 중앙에 배치할 수 있습니다.
+
+### 4.3 공간 배분 비율
+
+`addWidget()`의 두 번째 인수로 공간 배분 비율(stretch factor)을 지정할 수 있습니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-16.png" width="90%" alt="공간 배분 비율에 따른 위젯의 너비 변화" />
+  <br>
+  <sub>그림 10-16. 공간 배분 비율에 따른 위젯의 너비 변화</sub>
+</p>
+
+```python
+row = QHBoxLayout()
+row.addWidget(line_edit, 3)
+row.addWidget(search_btn, 1)
+```
+
+3.3절에서 입력 상자와 검색 버튼을 생성한 뒤 두 위젯만 배치할 때 사용하는 코드입니다. 기존 레이아웃 대신 `row = QHBoxLayout(window)`으로 설정하거나, 이미 있는 상위 레이아웃에 `addLayout(row)`로 추가합니다. 위젯의 크기 제약이 없다면 가로 공간을 대략 3:1로 배분합니다. 1:1이나 2:1로 변경하여 비교할 수 있습니다. 위젯의 최소·최대 크기, 크기 정책 및 간격에 따라 실제 너비의 비율은 달라질 수 있습니다. 그림의 각 비율은 서로 다른 레이아웃을 비교한 것입니다.
+
+### 4.4 위젯의 크기
+
+버튼 크기를 일정하게 유지하거나 입력 상자의 최소 너비를 지정할 때 사용합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-17.png" width="90%" alt="위젯의 고정 크기와 최소·최대 크기" />
+  <br>
+  <sub>그림 10-17. 위젯의 고정 크기와 최소·최대 크기</sub>
+</p>
+
+```python
+button.setFixedSize(120, 36)
+entry.setMinimumWidth(220)
+reset_btn.setMaximumWidth(140)
+```
+
+위 코드는 해당 위젯이 생성된 뒤에 작성합니다. `button`과 `reset_btn`은 서로 다른 버튼입니다.
+
+| 메서드 | 역할 |
 |:---|:---|
-| `QVBoxLayout` | 위에서 아래로 배치 |
-| `QHBoxLayout` | 왼쪽에서 오른쪽으로 배치 |
-| `QGridLayout` | 행과 열을 기준으로 배치 |
-| `addWidget()` | 레이아웃에 위젯 추가 |
-| `addLayout()` | 레이아웃 안에 다른 레이아웃 추가 |
+| `setFixedSize(w, h)` | 너비와 높이를 고정 |
+| `setFixedWidth(w)`, `setFixedHeight(h)` | 한 방향의 크기를 고정 |
+| `setMinimumSize(w, h)` | 최소 크기 제한 |
+| `setMinimumWidth(w)`, `setMinimumHeight(h)` | 한 방향의 최소 크기 제한 |
+| `setMaximumSize(w, h)` | 최대 크기 제한 |
+| `setMaximumWidth(w)`, `setMaximumHeight(h)` | 한 방향의 최대 크기 제한 |
 
-## 3. 이벤트와 함수 연결하기
+최소 크기를 지나치게 크게 지정하면 창의 크기를 충분히 줄일 수 없습니다. 입력 상자와 표는 가능한 한 레이아웃에 따라 크기가 변하도록 두는 편이 좋습니다.
 
-PySide6에서는 위젯에서 발생한 이벤트를 시그널(signal)로 알립니다. 시그널에 연결하여 실행할 함수는 슬롯(slot)의 역할을 합니다. 일반적인 Python 함수도 연결할 수 있습니다.
+### 4.5 여백과 간격
 
-앞의 예제에서 `window.show()` 위에 다음 코드를 추가하세요.
+여백(margins)은 레이아웃의 가장자리와 내부 요소 사이의 거리이며, 간격(spacing)은 레이아웃에 추가된 요소 사이의 거리입니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-18.png" width="90%" alt="레이아웃의 여백과 위젯 사이 간격" />
+  <br>
+  <sub>그림 10-18. 레이아웃의 여백과 위젯 사이 간격</sub>
+</p>
+
+```python
+layout.setContentsMargins(20, 20, 20, 20)
+layout.setSpacing(20)
+row.setSpacing(20)
+```
+
+`setContentsMargins(left, top, right, bottom)`의 순서는 왼쪽, 위, 오른쪽, 아래입니다. 가로 레이아웃 안의 버튼 사이 간격을 직접 지정하려면 해당 가로 레이아웃에 `setSpacing()`을 호출합니다.
+
+[목차로 이동](#pyside6-guide)
+
+## 5. 위젯의 상태 변경
+
+특정 기능을 아직 사용할 수 없는 경우 버튼을 비활성화하거나, 경로와 같이 변경할 필요가 없는 값은 읽기 전용으로 설정할 수 있습니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-19.png" width="100%" alt="활성화, 비활성화 및 읽기 전용 상태" />
+  <br>
+  <sub>그림 10-19. 활성화, 비활성화 및 읽기 전용 상태</sub>
+</p>
+
+```python
+entry.setEnabled(False)  # 입력과 상호작용 제한
+entry.setEnabled(True)   # 다시 활성화
+entry.setReadOnly(True)  # 내용 확인과 복사는 가능, 편집은 불가
+entry.setReadOnly(False) # 다시 편집 허용
+
+button.setEnabled(False)
+```
+
+| 상태 | 입력·클릭 | 비고 |
+|:---|:---|:---|
+| 활성화 | 가능 | 일반 상태 |
+| 비활성화 | 사용자 조작 불가 | `setEnabled(False)` |
+| 읽기 전용 | 편집 불가 | `QLineEdit`, `QPlainTextEdit` 등의 입력 위젯에서 사용 |
+
+그림처럼 버튼까지 비활성화하려면 각각 `setEnabled(False)`를 호출하거나 해당 위젯들을 담은 부모를 비활성화합니다. 읽기 전용은 버튼에 적용하는 기능이 아닙니다. 프로그램에서 `setText()` 등으로 값을 변경하는 것은 가능합니다.
+
+[목차로 이동](#pyside6-guide)
+
+## 6. 이벤트와 함수 연결
+
+버튼 클릭, 입력값 변경과 같이 위젯에서 발생하는 동작은 시그널(signal)로 전달됩니다. 시그널과 연결된 함수는 슬롯(slot)의 역할을 합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-20.png" width="100%" alt="시그널과 슬롯을 통한 화면 갱신 과정" />
+  <br>
+  <sub>그림 10-20. 시그널과 슬롯을 통한 화면 갱신 과정</sub>
+</p>
+
+3.6절의 자료 검색 예제에서 `window.show()` 위에 다음 코드를 추가합니다.
 
 ```python
 def search():
     word = entry.text().strip()
-
     if word:
         label.setText(f"검색어: {word}")
     else:
@@ -96,83 +631,266 @@ button.clicked.connect(search)
 entry.returnPressed.connect(search)
 ```
 
-검색 버튼을 누르거나 입력 상자에서 Enter 키를 누르면 `search()` 함수가 실행됩니다. `connect()`에는 함수 호출 결과가 아니라 함수 자체를 전달해야 하므로 `search()`가 아닌 `search`를 사용합니다.
+`connect(search)`에는 함수 자체를 전달합니다. `connect(search())`로 작성하면 연결하는 시점에 함수가 호출되므로 주의해야 합니다. 그림의 검색 결과 건수는 실제 검색 기능을 연결했을 때 표시할 수 있는 예시이며, 위 코드에서는 입력한 검색어를 표시합니다.
 
-`text()`는 현재 입력한 문자열을 반환하고, `setText()`는 위젯에 표시할 문자열을 변경합니다.
+| 시그널 | 발생 시점 |
+|:---|:---|
+| `button.clicked` | 버튼 클릭 |
+| `entry.returnPressed` | 입력 상자에서 Enter 입력 |
+| `entry.textChanged` | 입력 문자열 변경 |
+| `combo.currentIndexChanged` | 선택 항목 변경 |
+| `check.toggled` | 체크 상태 변경 |
+| `spin.valueChanged` | 정수 값 변경 |
 
-### 3.1 입력값이 변경될 때 실행하기
+입력값이 바뀔 때마다 검색하려면 `entry.textChanged.connect(search)`를 사용합니다. 시그널에 따라 전달하는 인수가 다르지만, 함수에서 필요하지 않은 인수는 생략할 수 있습니다. 파일을 매번 다시 탐색하기보다는 이미 수집한 목록에 조회 조건을 적용합니다.
 
-검색 버튼을 누르는 대신 입력할 때마다 검색어를 확인할 수도 있습니다. 앞의 코드에 다음 한 줄을 추가하여 동작을 비교해 보세요.
+[목차로 이동](#pyside6-guide)
 
-```python
-entry.textChanged.connect(search)
-```
+## 7. 데이터를 표에 표시하기
 
-시그널에 따라 전달되는 값이 다릅니다. 위 예제처럼 함수에 필요한 값이 없다면 별도의 매개변수를 작성하지 않아도 됩니다. 검색어가 바뀔 때마다 실제 폴더를 다시 탐색할 필요는 없습니다. 이미 수집한 데이터를 대상으로 조회 조건만 변경하면 됩니다.
+### 7.1 표의 행과 열
 
-## 4. 주요 위젯과 메서드
+`QTableWidget`은 여러 행과 열로 이루어진 표를 표시합니다. 각 칸에 들어갈 항목은 `QTableWidgetItem`으로 생성합니다.
 
-| 역할 | Tkinter | PySide6 | 주요 메서드 또는 시그널 |
-|:---|:---|:---|:---|
-| 기본 창 | `Tk` | `QWidget` | `show()` |
-| 안내 문구 | `Label` | `QLabel` | `setText()` |
-| 버튼 | `Button` | `QPushButton` | `clicked` |
-| 한 줄 입력 | `Entry` | `QLineEdit` | `text()`, `setText()`, `clear()`, `textChanged` |
-| 항목 선택 | `Combobox` | `QComboBox` | `addItem()`, `currentText()`, `currentIndexChanged` |
-| 체크 상자 | `Checkbutton` | `QCheckBox` | `isChecked()`, `toggled` |
-| 표 | `Treeview` | `QTableWidget` | `setRowCount()`, `setItem()` |
-| 여러 줄 입력 | `Text` | `QPlainTextEdit` | `toPlainText()`, `setPlainText()` |
-| 폴더 선택 | `filedialog` | `QFileDialog` | `getExistingDirectory()` |
-| 메시지 창 | `messagebox` | `QMessageBox` | `information()`, `warning()` |
-
-위젯을 모두 외울 필요는 없습니다. 필요한 기능을 먼저 정한 뒤 해당 위젯에서 값을 가져오는 방법, 값을 변경하는 방법, 이벤트를 연결하는 방법을 찾아 사용하세요.
-
-## 직접 해보기
-
-3절의 자료 검색 예제에 초기화 버튼을 추가하세요. 초기화 버튼을 누르면 검색어가 지워지고 안내 문구가 처음 상태로 돌아오도록 구성합니다. 검색어가 비어 있을 때의 동작도 확인하세요.
-
-## 확인 문제
-
-### 문제 1.
-
-다음 중 버튼을 누를 때 `run()` 함수가 실행되도록 연결하는 코드는 무엇일까요?
+<p align="center">
+  <img src="./assets/pyside6/fig-21.png" width="100%" alt="QTableWidget의 행, 열, 헤더 및 항목" />
+  <br>
+  <sub>그림 10-21. QTableWidget의 행, 열, 헤더 및 항목</sub>
+</p>
 
 ```python
-# A
-button.clicked.connect(run)
+from PySide6.QtWidgets import (
+    QApplication, QWidget, QVBoxLayout,
+    QTableWidget, QTableWidgetItem, QAbstractItemView
+)
 
-# B
-button.clicked.connect(run())
+files = [
+    ("안내.txt", ".txt", "문서"),
+    ("발표자료.pdf", ".pdf", "학습"),
+    ("풍경.png", ".png", "사진"),
+    ("실험결과.csv", ".csv", "데이터")
+]
+
+app = QApplication([])
+window = QWidget()
+window.setWindowTitle("파일 목록")
+window.resize(540, 260)
+
+table = QTableWidget(len(files), 3)
+table.setHorizontalHeaderLabels(["파일 이름", "확장자", "분류"])
+table.setVerticalHeaderLabels([str(i) for i in range(len(files))])
+table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+table.horizontalHeader().setStretchLastSection(True)
+
+for i, row in enumerate(files):
+    for j, value in enumerate(row):
+        table.setItem(i, j, QTableWidgetItem(str(value)))
+
+layout = QVBoxLayout(window)
+layout.addWidget(table)
+
+window.show()
+app.exec()
 ```
 
-<details>
-<summary>정답 및 해설</summary>
+행과 열의 인덱스는 0부터 시작합니다. 그림과 같이 세로 헤더를 0부터 표시하려면 `setVerticalHeaderLabels()`로 지정합니다. 기본 세로 헤더는 보통 1부터 표시되므로 내부 인덱스와 혼동하지 않도록 합니다. 위 예제에서는 텍스트만 표시하며, 그림에 있는 파일 아이콘은 별도로 지정해야 합니다.
 
-**정답:** A
+| 메서드 | 역할 |
+|:---|:---|
+| `setColumnCount(n)` | 열 개수 지정 |
+| `setRowCount(n)` | 행 개수 지정 |
+| `setHorizontalHeaderLabels(labels)` | 열 제목 지정 |
+| `setItem(r, c, item)` | 지정한 칸에 항목 추가 |
+| `item(r, c)` | 지정한 칸의 항목 가져오기 |
+| `currentRow()` | 현재 선택된 행의 인덱스 반환, 선택이 없으면 `-1` |
 
-**해설:** `run`은 함수 자체를 전달합니다. `run()`은 그 자리에서 함수를 호출하므로 반환값이 전달됩니다.
+선택한 항목의 문자열은 `item.text()`로 가져옵니다. 해당 칸에 항목이 없는 경우 `table.item()`이 `None`을 반환할 수 있습니다.
 
-</details>
+### 7.2 조회 결과로 표 갱신하기
 
-### 문제 2.
+검색 조건이 바뀌면 원본 데이터는 그대로 유지한 채 조건에 맞는 목록만 표에 다시 표시합니다.
 
-버튼과 입력 상자를 가로로 나란히 배치하려면 어떤 레이아웃을 사용하면 될까요?
+<p align="center">
+  <img src="./assets/pyside6/fig-22.png" width="100%" alt="검색 조건에 따른 표의 갱신 과정" />
+  <br>
+  <sub>그림 10-22. 검색 조건에 따른 표의 갱신 과정</sub>
+</p>
 
-<details>
-<summary>정답 및 해설</summary>
+아래 코드는 별도의 클래스 정의 없이 작성한 예제입니다. 그림의 `self.table`은 클래스 내부에서 사용하는 표현으로, 여기서는 `table`을 사용합니다. 7.1절에서 표에 데이터를 넣는 반복문을 다음 코드로 교체합니다. 그림과 같이 전체 목록을 다섯 건으로 만들기 위해 `main.py`를 한 건 추가합니다.
 
-**정답:** `QHBoxLayout`
+```python
+files.append(("main.py", ".py", "코드"))
 
-</details>
+def show_rows(rows):
+    table.setRowCount(0)
+    table.setRowCount(len(rows))
+    table.setVerticalHeaderLabels([str(i) for i in range(len(rows))])
+    for i, row in enumerate(rows):
+        for j, value in enumerate(row):
+            table.setItem(i, j, QTableWidgetItem(str(value)))
+
+show_rows(files)
+```
+
+기존 행을 제거한 다음 조회 결과의 개수만큼 행을 만들고, 각 칸을 채웁니다. 예를 들어 다음과 같이 이미 수집한 목록에서 PDF 항목만 골라 전달할 수 있습니다.
+
+```python
+result = []
+for row in files:
+    if row[1] == ".pdf":
+        result.append(row)
+
+show_rows(result)
+```
+
+조회 결과가 없는 경우에는 빈 목록을 전달합니다. 표의 행을 제거해도 `files`의 원본 데이터는 변경되지 않습니다. 그림의 `insertRow()`를 사용하는 방법도 있지만, 개수를 미리 알 수 있다면 위처럼 `setRowCount()`로 한 번에 지정할 수 있습니다. 실제 프로젝트에서는 파일 탐색과 검색 함수를 별도로 작성하여 그 반환값을 표에 표시합니다.
+
+[목차로 이동](#pyside6-guide)
+
+## 8. 대화상자
+
+대화상자는 사용자가 폴더를 선택하거나, 프로그램이 작업 결과 또는 오류를 알릴 때 사용합니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-23.png" width="100%" alt="폴더 선택 창과 안내·오류 메시지 창" />
+  <br>
+  <sub>그림 10-23. 폴더 선택 창과 안내·오류 메시지 창</sub>
+</p>
+
+### 폴더 선택
+
+`QFileDialog.getExistingDirectory()`는 선택한 폴더의 경로를 문자열로 반환합니다. 취소하면 빈 문자열을 반환하므로 이전에 선택한 경로를 유지하도록 처리합니다.
+
+다음 예제는 선택한 경로를 읽기 전용 입력 상자에 표시합니다.
+
+```python
+from PySide6.QtWidgets import (
+    QApplication, QWidget, QLineEdit, QPushButton,
+    QHBoxLayout, QFileDialog
+)
+
+app = QApplication([])
+window = QWidget()
+window.setWindowTitle("폴더 선택")
+window.resize(480, 100)
+
+path_entry = QLineEdit()
+path_entry.setReadOnly(True)
+button = QPushButton("폴더 선택")
+
+def choose_folder():
+    folder = QFileDialog.getExistingDirectory(window, "폴더 선택")
+    if folder:
+        path_entry.setText(folder)
+
+layout = QHBoxLayout(window)
+layout.addWidget(path_entry)
+layout.addWidget(button)
+button.clicked.connect(choose_folder)
+
+window.show()
+app.exec()
+```
+
+### 메시지 창
+
+작업이 완료되었거나 오류가 발생했을 때 메시지 창을 표시할 수 있습니다. 다음 코드는 실제 작업 결과를 확인한 뒤 해당 상황에서 호출합니다.
+
+```python
+from PySide6.QtWidgets import QMessageBox
+
+QMessageBox.information(window, "안내", "파일을 저장했습니다.")
+QMessageBox.warning(window, "주의", "폴더를 먼저 선택하세요.")
+QMessageBox.critical(window, "오류", "파일을 찾을 수 없습니다.")
+```
+
+각 호출은 메시지 창을 하나씩 표시합니다. 첫 번째 인수 `window`는 메시지 창의 부모 위젯, 두 번째는 제목, 세 번째는 내용입니다.
+
+[목차로 이동](#pyside6-guide)
+
+## 9. QSS 스타일링
+
+Qt Style Sheets(QSS)는 위젯의 색상, 글꼴, 테두리 등을 변경하는 데 사용합니다. 화면의 배치와 기능이 완성된 후 필요한 부분부터 적용하는 것이 좋습니다.
+
+<p align="center">
+  <img src="./assets/pyside6/fig-24.png" width="100%" alt="QSS 적용 전후의 위젯 디자인 비교" />
+  <br>
+  <sub>그림 10-24. QSS 적용 전후의 위젯 디자인 비교</sub>
+</p>
+
+3.6절의 자료 검색 예제에서 `window.show()` 위에 다음 코드를 추가합니다. `window.setStyleSheet()`를 호출하면 기본 창과 그 안의 대상 위젯에 스타일이 적용됩니다.
+
+```python
+window.setStyleSheet("""
+    QLabel {
+        color: #0B388C;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    QLineEdit {
+        background-color: #EEF6FF;
+        border: 2px solid #6EA8FE;
+        border-radius: 8px;
+        padding: 6px 10px;
+    }
+    QPushButton {
+        background-color: #2F80ED;
+        color: white;
+        border: 1px solid #2F80ED;
+        border-radius: 8px;
+        padding: 6px 16px;
+        font-weight: bold;
+    }
+    QPushButton:hover {
+        background-color: #246AC7;
+    }
+    QPushButton:disabled {
+        background-color: #D9DDE3;
+        color: #727780;
+        border-color: #D9DDE3;
+    }
+""")
+```
+
+| 속성 | 역할 |
+|:---|:---|
+| `color` | 글자색 |
+| `background-color` | 배경색 |
+| `font-size`, `font-weight` | 글자 크기 및 굵기 |
+| `border` | 테두리의 굵기, 종류 및 색상 |
+| `border-radius` | 모서리의 둥근 정도 |
+| `padding` | 위젯 내부의 여백 |
+
+`:hover`는 마우스를 올렸을 때, `:disabled`는 비활성화 상태에 적용하는 선택자입니다. 특정 버튼 하나에만 적용하려면 `button.setStyleSheet()`를 사용할 수 있습니다. 기본 스타일로 돌아가려면 `window.setStyleSheet("")`로 제거합니다.
+
+기본 위젯의 테두리와 글꼴은 운영체제와 Qt 스타일에 따라 다릅니다. 일반적인 QSS로는 운영체제가 그리는 제목 표시줄을 변경하지 않으므로 그림의 제목 표시줄 색상 차이는 비교를 위한 표현입니다. QSS는 이번 프로젝트의 필수 구현 사항이 아닙니다.
+
+[목차로 이동](#pyside6-guide)
+
+## 10. 자주 발생하는 문제
+
+| 증상 | 확인할 내용 |
+|:---|:---|
+| `ModuleNotFoundError: No module named 'PySide6'` | 설치한 Python과 실행하는 Python이 같은지 확인합니다. |
+| 창이 나타나지 않음 | `window.show()`와 `app.exec()`가 있는지 확인합니다. |
+| 위젯이 보이지 않음 | 부모 위젯 또는 레이아웃에 추가했는지 확인합니다. |
+| 레이아웃 경고 발생 | 하나의 창에 서로 다른 최상위 레이아웃을 중복 설정하지 않았는지 확인합니다. |
+| 버튼을 누르기 전에 함수 실행 | `connect(func())`가 아닌 `connect(func)`로 작성합니다. |
+| 위젯이 예상한 위치에 놓이지 않음 | 레이아웃의 방향, 추가 순서, Stretch 및 크기 제한을 확인합니다. |
+| 검색할 때마다 표에 행이 중복됨 | 기존 행을 제거한 뒤 조회 결과를 다시 표시합니다. |
+| 폴더 선택을 취소했는데 기존 경로가 사라짐 | 반환값이 빈 문자열이면 기존 데이터를 변경하지 않습니다. |
+| 창이 응답하지 않음 | 오래 걸리는 탐색이나 반복문이 GUI 이벤트 처리를 막고 있는지 확인합니다. |
 
 ## Reference
 
 - [Qt for Python — Getting Started](https://doc.qt.io/qtforpython-6/gettingstarted.html)
-- [Qt for Python — Signals and Slots](https://doc.qt.io/qtforpython-6/tutorials/basictutorial/signals_and_slots.html)
-- [Qt for Python — Qt Widgets](https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/index.html)
+- [Qt Widgets](https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/index.html)
+- [Layout Management](https://doc.qt.io/qt-6/layout.html)
+- [Signals and Slots](https://doc.qt.io/qtforpython-6/tutorials/basictutorial/signals_and_slots.html)
+- [Qt Style Sheets](https://doc.qt.io/qt-6/stylesheet.html)
 
 ---
 
-<p align="center"><a href="./Data_Processing.md">← 이전</a> &nbsp;·&nbsp; <a href="./GUI_Integration.md">다음 →</a></p>
+<p align="center"><a href="./Data_Processing.md">← 이전</a> &nbsp;·&nbsp; <a href="./README.md">Week 10</a> &nbsp;·&nbsp; <a href="./GUI_Integration.md">다음 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
