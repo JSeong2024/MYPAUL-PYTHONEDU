@@ -125,7 +125,7 @@ const banner = (title, subtitle = "") =>
   `<div class="hero compact"><h1>${title}</h1>${subtitle ? `<strong>${subtitle}</strong>` : ""}</div>`;
 const project = () =>
   banner("File Manager", "파일 관리 프로그램 만들기") +
-  `<h2 class="section-title">프로젝트 개요</h2><div class="overview">${box("project", "핵심 주제", "파일을 탐색하고 메모와 카테고리로 정리하는 프로그램 제작")}${box("goal", "학습 목표", "자료구조 설계, 검색과 분류, GUI 이벤트 처리 및 데이터 저장")}${box("check", "최종 결과물", "Python과 Tkinter를 활용한 파일 관리 프로그램")}</div><h2 class="section-title">진행 일정</h2><p>2026.12.05 — 2027.01.03 · 개발 및 제출</p><p>2027.01.04 — 01.08 · 제출물 검토 및 피드백 준비</p><p>2027.01.09 · 12주차 최종 발표 및 피드백</p><div class="timeline">${[
+  `<h2 class="section-title">프로젝트 개요</h2><div class="overview">${box("project", "핵심 주제", "파일을 탐색하고 메모와 카테고리로 정리하는 프로그램 제작")}${box("goal", "학습 목표", "자료구조 설계, 검색과 분류, GUI 이벤트 처리 및 데이터 저장")}${box("check", "최종 결과물", "Python과 PySide6를 활용한 파일 관리 프로그램")}</div><h2 class="section-title">진행 일정</h2><p>2026.12.05 — 2027.01.03 · 개발 및 제출</p><p>2027.01.04 — 01.08 · 제출물 검토 및 피드백 준비</p><p>2027.01.09 · 12주차 최종 발표 및 피드백</p><div class="timeline">${[
     ["task", "기획 및 분석", "요구사항 이해"],
     ["study", "설계", "자료구조와 기능 설계"],
     ["check", "구현", "기능 구현 및 테스트"],
@@ -134,7 +134,7 @@ const project = () =>
     .map(([i, t, d]) => box(i, t, d))
     .join(
       "",
-    )}</div><div class="two"><div class="panel"><h2>학습 흐름</h2><p>문제 이해 → 구조 설계 → 구현 → 점검 및 제출</p><a href="${guide}Project_Guide.md">프로젝트 가이드 보기 ↗</a></div><div class="panel"><h2>준비물 / 제출 안내</h2><p>Python과 Tkinter를 실행할 수 있는 컴퓨터</p><p>소스 코드, 실행 방법, 테스트 결과 및 실행에 필요한 파일을 준비하세요.</p><a href="${guide}Project_Guide.md">상세 제출 기준 ↗</a></div></div>`;
+    )}</div><div class="two"><div class="panel"><h2>학습 흐름</h2><p>문제 이해 → 구조 설계 → 구현 → 점검 및 제출</p><a href="${guide}Project_Guide.md">프로젝트 가이드 보기 ↗</a></div><div class="panel"><h2>준비물 / 제출 안내</h2><p>로컬 Python 및 PySide6를 실행할 수 있는 컴퓨터</p><p>소스 코드, 실행 방법, 테스트 결과 및 실행에 필요한 파일을 준비하세요.</p><a href="${guide}Project_Guide.md">상세 제출 기준 ↗</a></div></div>`;
 function relatedLink(i) {
   const related = materials[materials[i].related];
   return related

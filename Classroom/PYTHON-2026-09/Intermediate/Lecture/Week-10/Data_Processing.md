@@ -199,6 +199,6 @@ LAB 10.1에서 수집한 파일 정보를 활용하여 조건에 맞는 파일�
 
 ---
 
-<p align="center"><a href="./File_System.md">← 이전</a> &nbsp;·&nbsp; <a href="./GUI_Integration.md">다음 →</a></p>
+<p align="center"><a href="./File_System.md">← 이전</a> &nbsp;·&nbsp; <a href="./PySide6_Guide.md">다음 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>

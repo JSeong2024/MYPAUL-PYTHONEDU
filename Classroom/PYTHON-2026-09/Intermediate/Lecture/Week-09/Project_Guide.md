@@ -4,7 +4,7 @@
 
 이번 프로젝트에서는 **특정 폴더에 저장된 파일을 탐색하고, 파일명·확장자·메모 등의 정보를 활용해 파일을 분류하고 검색**할 수 있는 **파일 관리 프로그램**(**File Manager**)을 제작합니다. 파일을 실제로 옮기지 않고도 카테고리를 통해 자료를 정리할 수 있으며, 반복되는 분류 작업은 **사용자가 설정한 규칙에 따라 자동으로 처리**합니다.
 
-앞서 학습한 `Automation_Programs.md`의 데이터 처리 및 파일 입출력 개념과 `Tkinter_Guide.md`의 GUI 프로그래밍 개념을 종합적으로 활용하는 프로젝트입니다. 아래의 요구사항을 분석한 뒤 필요한 데이터의 구조, 처리 함수, 화면 배치, 이벤트 연결 및 저장 방식을 직접 설계하세요.
+앞서 학습한 `Automation_Programs.md`의 데이터 처리 및 파일 입출력 개념과 GUI 프로그래밍 개념을 종합적으로 활용하는 프로젝트입니다. Week 09에서 학습한 Tkinter는 GUI 기초 자료로 활용하고, 실제 프로젝트의 화면은 Week 10부터 [PySide6](../Week-10/PySide6_Guide.md)(Qt Widgets)로 작성합니다. 아래의 요구사항을 분석한 뒤 필요한 데이터의 구조, 처리 함수, 화면 배치, 이벤트 연결 및 저장 방식을 직접 설계하세요.
 
 ## 1. Overview
 
@@ -53,7 +53,7 @@
 </tr>
 <tr>
 <td align="center">GUI</td>
-<td align="center">Tkinter 및 ttk</td>
+<td align="center">PySide6 (Qt Widgets)</td>
 </tr>
 <tr>
 <td align="center">관리 대상</td>
@@ -502,7 +502,7 @@ flowchart TD
 
 ### 4.2 화면 설계 및 위젯 선택
 
-앞서 학습한 `Entry`, `Button`, `Combobox`, `Treeview`, `Listbox`, `Text`, `Scrollbar`, `messagebox`, `filedialog` 등의 위젯을 활용할 수 있습니다. 모든 위젯을 사용할 필요는 없으며, 각 기능에 적합한 위젯과 배치 방식을 선택하세요.
+[PySide6 Guide](../Week-10/PySide6_Guide.md) 및 [GUI Integration](../Week-10/GUI_Integration.md)을 참고하여 `QLineEdit`, `QPushButton`, `QComboBox`, `QTableWidget`, `QListWidget`, `QPlainTextEdit`, `QScrollBar`, `QMessageBox`, `QFileDialog` 등의 위젯을 활용할 수 있습니다. 모든 위젯을 사용할 필요는 없으며, 각 기능에 적합한 위젯과 배치 방식을 선택하세요.
 
 파일을 선택하면 해당 파일에 대한 정보가 표시되어야 하며, 메모 편집 및 수동 분류 대상도 선택한 파일과 일치해야 합니다. 검색이나 새로고침으로 기존 선택 항목이 화면에서 사라지면 더 이상 해당 항목을 편집하지 않도록 선택 상태를 갱신합니다.
 
@@ -767,10 +767,11 @@ sample_files/
 ## 8. Reference
 
 - [`Automation_Programs.md`](Automation_Programs.md) — 자료구조, 파일 시스템과 경로, 파일 입출력, 예외 처리 및 자동화 프로그램의 설계
-- [`Tkinter_Guide.md`](Tkinter_Guide.md) — 기본 위젯, 레이아웃, 이벤트 처리, Treeview, Filedialog 및 데이터 처리 함수와 GUI 연결
+- [`Tkinter_Guide.md`](Tkinter_Guide.md) — Week 09 GUI 기초
+- [`PySide6_Guide.md`](../Week-10/PySide6_Guide.md) — 기본 위젯, 레이아웃 및 이벤트 연결
+- [`GUI_Integration.md`](../Week-10/GUI_Integration.md) — 폴더 선택, 표 표시 및 조회 조건 갱신
 - [Python 공식 문서 — pathlib](https://docs.python.org/ko/3/library/pathlib.html)
 - [Python 공식 문서 — os](https://docs.python.org/ko/3/library/os.html)
 - [Python 공식 문서 — json](https://docs.python.org/ko/3/library/json.html)
-- [Python 공식 문서 — tkinter](https://docs.python.org/ko/3/library/tkinter.html)
-- [Python 공식 문서 — tkinter.ttk](https://docs.python.org/ko/3/library/tkinter.ttk.html)
-- [Python 공식 문서 — tkinter.filedialog](https://docs.python.org/ko/3/library/dialog.html#module-tkinter.filedialog)
+- [Qt for Python — Getting Started](https://doc.qt.io/qtforpython-6/gettingstarted.html)
+- [Qt for Python — Qt Widgets](https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/index.html)
