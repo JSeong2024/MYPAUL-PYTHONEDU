@@ -1,14 +1,8 @@
 # Week 10 — File System & Data Processing
 
-파일 시스템을 탐색하고, 수집한 파일 정보를 검색과 필터링에 활용합니다. 이번 차시부터 File Manager의 화면은 PySide6로 구성합니다.
+<p align="center"><a href="../Week-09/">← Week 09</a> &nbsp;│&nbsp; <a href="../../Project/File-Manager/">프로젝트 안내</a> &nbsp;│&nbsp; <a href="https://jseong2024.github.io/MYPAUL-PYTHONEDU/docs/2026-09/intermediate/file-manager/">프로젝트 페이지</a></p>
 
-<p align="center">
-  <a href="../Week-09/">← Week 09</a>
-  &nbsp;&nbsp;│&nbsp;&nbsp;
-  <a href="../../Project/File-Manager/">프로젝트 안내</a>
-  &nbsp;&nbsp;│&nbsp;&nbsp;
-  <a href="https://jseong2024.github.io/MYPAUL-PYTHONEDU/docs/2026-09/intermediate/file-manager/">프로젝트 페이지</a>
-</p>
+파일 시스템을 탐색하고, 수집한 파일 정보를 검색과 필터링에 활용합니다. 이번 차시부터 File Manager의 화면은 PySide6로 구성합니다.
 
 ## Learning Materials
 
@@ -79,6 +73,6 @@ python -m venv .venv
 
 ---
 
-<p align="center"><a href="../">← Lecture 목록</a></p>
+<p align="center"><a href="../">← Lecture 목록</a> &nbsp;·&nbsp; <a href="./File_System.md">File System →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>

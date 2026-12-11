@@ -1,8 +1,6 @@
 # GUI와 파일 조회 기능 연결하기
 
-<p align="center"><a href="./README.md">← Week 10</a></p>
-
----
+<p align="center"><a href="./README.md">← Week 10</a> &nbsp;│&nbsp; <a href="../../Project/File-Manager/">프로젝트 안내 →</a></p>
 
 [PySide6 기초](./PySide6_Guide.md)에서 학습한 위젯과 이벤트를 활용하여 파일 탐색과 데이터 처리 기능을 화면에 연결합니다. 기존에 작성한 파일 탐색 및 검색 함수는 그대로 활용할 수 있습니다.
 
@@ -305,6 +303,6 @@ LAB 10.1과 LAB 10.2에서 작성한 기능을 PySide6 화면과 연결하세요
 
 ---
 
-<p align="center"><a href="./PySide6_Guide.md">← 이전</a> &nbsp;·&nbsp; <a href="../../Project/File-Manager/">프로젝트 안내 →</a></p>
+<p align="center"><a href="./PySide6_Guide.md">← 이전</a> &nbsp;·&nbsp; <a href="./README.md">Week 10</a> &nbsp;·&nbsp; <a href="../../Project/File-Manager/">프로젝트 안내 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>

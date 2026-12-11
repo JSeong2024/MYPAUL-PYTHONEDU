@@ -1,8 +1,6 @@
 # 파일 시스템과 경로
 
-<p align="center"><a href="./README.md">← Week 10</a></p>
-
----
+<p align="center"><a href="./README.md">← Week 10</a> &nbsp;│&nbsp; <a href="./Data_Processing.md">Data Processing →</a></p>
 
 파일 탐색기를 열면 폴더 안의 파일과 하위 폴더를 확인할 수 있습니다. Python에서도 지정한 폴더에 어떤 항목이 있는지 조사하고, 파일의 이름과 저장 위치를 수집할 수 있습니다.
 
@@ -253,6 +251,6 @@ for current, dirs, files in os.walk("sample_files", topdown=True, followlinks=Fa
 
 ---
 
-<p align="center"><a href="./Data_Processing.md">다음 학습자료 →</a></p>
+<p align="center"><a href="./README.md">Week 10</a> &nbsp;·&nbsp; <a href="./Data_Processing.md">다음 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
