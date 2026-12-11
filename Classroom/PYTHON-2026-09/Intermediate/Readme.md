@@ -99,7 +99,7 @@ Python의 핵심 개념을 바탕으로 데이터 처리, 자료구조와 알고
 
 **[Mini Project — File Manager](./Project/File-Manager)** · Week 09–12
 
-[과제](./Project/File-Manager/Assignments) · [학습자료](./Project/File-Manager/Resources) · [제출 내역](./Project/File-Manager/Submissions) · [완성작](./Project/File-Manager/Showcase)
+[과제](./Project/File-Manager/Assignments) · [학습자료](./Project/File-Manager/Resources) · [포트폴리오](./Project/File-Manager/Portfolio)
 
 ## 📅 수업 일정
 

@@ -4,7 +4,7 @@ const sections = {
   project: "프로젝트",
   study: "학습자료",
   task: "과제",
-  showcase: "작품모음",
+  portfolio: "포트폴리오",
 };
 const repo =
   "https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Classroom/PYTHON-2026-09/Intermediate/";
@@ -17,7 +17,7 @@ const cards = [
   ["project", "프로젝트 개요 및 진행 자료"],
   ["task", "과제 및 제출 안내"],
   ["study", "수업 자료와 실습"],
-  ["showcase", "완성한 프로젝트 결과물"],
+  ["portfolio", "학생별 과제 및 프로젝트 결과물"],
 ];
 const img = (id, cls = "") =>
   `<img class="${cls}" src="assets/${["goal", "check"].includes(id) ? id + ".png" : id + ".webp"}" alt="">`;
@@ -129,12 +129,12 @@ const project = () =>
     ["task", "기획 및 분석", "요구사항 이해"],
     ["study", "설계", "자료구조와 기능 설계"],
     ["check", "구현", "기능 구현 및 테스트"],
-    ["showcase", "완성 및 제출", "1월 3일까지 최종 점검 및 제출"],
+    ["portfolio", "완성 및 제출", "1월 3일까지 최종 점검 및 제출"],
   ]
     .map(([i, t, d]) => box(i, t, d))
     .join(
       "",
-    )}</div><div class="two"><div class="panel"><h2>학습 흐름</h2><p>문제 이해 → 구조 설계 → 구현 → 점검 및 제출</p><a href="${guide}Project_Guide.md">프로젝트 가이드 보기 ↗</a></div><div class="panel"><h2>준비물 / 제출 안내</h2><p>Python과 Tkinter를 실행할 수 있는 컴퓨터</p><p>소스 코드, 실행 방법, 테스트 결과 및 실행에 필요한 파일를 준비하세요.</p><a href="${guide}Project_Guide.md">상세 제출 기준 ↗</a></div></div>`;
+    )}</div><div class="two"><div class="panel"><h2>학습 흐름</h2><p>문제 이해 → 구조 설계 → 구현 → 점검 및 제출</p><a href="${guide}Project_Guide.md">프로젝트 가이드 보기 ↗</a></div><div class="panel"><h2>준비물 / 제출 안내</h2><p>Python과 Tkinter를 실행할 수 있는 컴퓨터</p><p>소스 코드, 실행 방법, 테스트 결과 및 실행에 필요한 파일을 준비하세요.</p><a href="${guide}Project_Guide.md">상세 제출 기준 ↗</a></div></div>`;
 function relatedLink(i) {
   const related = materials[materials[i].related];
   return related
@@ -215,10 +215,41 @@ function enhanceReading() {
   });
   reader.append(navigation);
 }
+function renderPortfolio() {
+  const base = repo + "Project/File-Manager/Portfolio/";
+  $("page").innerHTML = banner(sections.portfolio) +
+    `<div class="portfolio-intro panel"><div><h2>학생 포트폴리오</h2><p>수강생이 수행한 과제와 프로젝트 결과물을 소개합니다. 학생별 보고서, 소스 코드 및 실행 화면을 확인할 수 있습니다.</p></div><a class="cta" href="${base}">GitHub 포트폴리오 ↗</a></div>
+    <h2 class="section-title">포트폴리오 목록</h2><div id="portfolio-list" class="portfolio-grid"></div>
+    <p class="portfolio-note">공개에 동의한 수강생의 결과물만 게시합니다. 각 결과물의 저작권은 작성자에게 있습니다.</p>`;
+  const list = $("portfolio-list");
+  if (!portfolios.length) {
+    list.className = "panel empty portfolio-empty";
+    list.textContent = "아직 등록된 포트폴리오가 없습니다.";
+    return;
+  }
+  for (const student of portfolios) {
+    const link = document.createElement("a");
+    link.className = "panel portfolio-card";
+    link.href = base + encodeURIComponent(student.folder) + "/";
+    const name = document.createElement("h3");
+    name.textContent = student.name;
+    const summary = document.createElement("p");
+    summary.textContent = student.summary;
+    const action = document.createElement("span");
+    action.textContent = "포트폴리오 보기 →";
+    link.append(name, summary, action);
+    list.append(link);
+  }
+}
 function route() {
   const toolbar = document.querySelector(".tools");
   $("listing").parentElement.after(toolbar);
   let id = location.hash.slice(1) || "home";
+  // Preserve access from previously shared showcase links.
+  if (id === "showcase") {
+    id = "portfolio";
+    history.replaceState(null, "", "#portfolio");
+  }
   const requested = /^doc-\d+$/.test(id) ? Number(id.slice(4)) : -1;
   const doc = materials[requested] ? requested : -1;
   const previous = current;
@@ -240,16 +271,12 @@ function route() {
     filter = current === "home" ? "전체" : sections[current];
   }
   if (current === "project") $("page").innerHTML = project();
-  else if (current === "showcase")
-    $("page").innerHTML =
-      `<h1 class="section-title">프로젝트 결과 살펴보기</h1><div class="show-hero">${img("showcase")}<div><h2>작품모음</h2><p>공개에 동의한 수강생의 완성작을 소개하는 공간입니다.</p><a class="cta" href="${repo}Project/File-Manager/Showcase">GitHub 작품모음 ↗</a></div></div><h2 class="section-title">작품 목록</h2><div class="panel empty">아직 등록된 완성작이 없습니다.</div>`;
+  else if (current === "portfolio") renderPortfolio();
   else if (current === "study" || current === "task") {
     $("page").innerHTML =
-      (current === "study"
-        ? banner(sections.study)
-        : `<div class="page-heading"><a href="#home">홈</a><span aria-hidden="true"> › </span><h1>과제</h1></div>`) +
+      banner(sections[current]) +
       `<div class="reading"><aside class="panel"><details class="list-disclosure" open><summary>${sections[current]} 목록</summary><div id="side-list"></div></details><a class="jump-reader" href="#reading-content">본문으로 이동 ↓</a></aside><article id="reading-content" tabindex="-1" class="reader ${current === "task" ? "task-reader" : ""}">${selection < 0 ? '<p class="empty">등록된 자료가 없습니다.</p>' : current === "task" ? assignment(selection) : materialBody(selection)}</article></div>`;
-    $("page").querySelector(".hero, .page-heading").after(toolbar);
+    $("page").querySelector(".hero").after(toolbar);
     renderList();
     enhanceReading();
     if (matchMedia("(max-width: 720px)").matches && doc >= 0)
