@@ -1,10 +1,10 @@
 <p align="center">
   <picture>
-    <img src="https://github.com/user-attachments/assets/9d0b1e88-2200-4b9c-a35e-923235529d7d" width="100%" alt="Project Banner">
+    <img src="https://raw.githubusercontent.com/JSeong2024/MYPAUL-PYTHONEDU/main/.github/assets/projects/file-manager/banners/project.webp" width="100%" alt="Project Banner">
   </picture>
   <br>
   <picture>
-    <img src="https://github.com/user-attachments/assets/92a5d9a9-ba5f-47a9-b394-f9ea413fb9ad" width="30%" alt="Project">
+    <img src="https://raw.githubusercontent.com/JSeong2024/MYPAUL-PYTHONEDU/main/.github/assets/projects/file-manager/typography/file-manager.png" width="30%" alt="File Manager">
   </picture>
 </p>
 

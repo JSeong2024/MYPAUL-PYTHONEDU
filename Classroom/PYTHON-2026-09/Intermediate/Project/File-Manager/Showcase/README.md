@@ -1,4 +1,8 @@
-<h1 align="center">Showcase</h1>
+<p align="center">
+  <picture>
+    <img src="https://raw.githubusercontent.com/JSeong2024/MYPAUL-PYTHONEDU/main/.github/assets/projects/file-manager/typography/showcase.png" width="30%" alt="Showcase">
+  </picture>
+</p>
 
 <p align="center"><strong>Mini Project — File Manager</strong></p>
 

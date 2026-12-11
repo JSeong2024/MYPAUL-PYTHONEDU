@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <img src="https://github.com/user-attachments/assets/ff924643-192e-4c5d-8d78-d0d66092d5ad" width="100%" alt="Assignments"/>
+    <img src="https://raw.githubusercontent.com/JSeong2024/MYPAUL-PYTHONEDU/main/.github/assets/projects/file-manager/banners/assignments.webp" width="100%" alt="Assignments"/>
   </picture>
 </p>
 

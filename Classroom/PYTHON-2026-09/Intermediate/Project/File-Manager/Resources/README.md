@@ -1,4 +1,8 @@
-<h1 align="center">Resources</h1>
+<p align="center">
+  <picture>
+    <img src="https://raw.githubusercontent.com/JSeong2024/MYPAUL-PYTHONEDU/main/.github/assets/projects/file-manager/banners/resources.webp" width="100%" alt="Resources">
+  </picture>
+</p>
 
 <p align="center"><strong>Mini Project — File Manager</strong></p>
 
