@@ -82,21 +82,21 @@
 
 ## 실행 점검
 
-처음 제공된 `items.txt`로 프로그램을 실행한 뒤, 다음 순서대로 한 번씩 조작하세요. 표의 번호는 화면에 표시되어야 할 분실물의 접수 번호입니다.
+처음 제공된 `items.txt`를 사용하여 검색 및 필터 조건이 적용되지 않은 초기 상태에서 시작하세요. 아래 순서대로 실행 결과를 확인합니다. 표의 번호는 화면에 표시되어야 할 분실물의 접수 번호입니다.
 
 <table align="center">
-  <thead><tr><th align="center">순서</th><th>입력 및 조작</th><th>기대 결과</th></tr></thead>
+  <thead><tr><th align="center">순서</th><th>상태 및 조작</th><th>기대 결과</th></tr></thead>
   <tbody>
-    <tr><td align="center">1</td><td>처음 실행</td><td>101, 102, 103, 104, 105</td></tr>
-    <tr><td align="center">2</td><td>장소를 체육관으로 선택</td><td>101, 104</td></tr>
-    <tr><td align="center">3</td><td>검색어를 '파란'으로 입력</td><td>101</td></tr>
-    <tr><td align="center">4</td><td>101번 메모를 '손잡이에 이름표'로 수정</td><td>일치하는 기록 없음</td></tr>
-    <tr><td align="center">5</td><td>검색어만 해제</td><td>101, 104</td></tr>
-    <tr><td align="center">6</td><td>모든 조건 초기화</td><td>101, 102, 103, 104, 105</td></tr>
-    <tr><td align="center">7</td><td>106번, 물병, 도서관, 흰색 등록</td><td>101, 102, 103, 104, 105, 106</td></tr>
-    <tr><td align="center">8</td><td>102번 삭제</td><td>101, 103, 104, 105, 106</td></tr>
-    <tr><td align="center">9</td><td>장소를 도서관으로 선택</td><td>103, 106</td></tr>
-    <tr><td align="center">10</td><td>저장 및 종료 후 다시 실행</td><td>101, 103, 104, 105, 106</td></tr>
+    <tr><td align="center">1</td><td>초기 상태</td><td>101, 102, 103, 104, 105</td></tr>
+    <tr><td align="center">2</td><td>장소를 ‘체육관’으로 선택</td><td>101, 104</td></tr>
+    <tr><td align="center">3</td><td>검색어에 ‘파란’ 입력</td><td>101</td></tr>
+    <tr><td align="center">4</td><td>101번 기록의 메모를 ‘손잡이에 이름표’로 수정</td><td>일치하는 기록 없음</td></tr>
+    <tr><td align="center">5</td><td>검색어만 지우기</td><td>101, 104</td></tr>
+    <tr><td align="center">6</td><td>검색 및 필터 조건 초기화</td><td>101, 102, 103, 104, 105</td></tr>
+    <tr><td align="center">7</td><td>새 기록 등록(106번, 물병, 도서관, 흰색)</td><td>101, 102, 103, 104, 105, 106</td></tr>
+    <tr><td align="center">8</td><td>102번 기록 삭제</td><td>101, 103, 104, 105, 106</td></tr>
+    <tr><td align="center">9</td><td>장소를 ‘도서관’으로 선택</td><td>103, 106</td></tr>
+    <tr><td align="center">10</td><td>저장 후 프로그램을 종료하고 다시 실행</td><td>101, 103, 104, 105, 106</td></tr>
   </tbody>
 </table>
 
