@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc"><title id="title">자동 분류 규칙은 어떤 순서로 적용될까?</title><desc id="desc">E101은 1번 불일치 후 2번 일치, E102는 1번 일치 후 검사 종료, E103은 두 규칙 모두 불일치하여 미분류.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F6F8" stroke="none" stroke-width="1.7"/>
+<text x="48" y="70" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="45" font-weight="700" fill="#243548" text-anchor="start">자동 분류 규칙은 어떤 순서로 적용될까?</text>
+<text x="50" y="117" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="400" fill="#607287" text-anchor="start">규칙을 앞에서부터 검사하고, 처음 일치한 규칙의 담당 분류를 반환합니다.</text>
+<rect x="48" y="155" width="332" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
+<text x="214" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">장비 기록</text>
+<rect x="400" y="155" width="335" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
+<text x="567.5" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">규칙 1</text>
+<rect x="785" y="155" width="335" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
+<text x="952.5" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">규칙 2</text>
+<rect x="1170" y="155" width="382" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
+<text x="1361" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">담당 분류</text>
+<rect x="400" y="218" width="335" height="81" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="567.5" y="251" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#2D4055" text-anchor="middle">메모에 ‘점검’ 포함</text>
+<text x="567.5" y="281" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">→ 점검 대상</text>
+<rect x="785" y="218" width="335" height="81" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="952.5" y="251" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#2D4055" text-anchor="middle">종류가 ‘촬영’과 일치</text>
+<text x="952.5" y="281" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">→ 촬영 장비</text>
+<text x="64" y="252" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">관리 번호 · 종류 · 메모</text>
+<text x="1361" y="252" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">처음 일치한 규칙의 결과</text>
+<rect x="48" y="315" width="1504" height="146" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="80" y="355" width="28" height="16" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="108" y="359" width="8" height="8" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
+<rect x="91" y="371" width="10" height="9" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="84" y="380" width="24" height="9" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="91" y="389" width="8" height="30" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="83" y="389" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="75" y="401" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="68" y="413" width="8" height="8" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="99" y="389" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="107" y="401" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="115" y="413" width="8" height="8" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<text x="140" y="349" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">E101  ·  삼각대</text>
+<text x="140" y="387" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="start">종류: 촬영</text>
+<text x="140" y="424" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="start">메모: 비어 있음</text>
+<rect x="416" y="342" width="303" height="72" rx="10" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<path d="M441 368 l16 16 m0 -16 l-16 16" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="579.5" y="387" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#607287" text-anchor="middle">불일치</text>
+<rect x="801" y="342" width="303" height="72" rx="10" fill="#E7F4ED" stroke="#94BFAA" stroke-width="1.7"/>
+<path d="M825 377 l8 8 15 -18" fill="none" stroke="#286A53" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="964.5" y="387" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#286A53" text-anchor="middle">일치</text>
+<rect x="1186" y="342" width="350" height="72" rx="10" fill="#EAF0F4" stroke="#D2DCE6" stroke-width="1.7"/>
+<text x="1361" y="387" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="29" font-weight="700" fill="#243548" text-anchor="middle">촬영 장비</text>
+<text x="1361" y="440" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="middle">규칙 2 적용</text>
+<path d="M373 378 H404 M395 371 L404 378 395 385" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M736 378 H785 M776 371 L785 378 776 385" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1120 378 H1170 M1161 371 L1170 378 1161 385" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760" y="363" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="17" font-weight="400" fill="#607287" text-anchor="middle">다음</text>
+<rect x="48" y="475" width="1504" height="146" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="80" y="515" width="28" height="16" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="108" y="519" width="8" height="8" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
+<rect x="91" y="531" width="10" height="9" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="84" y="540" width="24" height="9" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="91" y="549" width="8" height="30" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="83" y="549" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="75" y="561" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="68" y="573" width="8" height="8" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="99" y="549" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="107" y="561" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="115" y="573" width="8" height="8" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<text x="140" y="509" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">E102  ·  삼각대</text>
+<text x="140" y="547" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="start">종류: 촬영</text>
+<text x="140" y="584" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#2D4055" text-anchor="start">메모: 고정 나사 점검</text>
+<rect x="416" y="502" width="303" height="72" rx="10" fill="#E7F4ED" stroke="#94BFAA" stroke-width="1.7"/>
+<path d="M440 537 l8 8 15 -18" fill="none" stroke="#286A53" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="579.5" y="547" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#286A53" text-anchor="middle">일치</text>
+<rect x="801" y="502" width="303" height="72" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="952.5" y="546" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="400" fill="#8798AA" text-anchor="middle">검사하지 않음</text>
+<rect x="1186" y="502" width="350" height="72" rx="10" fill="#EAF0F4" stroke="#D2DCE6" stroke-width="1.7"/>
+<text x="1361" y="547" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="29" font-weight="700" fill="#243548" text-anchor="middle">점검 대상</text>
+<text x="1361" y="600" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="middle">규칙 1 적용</text>
+<path d="M373 538 H404 M395 531 L404 538 395 545" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M567 574 V600 H1151 V538 H1170 M1161 531 L1170 538 1161 545" fill="none" stroke="#286A53" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="739" y="584" width="234" height="29" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1.7"/>
+<text x="856" y="606" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#286A53" text-anchor="middle">반환 후 검사 종료</text>
+<rect x="48" y="635" width="1504" height="146" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="78" y="679" width="8" height="17" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
+<rect x="96" y="679" width="8" height="17" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
+<rect x="72" y="696" width="38" height="19" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="82" y="715" width="18" height="9" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="87" y="724" width="8" height="13" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="87" y="737" width="29" height="7" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<text x="140" y="669" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">E103  ·  연장선</text>
+<text x="140" y="707" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="start">종류: 전기</text>
+<text x="140" y="744" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="start">메모: 비어 있음</text>
+<rect x="416" y="662" width="303" height="72" rx="10" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<path d="M441 688 l16 16 m0 -16 l-16 16" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="579.5" y="707" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#607287" text-anchor="middle">불일치</text>
+<rect x="801" y="662" width="303" height="72" rx="10" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<path d="M826 688 l16 16 m0 -16 l-16 16" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="964.5" y="707" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#607287" text-anchor="middle">불일치</text>
+<rect x="1186" y="662" width="350" height="72" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7"/>
+<text x="1361" y="707" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="29" font-weight="700" fill="#243548" text-anchor="middle">미분류</text>
+<text x="1361" y="760" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="middle">일치하는 규칙 없음</text>
+<path d="M373 698 H404 M395 691 L404 698 395 705" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M736 698 H785 M776 691 L785 698 776 705" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1120 698 H1170 M1161 691 L1170 698 1161 705" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760" y="683" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="17" font-weight="400" fill="#607287" text-anchor="middle">다음</text>
+<rect x="48" y="811" width="1504" height="60" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="800" y="850" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#243548" text-anchor="middle">조건에 맞으면 즉시 반환하고, 모든 규칙이 불일치할 때만 ‘미분류’를 반환합니다.</text>
+</svg>

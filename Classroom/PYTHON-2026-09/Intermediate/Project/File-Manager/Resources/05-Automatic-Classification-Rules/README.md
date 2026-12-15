@@ -28,6 +28,12 @@
   <li>모든 규칙을 검사해도 맞는 조건이 없으면 ‘미분류’를 반환합니다.</li>
 </ol>
 
+<p align="center">
+  <picture>
+    <img src="images/automatic-classification-rule-order.svg" width="100%" alt="자동 분류 규칙을 순서대로 검사하고 처음 일치한 규칙을 적용하는 과정">
+  </picture>
+</p>
+
 <pre><code class="language-python">equipment = [
     {"id": "E101", "name": "삼각대", "kind": "촬영", "memo": ""},
     {"id": "E102", "name": "삼각대", "kind": "촬영", "memo": "고정 나사 점검"},
