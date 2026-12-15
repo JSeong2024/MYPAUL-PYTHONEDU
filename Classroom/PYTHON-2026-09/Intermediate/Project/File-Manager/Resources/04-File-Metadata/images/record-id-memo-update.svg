@@ -1,94 +1,478 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
 <title id="title">관리 번호로 원하는 기록만 수정하기</title>
-<desc id="desc">E101은 관리 번호가 일치하지 않아 다음 기록을 검사합니다. E102는 관리 번호가 일치하여 메모를 고정 나사 점검으로 수정하고 break로 반복문을 종료합니다. E103은 검사하지 않으며 기존 기록은 유지됩니다.</desc>
-<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F6F8" stroke="none" stroke-width="1.7"/>
-<text x="48" y="70" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="45" font-weight="700" fill="#243548" text-anchor="start">관리 번호로 원하는 기록만 수정하기</text>
-<text x="50" y="117" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="400" fill="#607287" text-anchor="start">이름이 같아도 관리 번호가 다른 장비는 각각의 기록으로 구별할 수 있습니다.</text>
-<rect x="48" y="155" width="350" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
-<text x="223" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">장비 기록</text>
-<rect x="418" y="155" width="320" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
-<text x="578" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">관리 번호 비교</text>
-<rect x="758" y="155" width="330" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
-<text x="923" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">수정 전 메모</text>
-<rect x="1150" y="155" width="402" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
-<text x="1351" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">수정 후 메모</text>
-<rect x="48" y="230" width="1504" height="160" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
-<rect x="88" y="278" width="28" height="16" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="116" y="282" width="8" height="8" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
-<rect x="99" y="294" width="10" height="9" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="92" y="303" width="24" height="9" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="99" y="312" width="8" height="30" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="91" y="312" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="83" y="324" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="76" y="336" width="8" height="8" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="107" y="312" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="115" y="324" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="123" y="336" width="8" height="8" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="145" y="247" width="108" height="36" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
-<text x="199" y="273" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#243548" text-anchor="middle">E101</text>
-<text x="145" y="315" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="28" font-weight="700" fill="#243548" text-anchor="start">삼각대</text>
-<text x="145" y="350" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">방송실 · 촬영</text>
-<path d="M383 291 H418 M409 284 L418 291 409 298" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="438" y="247" width="280" height="86" rx="10" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
-<text x="578" y="281" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#2D4055" text-anchor="middle">E101 ≠ E102</text>
-<text x="578" y="313" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#607287" text-anchor="middle">불일치</text>
-<text x="578" y="367" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">다음 기록 검사</text>
-<rect x="778" y="247" width="290" height="86" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="923" y="298" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="400" fill="#607287" text-anchor="middle">비어 있음</text>
-<path d="M1099 291 H1139 M1130 284 L1139 291 1130 298" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1170" y="247" width="362" height="86" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="1351" y="298" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="400" fill="#607287" text-anchor="middle">비어 있음</text>
-<text x="1351" y="367" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">기존 값 유지</text>
-<path d="M578 387 V407 M570 399 L578 407 586 399" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="48" y="410" width="1504" height="160" rx="12" fill="#FFFFFF" stroke="#94BFAA" stroke-width="2.6"/>
-<rect x="88" y="458" width="28" height="16" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="116" y="462" width="8" height="8" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
-<rect x="99" y="474" width="10" height="9" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="92" y="483" width="24" height="9" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="99" y="492" width="8" height="30" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="91" y="492" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="83" y="504" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="76" y="516" width="8" height="8" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="107" y="492" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="115" y="504" width="8" height="12" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="123" y="516" width="8" height="8" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="145" y="427" width="108" height="36" rx="7" fill="#E7F4ED" stroke="#94BFAA" stroke-width="1.7"/>
-<text x="199" y="453" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#286A53" text-anchor="middle">E102</text>
-<text x="145" y="495" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="28" font-weight="700" fill="#243548" text-anchor="start">삼각대</text>
-<text x="145" y="530" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">강당 · 촬영</text>
-<path d="M383 471 H418 M409 464 L418 471 409 478" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="438" y="427" width="280" height="86" rx="10" fill="#E7F4ED" stroke="#94BFAA" stroke-width="1.7"/>
-<text x="578" y="461" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#286A53" text-anchor="middle">E102 == E102</text>
-<text x="578" y="493" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#286A53" text-anchor="middle">일치</text>
-<text x="578" y="547" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#286A53" text-anchor="middle">메모 수정 후 break</text>
-<rect x="778" y="427" width="290" height="86" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="923" y="478" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="400" fill="#607287" text-anchor="middle">비어 있음</text>
-<path d="M1099 471 H1139 M1130 464 L1139 471 1130 478" fill="none" stroke="#286A53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1170" y="427" width="362" height="86" rx="10" fill="#E7F4ED" stroke="#94BFAA" stroke-width="2"/>
-<path d="M1194 471 l8 8 15 -18" fill="none" stroke="#286A53" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1355" y="478" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="29" font-weight="700" fill="#286A53" text-anchor="middle">고정 나사 점검</text>
-<text x="1351" y="547" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#286A53" text-anchor="middle">메모 변경</text>
-<rect x="48" y="590" width="1504" height="160" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
-<rect x="86" y="642" width="8" height="17" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
-<rect x="104" y="642" width="8" height="17" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
-<rect x="80" y="659" width="38" height="19" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="90" y="678" width="18" height="9" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
-<rect x="95" y="687" width="8" height="13" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="95" y="700" width="29" height="7" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
-<rect x="145" y="607" width="108" height="36" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
-<text x="199" y="633" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#243548" text-anchor="middle">E103</text>
-<text x="145" y="675" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="28" font-weight="700" fill="#243548" text-anchor="start">연장선</text>
-<text x="145" y="710" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">동아리실 · 전기</text>
-<path d="M383 651 H418 M409 644 L418 651 409 658" fill="none" stroke="#D2DCE6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="438" y="607" width="280" height="86" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="8 6"/>
-<text x="578" y="657" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#8798AA" text-anchor="middle">검사하지 않음</text>
-<text x="578" y="727" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">이미 반복문 종료</text>
-<rect x="778" y="607" width="290" height="86" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="923" y="658" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="400" fill="#607287" text-anchor="middle">비어 있음</text>
-<path d="M1099 651 H1139 M1130 644 L1139 651 1130 658" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1170" y="607" width="362" height="86" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="1351" y="658" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="400" fill="#607287" text-anchor="middle">비어 있음</text>
-<text x="1351" y="727" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">기존 값 유지</text>
-<rect x="48" y="811" width="1504" height="60" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
-<text x="800" y="850" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#243548" text-anchor="middle">관리 번호가 일치한 기록만 수정하고, break로 반복문을 종료합니다.</text>
+<desc id="desc">E101은 관리 번호가 일치하지 않아 다음 기록을 검사합니다. E102는 관리 번호가 일치하여 메모를 고정 나사 점검으로 수정한 뒤 break로 반복문을 종료합니다. E103은 검사하지 않으며 기존 기록은 유지됩니다.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F2F4F6" stroke="none" stroke-width="1.8"/>
+<rect x="45" y="32" width="9" height="85" rx="5" fill="#B77B12" stroke="none" stroke-width="1.8"/>
+<g aria-label="관리 번호로 원하는 기록만 수정하기" fill="#243548" transform="translate(73.000 72) scale(0.045000 -0.045000)">
+<path d="M82 770V664H426C425 609 421 541 406 455L535 440C557 556 557 647 557 712V770ZM39 268C198 269 414 273 605 308L596 403C511 391 418 384 327 379V554H196V375L27 374ZM646 838V145H780V446H891V555H780V838ZM162 206V-73H810V34H296V206Z" transform="translate(0 0)"/>
+<path d="M678 839V-90H812V839ZM89 760V653H391V506H91V125H173C341 125 478 131 628 158L614 265C484 242 366 235 226 234V401H526V760Z" transform="translate(920 0)"/>
+<path d="M211 534H387V404H211ZM79 776V298H518V485H682V154H816V837H682V592H518V776H387V636H211V776ZM203 221V-73H836V34H336V221Z" transform="translate(2067 0)"/>
+<path d="M457 474C573 474 635 449 635 396C635 343 573 319 457 319C341 319 279 343 279 396C279 449 341 474 457 474ZM392 828V722H77V616H840V722H525V828ZM457 577C264 577 144 510 144 396C144 295 237 231 392 218V111H41V4H880V111H525V218C678 232 771 296 771 396C771 510 650 577 457 577Z" transform="translate(2987 0)"/>
+<path d="M137 366V260H393V121H41V13H880V121H525V260H806V366H269V469H785V778H136V672H653V573H137Z" transform="translate(3907 0)"/>
+<path d="M335 806C199 806 104 739 104 640C104 541 199 476 335 476C470 476 566 541 566 640C566 739 470 806 335 806ZM335 709C397 709 439 686 439 640C439 596 397 572 335 572C273 572 230 596 230 640C230 686 273 709 335 709ZM54 322C123 322 201 323 282 327V203H153V-73H841V34H286V160H415V335C489 340 563 349 635 361L626 456C432 431 206 429 37 428ZM513 300V209H687V136H820V838H687V300Z" transform="translate(5054 0)"/>
+<path d="M308 542C173 542 73 451 73 322C73 192 173 101 308 101C442 101 542 192 542 322C542 451 442 542 308 542ZM308 434C370 434 415 393 415 322C415 251 370 209 308 209C245 209 200 251 200 322C200 393 245 434 308 434ZM634 837V-89H767V366H900V476H767V837ZM240 822V701H36V595H576V701H374V822Z" transform="translate(5974 0)"/>
+<path d="M41 386V280H879V386ZM144 805V482H786V588H277V805ZM136 207V-69H791V38H269V207Z" transform="translate(6894 0)"/>
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(8041 0)"/>
+<path d="M133 184V78H650V-86H783V184ZM145 508V407H394V341H41V236H879V341H526V407H795V508H276V569H777V820H144V719H646V663H145Z" transform="translate(8961 0)"/>
+<path d="M67 762V314H509V762ZM378 656V419H198V656ZM636 837V162H769V461H892V570H769V837ZM172 228V-73H802V34H306V228Z" transform="translate(9881 0)"/>
+<path d="M390 811V767C390 659 284 538 72 509L124 402C285 427 401 502 461 601C520 502 636 427 797 402L849 509C637 538 531 660 531 767V811ZM41 335V227H390V-89H523V227H879V335Z" transform="translate(11028 0)"/>
+<path d="M502 267C306 267 185 200 185 89C185 -25 306 -90 502 -90C698 -90 819 -25 819 89C819 200 698 267 502 267ZM502 166C622 166 686 141 686 89C686 36 622 11 502 11C381 11 317 36 317 89C317 141 381 166 502 166ZM682 837V614H542V506H682V287H816V837ZM72 781V676H255C251 560 185 443 36 392L103 287C212 324 285 399 325 492C365 410 433 344 534 311L599 415C458 462 393 570 389 676H570V781Z" transform="translate(11948 0)"/>
+<path d="M308 542C173 542 73 451 73 322C73 192 173 101 308 101C442 101 542 192 542 322C542 451 442 542 308 542ZM308 434C370 434 415 393 415 322C415 251 370 209 308 209C245 209 200 251 200 322C200 393 245 434 308 434ZM634 837V-89H767V366H900V476H767V837ZM240 822V701H36V595H576V701H374V822Z" transform="translate(12868 0)"/>
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(13788 0)"/>
+</g>
+<g aria-label="이름이 같아도 관리 번호는 다릅니다." fill="#48596D" transform="translate(73.000 113) scale(0.027000 -0.027000)">
+<path d="M707 827V-79H790V827ZM313 757C179 757 83 634 83 442C83 249 179 126 313 126C446 126 542 249 542 442C542 634 446 757 313 757ZM313 683C401 683 462 588 462 442C462 295 401 200 313 200C224 200 163 295 163 442C163 588 224 683 313 683Z" transform="translate(0 0)"/>
+<path d="M49 360V293H869V360ZM160 211V-66H765V211ZM683 144V2H241V144ZM155 502V437H783V502H237V590H764V805H153V739H682V652H155Z" transform="translate(920 0)"/>
+<path d="M707 827V-79H790V827ZM313 757C179 757 83 634 83 442C83 249 179 126 313 126C446 126 542 249 542 442C542 634 446 757 313 757ZM313 683C401 683 462 588 462 442C462 295 401 200 313 200C224 200 163 295 163 442C163 588 224 683 313 683Z" transform="translate(1840 0)"/>
+<path d="M669 827V344H752V548H885V617H752V827ZM91 763V696H418C406 556 280 443 53 394L87 326C352 387 510 536 510 763ZM182 -2V-66H777V-2H265V90H746V152H265V240H756V303H182Z" transform="translate(2984 0)"/>
+<path d="M290 757C157 757 63 634 63 442C63 249 157 126 290 126C423 126 517 249 517 442C517 634 423 757 290 757ZM290 683C378 683 438 588 438 442C438 295 378 200 290 200C203 200 142 295 142 442C142 588 203 683 290 683ZM662 827V-78H745V396H893V466H745V827Z" transform="translate(3904 0)"/>
+<path d="M154 754V337H417V105H50V36H870V105H499V337H775V404H237V686H766V754Z" transform="translate(4824 0)"/>
+<path d="M99 757V688H466C466 631 463 555 442 449L524 441C547 559 547 650 547 709V757ZM53 290C212 290 428 294 615 326L610 387C518 374 416 367 317 363V555H235V360C167 358 101 358 44 358ZM670 827V146H754V463H883V533H754V827ZM182 208V-58H783V10H265V208Z" transform="translate(5968 0)"/>
+<path d="M709 827V-79H791V827ZM100 743V675H434V487H102V140H177C333 140 469 146 632 173L624 241C466 216 334 209 186 209V420H518V743Z" transform="translate(6888 0)"/>
+<path d="M177 542H421V378H177ZM94 766V311H503V504H711V157H794V826H711V572H503V766H421V607H177V766ZM213 222V-58H815V10H296V222Z" transform="translate(8032 0)"/>
+<path d="M458 500C589 500 670 461 670 394C670 327 589 288 458 288C326 288 246 327 246 394C246 461 326 500 458 500ZM417 812V694H90V626H825V694H499V812ZM458 566C275 566 162 502 162 394C162 293 258 231 417 222V96H50V28H870V96H499V222C657 231 754 293 754 394C754 502 640 566 458 566Z" transform="translate(8952 0)"/>
+<path d="M49 366V299H869V366ZM160 794V488H775V555H242V794ZM154 208V-56H780V12H237V208Z" transform="translate(9872 0)"/>
+<path d="M662 827V-79H745V401H893V470H745V827ZM89 739V147H160C330 147 448 152 588 177L578 248C446 224 331 217 171 217V671H508V739Z" transform="translate(11016 0)"/>
+<path d="M49 378V311H869V378ZM159 253V-65H765V253H683V165H241V253ZM241 101H683V1H241ZM155 513V448H783V513H237V598H764V806H153V742H682V660H155Z" transform="translate(11936 0)"/>
+<path d="M708 827V-78H790V827ZM107 227V155H181C324 155 467 166 625 199L614 269C465 239 325 227 189 227V738H107Z" transform="translate(12856 0)"/>
+<path d="M662 827V-79H745V401H893V470H745V827ZM89 739V147H160C330 147 448 152 588 177L578 248C446 224 331 217 171 217V671H508V739Z" transform="translate(13776 0)"/>
+<path d="M139 -13C175 -13 205 15 205 56C205 98 175 126 139 126C102 126 73 98 73 56C73 15 102 -13 139 -13Z" transform="translate(14696 0)"/>
+</g>
+<rect x="42" y="150" width="598" height="58" rx="13" fill="#243548" stroke="none" stroke-width="1.8"/>
+<g aria-label="수정 전" fill="#FFFFFF" transform="translate(296.195 189) scale(0.030000 -0.030000)">
+<path d="M390 811V767C390 659 284 538 72 509L124 402C285 427 401 502 461 601C520 502 636 427 797 402L849 509C637 538 531 660 531 767V811ZM41 335V227H390V-89H523V227H879V335Z" transform="translate(0 0)"/>
+<path d="M502 267C306 267 185 200 185 89C185 -25 306 -90 502 -90C698 -90 819 -25 819 89C819 200 698 267 502 267ZM502 166C622 166 686 141 686 89C686 36 622 11 502 11C381 11 317 36 317 89C317 141 381 166 502 166ZM682 837V614H542V506H682V287H816V837ZM72 781V676H255C251 560 185 443 36 392L103 287C212 324 285 399 325 492C365 410 433 344 534 311L599 415C458 462 393 570 389 676H570V781Z" transform="translate(920 0)"/>
+<path d="M682 837V598H537V491H682V162H816V837ZM204 219V-73H837V34H337V219ZM72 775V669H255V658C255 540 188 420 36 369L102 263C210 300 284 373 324 465C364 382 432 315 534 282L599 385C453 435 389 549 389 658V669H570V775Z" transform="translate(2067 0)"/>
+</g>
+<rect x="680" y="150" width="240" height="58" rx="13" fill="#243548" stroke="none" stroke-width="1.8"/>
+<g aria-label="관리 번호 비교" fill="#FFFFFF" transform="translate(710.390 189) scale(0.030000 -0.030000)">
+<path d="M82 770V664H426C425 609 421 541 406 455L535 440C557 556 557 647 557 712V770ZM39 268C198 269 414 273 605 308L596 403C511 391 418 384 327 379V554H196V375L27 374ZM646 838V145H780V446H891V555H780V838ZM162 206V-73H810V34H296V206Z" transform="translate(0 0)"/>
+<path d="M678 839V-90H812V839ZM89 760V653H391V506H91V125H173C341 125 478 131 628 158L614 265C484 242 366 235 226 234V401H526V760Z" transform="translate(920 0)"/>
+<path d="M211 534H387V404H211ZM79 776V298H518V485H682V154H816V837H682V592H518V776H387V636H211V776ZM203 221V-73H836V34H336V221Z" transform="translate(2067 0)"/>
+<path d="M457 474C573 474 635 449 635 396C635 343 573 319 457 319C341 319 279 343 279 396C279 449 341 474 457 474ZM392 828V722H77V616H840V722H525V828ZM457 577C264 577 144 510 144 396C144 295 237 231 392 218V111H41V4H880V111H525V218C678 232 771 296 771 396C771 510 650 577 457 577Z" transform="translate(2987 0)"/>
+<path d="M676 839V-90H809V839ZM86 765V126H542V765H410V539H218V765ZM218 436H410V232H218Z" transform="translate(4134 0)"/>
+<path d="M122 759V653H670C670 546 669 422 639 254L771 241C803 428 803 556 803 669V759ZM446 422V131H348V422H217V131H41V23H879V131H576V422Z" transform="translate(5054 0)"/>
+</g>
+<rect x="960" y="150" width="598" height="58" rx="13" fill="#243548" stroke="none" stroke-width="1.8"/>
+<g aria-label="수정 후" fill="#FFFFFF" transform="translate(1214.195 189) scale(0.030000 -0.030000)">
+<path d="M390 811V767C390 659 284 538 72 509L124 402C285 427 401 502 461 601C520 502 636 427 797 402L849 509C637 538 531 660 531 767V811ZM41 335V227H390V-89H523V227H879V335Z" transform="translate(0 0)"/>
+<path d="M502 267C306 267 185 200 185 89C185 -25 306 -90 502 -90C698 -90 819 -25 819 89C819 200 698 267 502 267ZM502 166C622 166 686 141 686 89C686 36 622 11 502 11C381 11 317 36 317 89C317 141 381 166 502 166ZM682 837V614H542V506H682V287H816V837ZM72 781V676H255C251 560 185 443 36 392L103 287C212 324 285 399 325 492C365 410 433 344 534 311L599 415C458 462 393 570 389 676H570V781Z" transform="translate(920 0)"/>
+<path d="M459 601C260 601 142 544 142 442C142 340 260 282 459 282C659 282 777 340 777 442C777 544 659 601 459 601ZM459 502C580 502 639 484 639 442C639 400 580 381 459 381C338 381 280 400 280 442C280 484 338 502 459 502ZM393 838V741H80V637H835V741H525V838ZM41 238V132H393V-89H525V132H880V238Z" transform="translate(2067 0)"/>
+</g>
+<rect x="42" y="221" width="598" height="51" rx="9" fill="#E7EBEF" stroke="#A2AEBE" stroke-width="1.6"/>
+<g aria-label="장비 기록" fill="#243548" transform="translate(64.000 255) scale(0.025000 -0.025000)">
+<path d="M467 272C275 272 153 204 153 92C153 -22 275 -89 467 -89C659 -89 780 -22 780 92C780 204 659 272 467 272ZM467 168C585 168 648 144 648 92C648 39 585 14 467 14C349 14 286 39 286 92C286 144 349 168 467 168ZM62 776V670H247C245 554 178 437 28 387L94 282C204 318 277 391 318 484C358 406 427 345 529 314L593 418C447 461 383 564 381 670H563V776ZM636 837V288H769V516H892V625H769V837Z" transform="translate(0 0)"/>
+<path d="M676 839V-90H809V839ZM86 765V126H542V765H410V539H218V765ZM218 436H410V232H218Z" transform="translate(920 0)"/>
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(2067 0)"/>
+<path d="M133 184V78H650V-86H783V184ZM145 508V407H394V341H41V236H879V341H526V407H795V508H276V569H777V820H144V719H646V663H145Z" transform="translate(2987 0)"/>
+</g>
+<g aria-label="메모" fill="#243548" transform="translate(484.000 255) scale(0.025000 -0.025000)">
+<path d="M309 639V246H191V639ZM710 838V-88H836V838ZM521 823V501H432V743H67V143H432V394H521V-47H645V823Z" transform="translate(0 0)"/>
+<path d="M657 664V420H260V664ZM129 769V314H393V127H41V19H880V127H525V314H788V769Z" transform="translate(920 0)"/>
+</g>
+<rect x="960" y="221" width="598" height="51" rx="9" fill="#E7EBEF" stroke="#A2AEBE" stroke-width="1.6"/>
+<g aria-label="장비 기록" fill="#243548" transform="translate(982.000 255) scale(0.025000 -0.025000)">
+<path d="M467 272C275 272 153 204 153 92C153 -22 275 -89 467 -89C659 -89 780 -22 780 92C780 204 659 272 467 272ZM467 168C585 168 648 144 648 92C648 39 585 14 467 14C349 14 286 39 286 92C286 144 349 168 467 168ZM62 776V670H247C245 554 178 437 28 387L94 282C204 318 277 391 318 484C358 406 427 345 529 314L593 418C447 461 383 564 381 670H563V776ZM636 837V288H769V516H892V625H769V837Z" transform="translate(0 0)"/>
+<path d="M676 839V-90H809V839ZM86 765V126H542V765H410V539H218V765ZM218 436H410V232H218Z" transform="translate(920 0)"/>
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(2067 0)"/>
+<path d="M133 184V78H650V-86H783V184ZM145 508V407H394V341H41V236H879V341H526V407H795V508H276V569H777V820H144V719H646V663H145Z" transform="translate(2987 0)"/>
+</g>
+<g aria-label="메모" fill="#243548" transform="translate(1402.000 255) scale(0.025000 -0.025000)">
+<path d="M309 639V246H191V639ZM710 838V-88H836V838ZM521 823V501H432V743H67V143H432V394H521V-47H645V823Z" transform="translate(0 0)"/>
+<path d="M657 664V420H260V664ZM129 769V314H393V127H41V19H880V127H525V314H788V769Z" transform="translate(920 0)"/>
+</g>
+<rect x="680" y="221" width="240" height="51" rx="9" fill="#FFF2CD" stroke="#B77B12" stroke-width="1.8"/>
+<g aria-label="id == &quot;E102&quot;" fill="#243548" transform="translate(720.505 255) scale(0.026000 -0.026000)">
+<path d="M79 0H226V560H79ZM153 651C203 651 238 682 238 731C238 779 203 811 153 811C101 811 68 779 68 731C68 682 101 651 153 651Z" transform="translate(0 0)"/>
+<path d="M276 -14C334 -14 390 17 431 58H435L446 0H566V798H419V601L424 513C384 550 345 574 282 574C162 574 47 462 47 280C47 96 136 -14 276 -14ZM314 107C240 107 198 165 198 282C198 393 251 453 314 453C350 453 385 442 419 411V165C387 123 353 107 314 107Z" transform="translate(304 0)"/>
+<path d="M39 452H551V556H39ZM39 193H551V298H39Z" transform="translate(1175 0)"/>
+<path d="M39 452H551V556H39ZM39 193H551V298H39Z" transform="translate(1765 0)"/>
+<path d="M121 425H203L232 641L237 779H87L92 641ZM371 425H453L482 641L487 779H337L342 641Z" transform="translate(2582 0)"/>
+<path d="M91 0H556V124H239V322H498V446H239V617H545V741H91Z" transform="translate(3156 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(3771 0)"/>
+<path d="M295 -14C446 -14 546 118 546 374C546 628 446 754 295 754C144 754 44 629 44 374C44 118 144 -14 295 -14ZM295 101C231 101 183 165 183 374C183 580 231 641 295 641C359 641 406 580 406 374C406 165 359 101 295 101Z" transform="translate(4361 0)"/>
+<path d="M43 0H539V124H379C344 124 295 120 257 115C392 248 504 392 504 526C504 664 411 754 271 754C170 754 104 715 35 641L117 562C154 603 198 638 252 638C323 638 363 592 363 519C363 404 245 265 43 85Z" transform="translate(4951 0)"/>
+<path d="M121 425H203L232 641L237 779H87L92 641ZM371 425H453L482 641L487 779H337L342 641Z" transform="translate(5541 0)"/>
+</g>
+<rect x="42" y="290" width="598" height="144" rx="12" fill="#FFFFFF" stroke="#A2AEBE" stroke-width="1.8"/>
+<rect x="76" y="328" width="35" height="17" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="111" y="332" width="9" height="9" rx="0" fill="#546273" stroke="none" stroke-width="0"/>
+<rect x="88" y="345" width="11" height="10" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="81" y="355" width="25" height="10" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="88" y="365" width="9" height="30" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="79" y="365" width="9" height="13" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="71" y="378" width="8" height="12" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="63" y="390" width="8" height="9" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="97" y="365" width="9" height="13" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="106" y="378" width="8" height="12" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="114" y="390" width="9" height="9" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="143" y="305" width="113" height="36" rx="8" fill="#E7EBEF" stroke="none" stroke-width="1.3"/>
+<g aria-label="E101" fill="#243548" transform="translate(168.495 331) scale(0.026000 -0.026000)">
+<path d="M91 0H556V124H239V322H498V446H239V617H545V741H91Z" transform="translate(0 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(615 0)"/>
+<path d="M295 -14C446 -14 546 118 546 374C546 628 446 754 295 754C144 754 44 629 44 374C44 118 144 -14 295 -14ZM295 101C231 101 183 165 183 374C183 580 231 641 295 641C359 641 406 580 406 374C406 165 359 101 295 101Z" transform="translate(1205 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(1795 0)"/>
+</g>
+<g aria-label="삼각대 · 방송실" fill="#243548" transform="translate(143.000 373) scale(0.026000 -0.026000)">
+<path d="M167 266V-79H769V266ZM639 162V26H298V162ZM248 790V712C248 587 184 463 28 411L98 306C206 343 279 417 319 511C358 430 425 366 522 332L591 435C445 484 383 599 383 715V790ZM636 837V302H769V519H892V628H769V837Z" transform="translate(0 0)"/>
+<path d="M151 261V156H636V-89H769V261ZM636 838V300H769V513H892V622H769V838ZM75 786V680H368C348 557 235 455 28 403L83 300C357 371 511 539 511 786Z" transform="translate(920 0)"/>
+<path d="M502 822V-45H625V374H709V-88H836V838H709V481H625V822ZM67 730V120H132C250 120 348 124 461 145L450 253C363 237 284 232 198 230V623H408V730Z" transform="translate(1840 0)"/>
+<path d="M295 276C346 276 386 318 386 372C386 426 346 468 295 468C242 468 203 426 203 372C203 318 242 276 295 276Z" transform="translate(2987 0)"/>
+<path d="M467 272C275 272 153 204 153 91C153 -23 275 -90 467 -90C659 -90 780 -23 780 91C780 204 659 272 467 272ZM467 167C585 167 648 143 648 91C648 38 585 13 467 13C349 13 286 38 286 91C286 143 349 167 467 167ZM67 779V343H512V779H381V664H199V779ZM199 562H381V447H199ZM636 837V292H769V513H892V622H769V837Z" transform="translate(3806 0)"/>
+<path d="M457 241C256 241 136 181 136 76C136 -30 256 -89 457 -89C658 -89 779 -30 779 76C779 181 658 241 457 241ZM457 141C582 141 644 121 644 76C644 31 582 10 457 10C332 10 270 31 270 76C270 121 332 141 457 141ZM40 396V291H878V396H524V509H391V396ZM390 821V793C390 690 290 584 82 558L131 454C287 477 399 543 457 633C515 542 627 478 784 454L833 558C623 584 525 686 525 793V821Z" transform="translate(4726 0)"/>
+<path d="M677 837V370H810V837ZM194 21V-83H833V21H325V78H810V329H193V227H678V173H194ZM258 816V747C258 634 191 518 36 471L100 366C210 399 285 470 327 558C368 477 440 413 545 382L609 486C459 529 393 637 393 747V816Z" transform="translate(5646 0)"/>
+</g>
+<g aria-label="종류: 촬영" fill="#48596D" transform="translate(143.000 405) scale(0.023000 -0.023000)">
+<path d="M458 236C264 236 148 180 148 80C148 -20 264 -76 458 -76C652 -76 767 -20 767 80C767 180 652 236 458 236ZM458 171C600 171 684 138 684 80C684 21 600 -12 458 -12C315 -12 232 21 232 80C232 138 315 171 458 171ZM50 377V309H867V377H499V505H417V377ZM125 785V718H405C398 619 253 543 95 526L125 460C275 478 410 544 458 643C508 544 643 478 792 460L822 526C664 543 519 620 512 718H793V785Z" transform="translate(0 0)"/>
+<path d="M49 288V221H262V-78H345V221H573V-78H656V221H869V288ZM150 448V380H790V448H233V559H770V792H147V724H686V622H150Z" transform="translate(920 0)"/>
+<path d="M139 390C175 390 205 418 205 460C205 501 175 530 139 530C102 530 73 501 73 460C73 418 102 390 139 390ZM139 -13C175 -13 205 15 205 56C205 98 175 126 139 126C102 126 73 98 73 56C73 15 102 -13 139 -13Z" transform="translate(1840 0)"/>
+<path d="M291 829V750H94V688H291C289 612 197 549 73 528L102 468C210 488 295 538 333 606C372 542 455 495 561 477L590 538C468 557 375 615 373 688H570V750H373V829ZM59 342C217 342 429 344 618 376L612 434C536 424 454 417 373 413V509H291V410C204 407 121 407 49 407ZM167 -4V-68H785V-4H249V78H751V274H165V212H669V137H167ZM668 827V314H751V542H883V610H751V827Z" transform="translate(2342 0)"/>
+<path d="M297 702C385 702 450 643 450 558C450 474 385 414 297 414C208 414 143 474 143 558C143 643 208 702 297 702ZM496 270C310 270 195 206 195 97C195 -12 310 -76 496 -76C682 -76 797 -12 797 97C797 206 682 270 496 270ZM496 205C633 205 716 165 716 97C716 30 633 -10 496 -10C360 -10 276 30 276 97C276 165 360 205 496 205ZM517 629H711V488H518C525 510 529 533 529 558C529 583 525 607 517 629ZM711 827V696H479C437 744 373 773 297 773C163 773 64 684 64 558C64 432 163 343 297 343C373 343 437 372 479 420H711V292H794V827Z" transform="translate(3262 0)"/>
+</g>
+<path d="M353 310 v104" stroke="#A2AEBE" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="370" y="325" width="250" height="70" rx="8" fill="#F2F4F6" stroke="#A2AEBE" stroke-width="1.6" stroke-dasharray="7 5"/>
+<g aria-label="비어 있음" fill="#48596D" transform="translate(444.248 369) scale(0.026000 -0.026000)">
+<path d="M707 827V-79H790V827ZM101 750V139H527V750H445V512H184V750ZM184 446H445V208H184Z" transform="translate(0 0)"/>
+<path d="M291 683C378 683 438 588 438 442C438 295 378 200 291 200C205 200 145 295 145 442C145 588 205 683 291 683ZM712 827V482H515C503 651 414 757 291 757C159 757 66 634 66 442C66 249 159 126 291 126C417 126 507 238 515 415H712V-79H794V827Z" transform="translate(920 0)"/>
+<path d="M708 826V310H791V826ZM306 774C170 774 70 688 70 562C70 438 170 352 306 352C443 352 542 438 542 562C542 688 443 774 306 774ZM306 704C396 704 461 646 461 562C461 479 396 421 306 421C216 421 151 479 151 562C151 646 216 704 306 704ZM610 270V222C610 152 566 61 481 8C397 57 355 142 355 222V270H275V222C275 135 208 38 94 -4L135 -65C221 -33 282 29 314 102C341 27 396 -39 483 -73C566 -38 621 31 649 105C680 29 742 -33 831 -65L872 -4C757 35 691 128 691 222V270Z" transform="translate(2064 0)"/>
+<path d="M458 807C263 807 140 743 140 635C140 528 263 465 458 465C654 465 776 528 776 635C776 743 654 807 458 807ZM458 741C601 741 691 702 691 635C691 570 601 531 458 531C315 531 225 570 225 635C225 702 315 741 458 741ZM150 232V-66H767V232ZM686 165V2H231V165ZM50 388V320H867V388Z" transform="translate(2984 0)"/>
+</g>
+<rect x="960" y="290" width="598" height="144" rx="12" fill="#FFFFFF" stroke="#A2AEBE" stroke-width="1.8"/>
+<rect x="994" y="328" width="35" height="17" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1029" y="332" width="9" height="9" rx="0" fill="#546273" stroke="none" stroke-width="0"/>
+<rect x="1006" y="345" width="11" height="10" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="999" y="355" width="25" height="10" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1006" y="365" width="9" height="30" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="997" y="365" width="9" height="13" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="989" y="378" width="8" height="12" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="981" y="390" width="8" height="9" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1015" y="365" width="9" height="13" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="1024" y="378" width="8" height="12" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="1032" y="390" width="9" height="9" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1061" y="305" width="113" height="36" rx="8" fill="#E7EBEF" stroke="none" stroke-width="1.3"/>
+<g aria-label="E101" fill="#243548" transform="translate(1086.495 331) scale(0.026000 -0.026000)">
+<path d="M91 0H556V124H239V322H498V446H239V617H545V741H91Z" transform="translate(0 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(615 0)"/>
+<path d="M295 -14C446 -14 546 118 546 374C546 628 446 754 295 754C144 754 44 629 44 374C44 118 144 -14 295 -14ZM295 101C231 101 183 165 183 374C183 580 231 641 295 641C359 641 406 580 406 374C406 165 359 101 295 101Z" transform="translate(1205 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(1795 0)"/>
+</g>
+<g aria-label="삼각대 · 방송실" fill="#243548" transform="translate(1061.000 373) scale(0.026000 -0.026000)">
+<path d="M167 266V-79H769V266ZM639 162V26H298V162ZM248 790V712C248 587 184 463 28 411L98 306C206 343 279 417 319 511C358 430 425 366 522 332L591 435C445 484 383 599 383 715V790ZM636 837V302H769V519H892V628H769V837Z" transform="translate(0 0)"/>
+<path d="M151 261V156H636V-89H769V261ZM636 838V300H769V513H892V622H769V838ZM75 786V680H368C348 557 235 455 28 403L83 300C357 371 511 539 511 786Z" transform="translate(920 0)"/>
+<path d="M502 822V-45H625V374H709V-88H836V838H709V481H625V822ZM67 730V120H132C250 120 348 124 461 145L450 253C363 237 284 232 198 230V623H408V730Z" transform="translate(1840 0)"/>
+<path d="M295 276C346 276 386 318 386 372C386 426 346 468 295 468C242 468 203 426 203 372C203 318 242 276 295 276Z" transform="translate(2987 0)"/>
+<path d="M467 272C275 272 153 204 153 91C153 -23 275 -90 467 -90C659 -90 780 -23 780 91C780 204 659 272 467 272ZM467 167C585 167 648 143 648 91C648 38 585 13 467 13C349 13 286 38 286 91C286 143 349 167 467 167ZM67 779V343H512V779H381V664H199V779ZM199 562H381V447H199ZM636 837V292H769V513H892V622H769V837Z" transform="translate(3806 0)"/>
+<path d="M457 241C256 241 136 181 136 76C136 -30 256 -89 457 -89C658 -89 779 -30 779 76C779 181 658 241 457 241ZM457 141C582 141 644 121 644 76C644 31 582 10 457 10C332 10 270 31 270 76C270 121 332 141 457 141ZM40 396V291H878V396H524V509H391V396ZM390 821V793C390 690 290 584 82 558L131 454C287 477 399 543 457 633C515 542 627 478 784 454L833 558C623 584 525 686 525 793V821Z" transform="translate(4726 0)"/>
+<path d="M677 837V370H810V837ZM194 21V-83H833V21H325V78H810V329H193V227H678V173H194ZM258 816V747C258 634 191 518 36 471L100 366C210 399 285 470 327 558C368 477 440 413 545 382L609 486C459 529 393 637 393 747V816Z" transform="translate(5646 0)"/>
+</g>
+<g aria-label="종류: 촬영" fill="#48596D" transform="translate(1061.000 405) scale(0.023000 -0.023000)">
+<path d="M458 236C264 236 148 180 148 80C148 -20 264 -76 458 -76C652 -76 767 -20 767 80C767 180 652 236 458 236ZM458 171C600 171 684 138 684 80C684 21 600 -12 458 -12C315 -12 232 21 232 80C232 138 315 171 458 171ZM50 377V309H867V377H499V505H417V377ZM125 785V718H405C398 619 253 543 95 526L125 460C275 478 410 544 458 643C508 544 643 478 792 460L822 526C664 543 519 620 512 718H793V785Z" transform="translate(0 0)"/>
+<path d="M49 288V221H262V-78H345V221H573V-78H656V221H869V288ZM150 448V380H790V448H233V559H770V792H147V724H686V622H150Z" transform="translate(920 0)"/>
+<path d="M139 390C175 390 205 418 205 460C205 501 175 530 139 530C102 530 73 501 73 460C73 418 102 390 139 390ZM139 -13C175 -13 205 15 205 56C205 98 175 126 139 126C102 126 73 98 73 56C73 15 102 -13 139 -13Z" transform="translate(1840 0)"/>
+<path d="M291 829V750H94V688H291C289 612 197 549 73 528L102 468C210 488 295 538 333 606C372 542 455 495 561 477L590 538C468 557 375 615 373 688H570V750H373V829ZM59 342C217 342 429 344 618 376L612 434C536 424 454 417 373 413V509H291V410C204 407 121 407 49 407ZM167 -4V-68H785V-4H249V78H751V274H165V212H669V137H167ZM668 827V314H751V542H883V610H751V827Z" transform="translate(2342 0)"/>
+<path d="M297 702C385 702 450 643 450 558C450 474 385 414 297 414C208 414 143 474 143 558C143 643 208 702 297 702ZM496 270C310 270 195 206 195 97C195 -12 310 -76 496 -76C682 -76 797 -12 797 97C797 206 682 270 496 270ZM496 205C633 205 716 165 716 97C716 30 633 -10 496 -10C360 -10 276 30 276 97C276 165 360 205 496 205ZM517 629H711V488H518C525 510 529 533 529 558C529 583 525 607 517 629ZM711 827V696H479C437 744 373 773 297 773C163 773 64 684 64 558C64 432 163 343 297 343C373 343 437 372 479 420H711V292H794V827Z" transform="translate(3262 0)"/>
+</g>
+<path d="M1271 310 v104" stroke="#A2AEBE" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1288" y="325" width="250" height="70" rx="8" fill="#F2F4F6" stroke="#A2AEBE" stroke-width="1.6" stroke-dasharray="7 5"/>
+<g aria-label="비어 있음" fill="#48596D" transform="translate(1362.248 369) scale(0.026000 -0.026000)">
+<path d="M707 827V-79H790V827ZM101 750V139H527V750H445V512H184V750ZM184 446H445V208H184Z" transform="translate(0 0)"/>
+<path d="M291 683C378 683 438 588 438 442C438 295 378 200 291 200C205 200 145 295 145 442C145 588 205 683 291 683ZM712 827V482H515C503 651 414 757 291 757C159 757 66 634 66 442C66 249 159 126 291 126C417 126 507 238 515 415H712V-79H794V827Z" transform="translate(920 0)"/>
+<path d="M708 826V310H791V826ZM306 774C170 774 70 688 70 562C70 438 170 352 306 352C443 352 542 438 542 562C542 688 443 774 306 774ZM306 704C396 704 461 646 461 562C461 479 396 421 306 421C216 421 151 479 151 562C151 646 216 704 306 704ZM610 270V222C610 152 566 61 481 8C397 57 355 142 355 222V270H275V222C275 135 208 38 94 -4L135 -65C221 -33 282 29 314 102C341 27 396 -39 483 -73C566 -38 621 31 649 105C680 29 742 -33 831 -65L872 -4C757 35 691 128 691 222V270Z" transform="translate(2064 0)"/>
+<path d="M458 807C263 807 140 743 140 635C140 528 263 465 458 465C654 465 776 528 776 635C776 743 654 807 458 807ZM458 741C601 741 691 702 691 635C691 570 601 531 458 531C315 531 225 570 225 635C225 702 315 741 458 741ZM150 232V-66H767V232ZM686 165V2H231V165ZM50 388V320H867V388Z" transform="translate(2984 0)"/>
+</g>
+<g aria-label="기존 값 유지" fill="#48596D" transform="translate(1359.933 418) scale(0.021000 -0.021000)">
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(0 0)"/>
+<path d="M117 798V693H365C349 619 258 542 77 522L126 416C298 437 411 509 459 605C507 509 620 437 793 416L841 522C659 542 568 618 553 693H803V798ZM142 192V-73H784V34H275V192ZM391 482V355H40V249H879V355H524V482Z" transform="translate(920 0)"/>
+<path d="M254 105H344V25H254ZM636 838V335H769V536H892V645H769V838ZM80 790V684H367C351 572 249 477 35 431L84 324C365 388 515 542 515 790ZM598 299V230C598 150 558 69 465 21V289H344V202H254V289H131V-76H465V-8L519 -85C586 -57 632 -8 661 50C689 -9 736 -57 804 -85L872 14C768 57 725 143 725 231V299Z" transform="translate(2067 0)"/>
+<path d="M458 806C260 806 123 726 123 599C123 473 260 392 458 392C656 392 792 473 792 599C792 726 656 806 458 806ZM458 701C579 701 656 665 656 599C656 533 579 498 458 498C336 498 260 533 260 599C260 665 336 701 458 701ZM41 322V215H230V-88H365V215H550V-88H685V215H879V322Z" transform="translate(3214 0)"/>
+<path d="M676 837V-89H809V837ZM70 749V639H264V587C264 431 188 260 33 190L109 85C218 135 292 235 333 355C375 245 449 154 555 108L628 214C473 278 398 438 398 587V639H590V749Z" transform="translate(4134 0)"/>
+</g>
+<rect x="680" y="306" width="240" height="112" rx="11" fill="#FFFFFF" stroke="#A2AEBE" stroke-width="1.8"/>
+<path d="M700 329 l16 16 m0 -16 l-16 16" stroke="#48596D" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g aria-label="불일치" fill="#243548" transform="translate(774.980 348) scale(0.029000 -0.029000)">
+<path d="M147 824V513H772V824H640V763H278V824ZM278 666H640V612H278ZM137 17V-83H801V17H269V67H776V303H524V360H878V465H40V360H392V303H136V206H645V159H137Z" transform="translate(0 0)"/>
+<path d="M301 811C160 811 54 723 54 599C54 476 160 388 301 388C443 388 549 476 549 599C549 723 443 811 301 811ZM301 703C370 703 420 665 420 599C420 533 370 495 301 495C233 495 183 533 183 599C183 665 233 703 301 703ZM677 837V374H810V837ZM194 25V-79H833V25H325V83H810V336H193V234H678V179H194Z" transform="translate(920 0)"/>
+<path d="M676 838V-88H810V838ZM268 816V687H76V582H268V549C268 409 196 252 45 185L116 82C222 128 297 223 337 335C379 230 452 141 557 98L627 199C475 265 401 416 401 549V582H590V687H402V816Z" transform="translate(1840 0)"/>
+</g>
+<g aria-label="다음 기록 검사" fill="#48596D" transform="translate(731.299 386) scale(0.023000 -0.023000)">
+<path d="M632 839V-90H766V386H900V496H766V839ZM76 753V132H154C315 132 442 137 582 162L569 272C450 251 341 244 209 242V646H508V753Z" transform="translate(0 0)"/>
+<path d="M459 820C255 820 124 752 124 640C124 527 255 459 459 459C664 459 795 527 795 640C795 752 664 820 459 820ZM459 718C586 718 657 692 657 640C657 587 586 562 459 562C333 562 262 587 262 640C262 692 333 718 459 718ZM138 237V-79H778V237ZM648 132V26H268V132ZM40 406V302H878V406Z" transform="translate(920 0)"/>
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(2067 0)"/>
+<path d="M133 184V78H650V-86H783V184ZM145 508V407H394V341H41V236H879V341H526V407H795V508H276V569H777V820H144V719H646V663H145Z" transform="translate(2987 0)"/>
+<path d="M205 282V-79H816V282ZM685 178V26H336V178ZM95 785V679H374C354 556 243 456 45 402L96 298C367 373 518 540 518 785ZM523 618V510H682V320H816V838H682V618Z" transform="translate(4134 0)"/>
+<path d="M249 766V632C249 459 178 282 22 209L102 102C206 152 276 249 316 367C354 257 419 167 515 118L596 224C447 297 382 465 382 632V766ZM632 837V-89H766V371H900V481H766V837Z" transform="translate(5054 0)"/>
+</g>
+<path d="M645 362 H663" stroke="#48596D" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M661 352 L674 362 661 372 Z" stroke="#48596D" stroke-width="1" fill="#48596D" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M925 362 H943" stroke="#48596D" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M941 352 L954 362 941 372 Z" stroke="#48596D" stroke-width="1" fill="#48596D" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="450" width="598" height="144" rx="12" fill="#FFFFFF" stroke="#B77B12" stroke-width="2.5"/>
+<rect x="76" y="488" width="35" height="17" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="111" y="492" width="9" height="9" rx="0" fill="#546273" stroke="none" stroke-width="0"/>
+<rect x="88" y="505" width="11" height="10" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="81" y="515" width="25" height="10" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="88" y="525" width="9" height="30" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="79" y="525" width="9" height="13" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="71" y="538" width="8" height="12" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="63" y="550" width="8" height="9" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="97" y="525" width="9" height="13" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="106" y="538" width="8" height="12" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="114" y="550" width="9" height="9" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="143" y="465" width="113" height="36" rx="8" fill="#F5BD3E" stroke="#B77B12" stroke-width="1.3"/>
+<g aria-label="E102" fill="#243548" transform="translate(168.495 491) scale(0.026000 -0.026000)">
+<path d="M91 0H556V124H239V322H498V446H239V617H545V741H91Z" transform="translate(0 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(615 0)"/>
+<path d="M295 -14C446 -14 546 118 546 374C546 628 446 754 295 754C144 754 44 629 44 374C44 118 144 -14 295 -14ZM295 101C231 101 183 165 183 374C183 580 231 641 295 641C359 641 406 580 406 374C406 165 359 101 295 101Z" transform="translate(1205 0)"/>
+<path d="M43 0H539V124H379C344 124 295 120 257 115C392 248 504 392 504 526C504 664 411 754 271 754C170 754 104 715 35 641L117 562C154 603 198 638 252 638C323 638 363 592 363 519C363 404 245 265 43 85Z" transform="translate(1795 0)"/>
+</g>
+<g aria-label="삼각대 · 강당" fill="#243548" transform="translate(143.000 533) scale(0.026000 -0.026000)">
+<path d="M167 266V-79H769V266ZM639 162V26H298V162ZM248 790V712C248 587 184 463 28 411L98 306C206 343 279 417 319 511C358 430 425 366 522 332L591 435C445 484 383 599 383 715V790ZM636 837V302H769V519H892V628H769V837Z" transform="translate(0 0)"/>
+<path d="M151 261V156H636V-89H769V261ZM636 838V300H769V513H892V622H769V838ZM75 786V680H368C348 557 235 455 28 403L83 300C357 371 511 539 511 786Z" transform="translate(920 0)"/>
+<path d="M502 822V-45H625V374H709V-88H836V838H709V481H625V822ZM67 730V120H132C250 120 348 124 461 145L450 253C363 237 284 232 198 230V623H408V730Z" transform="translate(1840 0)"/>
+<path d="M295 276C346 276 386 318 386 372C386 426 346 468 295 468C242 468 203 426 203 372C203 318 242 276 295 276Z" transform="translate(2987 0)"/>
+<path d="M469 290C283 290 158 216 158 100C158 -16 283 -89 469 -89C656 -89 780 -16 780 100C780 216 656 290 469 290ZM469 187C582 187 649 157 649 100C649 43 582 14 469 14C357 14 290 43 290 100C290 157 357 187 469 187ZM636 838V302H769V512H892V622H769V838ZM77 777V671H369C349 545 235 440 34 386L88 280C360 355 515 528 515 777Z" transform="translate(3806 0)"/>
+<path d="M467 287C276 287 153 216 153 99C153 -19 276 -90 467 -90C658 -90 780 -19 780 99C780 216 658 287 467 287ZM467 181C584 181 649 154 649 99C649 44 584 17 467 17C350 17 285 44 285 99C285 154 350 181 467 181ZM637 838V303H771V510H892V619H771V838ZM72 776V351H150C359 351 465 356 579 381L566 487C465 465 373 459 205 458V669H487V776Z" transform="translate(4726 0)"/>
+</g>
+<g aria-label="종류: 촬영" fill="#48596D" transform="translate(143.000 565) scale(0.023000 -0.023000)">
+<path d="M458 236C264 236 148 180 148 80C148 -20 264 -76 458 -76C652 -76 767 -20 767 80C767 180 652 236 458 236ZM458 171C600 171 684 138 684 80C684 21 600 -12 458 -12C315 -12 232 21 232 80C232 138 315 171 458 171ZM50 377V309H867V377H499V505H417V377ZM125 785V718H405C398 619 253 543 95 526L125 460C275 478 410 544 458 643C508 544 643 478 792 460L822 526C664 543 519 620 512 718H793V785Z" transform="translate(0 0)"/>
+<path d="M49 288V221H262V-78H345V221H573V-78H656V221H869V288ZM150 448V380H790V448H233V559H770V792H147V724H686V622H150Z" transform="translate(920 0)"/>
+<path d="M139 390C175 390 205 418 205 460C205 501 175 530 139 530C102 530 73 501 73 460C73 418 102 390 139 390ZM139 -13C175 -13 205 15 205 56C205 98 175 126 139 126C102 126 73 98 73 56C73 15 102 -13 139 -13Z" transform="translate(1840 0)"/>
+<path d="M291 829V750H94V688H291C289 612 197 549 73 528L102 468C210 488 295 538 333 606C372 542 455 495 561 477L590 538C468 557 375 615 373 688H570V750H373V829ZM59 342C217 342 429 344 618 376L612 434C536 424 454 417 373 413V509H291V410C204 407 121 407 49 407ZM167 -4V-68H785V-4H249V78H751V274H165V212H669V137H167ZM668 827V314H751V542H883V610H751V827Z" transform="translate(2342 0)"/>
+<path d="M297 702C385 702 450 643 450 558C450 474 385 414 297 414C208 414 143 474 143 558C143 643 208 702 297 702ZM496 270C310 270 195 206 195 97C195 -12 310 -76 496 -76C682 -76 797 -12 797 97C797 206 682 270 496 270ZM496 205C633 205 716 165 716 97C716 30 633 -10 496 -10C360 -10 276 30 276 97C276 165 360 205 496 205ZM517 629H711V488H518C525 510 529 533 529 558C529 583 525 607 517 629ZM711 827V696H479C437 744 373 773 297 773C163 773 64 684 64 558C64 432 163 343 297 343C373 343 437 372 479 420H711V292H794V827Z" transform="translate(3262 0)"/>
+</g>
+<path d="M353 470 v104" stroke="#A2AEBE" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="370" y="485" width="250" height="70" rx="8" fill="#F2F4F6" stroke="#A2AEBE" stroke-width="1.6" stroke-dasharray="7 5"/>
+<g aria-label="비어 있음" fill="#48596D" transform="translate(444.248 529) scale(0.026000 -0.026000)">
+<path d="M707 827V-79H790V827ZM101 750V139H527V750H445V512H184V750ZM184 446H445V208H184Z" transform="translate(0 0)"/>
+<path d="M291 683C378 683 438 588 438 442C438 295 378 200 291 200C205 200 145 295 145 442C145 588 205 683 291 683ZM712 827V482H515C503 651 414 757 291 757C159 757 66 634 66 442C66 249 159 126 291 126C417 126 507 238 515 415H712V-79H794V827Z" transform="translate(920 0)"/>
+<path d="M708 826V310H791V826ZM306 774C170 774 70 688 70 562C70 438 170 352 306 352C443 352 542 438 542 562C542 688 443 774 306 774ZM306 704C396 704 461 646 461 562C461 479 396 421 306 421C216 421 151 479 151 562C151 646 216 704 306 704ZM610 270V222C610 152 566 61 481 8C397 57 355 142 355 222V270H275V222C275 135 208 38 94 -4L135 -65C221 -33 282 29 314 102C341 27 396 -39 483 -73C566 -38 621 31 649 105C680 29 742 -33 831 -65L872 -4C757 35 691 128 691 222V270Z" transform="translate(2064 0)"/>
+<path d="M458 807C263 807 140 743 140 635C140 528 263 465 458 465C654 465 776 528 776 635C776 743 654 807 458 807ZM458 741C601 741 691 702 691 635C691 570 601 531 458 531C315 531 225 570 225 635C225 702 315 741 458 741ZM150 232V-66H767V232ZM686 165V2H231V165ZM50 388V320H867V388Z" transform="translate(2984 0)"/>
+</g>
+<rect x="960" y="450" width="598" height="144" rx="12" fill="#FFFFFF" stroke="#B77B12" stroke-width="2.5"/>
+<rect x="994" y="488" width="35" height="17" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1029" y="492" width="9" height="9" rx="0" fill="#546273" stroke="none" stroke-width="0"/>
+<rect x="1006" y="505" width="11" height="10" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="999" y="515" width="25" height="10" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1006" y="525" width="9" height="30" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="997" y="525" width="9" height="13" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="989" y="538" width="8" height="12" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="981" y="550" width="8" height="9" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1015" y="525" width="9" height="13" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="1024" y="538" width="8" height="12" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="1032" y="550" width="9" height="9" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1061" y="465" width="113" height="36" rx="8" fill="#F5BD3E" stroke="#B77B12" stroke-width="1.3"/>
+<g aria-label="E102" fill="#243548" transform="translate(1086.495 491) scale(0.026000 -0.026000)">
+<path d="M91 0H556V124H239V322H498V446H239V617H545V741H91Z" transform="translate(0 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(615 0)"/>
+<path d="M295 -14C446 -14 546 118 546 374C546 628 446 754 295 754C144 754 44 629 44 374C44 118 144 -14 295 -14ZM295 101C231 101 183 165 183 374C183 580 231 641 295 641C359 641 406 580 406 374C406 165 359 101 295 101Z" transform="translate(1205 0)"/>
+<path d="M43 0H539V124H379C344 124 295 120 257 115C392 248 504 392 504 526C504 664 411 754 271 754C170 754 104 715 35 641L117 562C154 603 198 638 252 638C323 638 363 592 363 519C363 404 245 265 43 85Z" transform="translate(1795 0)"/>
+</g>
+<g aria-label="삼각대 · 강당" fill="#243548" transform="translate(1061.000 533) scale(0.026000 -0.026000)">
+<path d="M167 266V-79H769V266ZM639 162V26H298V162ZM248 790V712C248 587 184 463 28 411L98 306C206 343 279 417 319 511C358 430 425 366 522 332L591 435C445 484 383 599 383 715V790ZM636 837V302H769V519H892V628H769V837Z" transform="translate(0 0)"/>
+<path d="M151 261V156H636V-89H769V261ZM636 838V300H769V513H892V622H769V838ZM75 786V680H368C348 557 235 455 28 403L83 300C357 371 511 539 511 786Z" transform="translate(920 0)"/>
+<path d="M502 822V-45H625V374H709V-88H836V838H709V481H625V822ZM67 730V120H132C250 120 348 124 461 145L450 253C363 237 284 232 198 230V623H408V730Z" transform="translate(1840 0)"/>
+<path d="M295 276C346 276 386 318 386 372C386 426 346 468 295 468C242 468 203 426 203 372C203 318 242 276 295 276Z" transform="translate(2987 0)"/>
+<path d="M469 290C283 290 158 216 158 100C158 -16 283 -89 469 -89C656 -89 780 -16 780 100C780 216 656 290 469 290ZM469 187C582 187 649 157 649 100C649 43 582 14 469 14C357 14 290 43 290 100C290 157 357 187 469 187ZM636 838V302H769V512H892V622H769V838ZM77 777V671H369C349 545 235 440 34 386L88 280C360 355 515 528 515 777Z" transform="translate(3806 0)"/>
+<path d="M467 287C276 287 153 216 153 99C153 -19 276 -90 467 -90C658 -90 780 -19 780 99C780 216 658 287 467 287ZM467 181C584 181 649 154 649 99C649 44 584 17 467 17C350 17 285 44 285 99C285 154 350 181 467 181ZM637 838V303H771V510H892V619H771V838ZM72 776V351H150C359 351 465 356 579 381L566 487C465 465 373 459 205 458V669H487V776Z" transform="translate(4726 0)"/>
+</g>
+<g aria-label="종류: 촬영" fill="#48596D" transform="translate(1061.000 565) scale(0.023000 -0.023000)">
+<path d="M458 236C264 236 148 180 148 80C148 -20 264 -76 458 -76C652 -76 767 -20 767 80C767 180 652 236 458 236ZM458 171C600 171 684 138 684 80C684 21 600 -12 458 -12C315 -12 232 21 232 80C232 138 315 171 458 171ZM50 377V309H867V377H499V505H417V377ZM125 785V718H405C398 619 253 543 95 526L125 460C275 478 410 544 458 643C508 544 643 478 792 460L822 526C664 543 519 620 512 718H793V785Z" transform="translate(0 0)"/>
+<path d="M49 288V221H262V-78H345V221H573V-78H656V221H869V288ZM150 448V380H790V448H233V559H770V792H147V724H686V622H150Z" transform="translate(920 0)"/>
+<path d="M139 390C175 390 205 418 205 460C205 501 175 530 139 530C102 530 73 501 73 460C73 418 102 390 139 390ZM139 -13C175 -13 205 15 205 56C205 98 175 126 139 126C102 126 73 98 73 56C73 15 102 -13 139 -13Z" transform="translate(1840 0)"/>
+<path d="M291 829V750H94V688H291C289 612 197 549 73 528L102 468C210 488 295 538 333 606C372 542 455 495 561 477L590 538C468 557 375 615 373 688H570V750H373V829ZM59 342C217 342 429 344 618 376L612 434C536 424 454 417 373 413V509H291V410C204 407 121 407 49 407ZM167 -4V-68H785V-4H249V78H751V274H165V212H669V137H167ZM668 827V314H751V542H883V610H751V827Z" transform="translate(2342 0)"/>
+<path d="M297 702C385 702 450 643 450 558C450 474 385 414 297 414C208 414 143 474 143 558C143 643 208 702 297 702ZM496 270C310 270 195 206 195 97C195 -12 310 -76 496 -76C682 -76 797 -12 797 97C797 206 682 270 496 270ZM496 205C633 205 716 165 716 97C716 30 633 -10 496 -10C360 -10 276 30 276 97C276 165 360 205 496 205ZM517 629H711V488H518C525 510 529 533 529 558C529 583 525 607 517 629ZM711 827V696H479C437 744 373 773 297 773C163 773 64 684 64 558C64 432 163 343 297 343C373 343 437 372 479 420H711V292H794V827Z" transform="translate(3262 0)"/>
+</g>
+<path d="M1271 470 v104" stroke="#A2AEBE" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1288" y="485" width="250" height="70" rx="8" fill="#FFF2CD" stroke="#B77B12" stroke-width="2.2"/>
+<g aria-label="고정 나사 점검" fill="#243548" transform="translate(1332.351 529) scale(0.027000 -0.027000)">
+<path d="M127 759V653H665C665 545 663 416 629 241L762 227C799 424 799 555 799 671V759ZM337 449V131H41V23H879V131H471V449Z" transform="translate(0 0)"/>
+<path d="M502 267C306 267 185 200 185 89C185 -25 306 -90 502 -90C698 -90 819 -25 819 89C819 200 698 267 502 267ZM502 166C622 166 686 141 686 89C686 36 622 11 502 11C381 11 317 36 317 89C317 141 381 166 502 166ZM682 837V614H542V506H682V287H816V837ZM72 781V676H255C251 560 185 443 36 392L103 287C212 324 285 399 325 492C365 410 433 344 534 311L599 415C458 462 393 570 389 676H570V781Z" transform="translate(920 0)"/>
+<path d="M632 839V-87H766V378H895V488H766V839ZM69 249V138H148C285 138 433 147 587 179L573 287C444 262 318 252 201 250V750H69Z" transform="translate(2067 0)"/>
+<path d="M249 766V632C249 459 178 282 22 209L102 102C206 152 276 249 316 367C354 257 419 167 515 118L596 224C447 297 382 465 382 632V766ZM632 837V-89H766V371H900V481H766V837Z" transform="translate(2987 0)"/>
+<path d="M198 265V-79H816V265ZM685 161V26H329V161ZM682 837V625H542V517H682V302H816V837ZM72 791V685H255C252 571 185 455 36 405L102 300C211 336 284 410 324 501C364 418 433 351 534 318L599 422C457 471 393 579 389 685H570V791Z" transform="translate(4134 0)"/>
+<path d="M205 282V-79H816V282ZM685 178V26H336V178ZM95 785V679H374C354 556 243 456 45 402L96 298C367 373 518 540 518 785ZM523 618V510H682V320H816V838H682V618Z" transform="translate(5054 0)"/>
+</g>
+<g aria-label="메모 변경" fill="#87540A" transform="translate(1370.023 578) scale(0.022000 -0.022000)">
+<path d="M309 639V246H191V639ZM710 838V-88H836V838ZM521 823V501H432V743H67V143H432V394H521V-47H645V823Z" transform="translate(0 0)"/>
+<path d="M657 664V420H260V664ZM129 769V314H393V127H41V19H880V127H525V314H788V769Z" transform="translate(920 0)"/>
+<path d="M211 534H387V404H211ZM682 577V484H518V577ZM79 776V298H518V378H682V154H816V837H682V683H518V776H387V636H211V776ZM203 221V-73H836V34H336V221Z" transform="translate(2067 0)"/>
+<path d="M509 293C321 293 196 221 196 105C196 -11 321 -84 509 -84C697 -84 821 -11 821 105C821 221 697 293 509 293ZM509 191C622 191 690 161 690 105C690 48 622 19 509 19C395 19 327 48 327 105C327 161 395 191 509 191ZM98 775V669H378C361 543 260 443 48 388L99 284C303 340 433 440 489 586H682V500H479V393H682V305H816V838H682V691H516C520 718 522 746 522 775Z" transform="translate(2987 0)"/>
+</g>
+<rect x="680" y="466" width="240" height="112" rx="11" fill="#FFF2CD" stroke="#B77B12" stroke-width="2.2"/>
+<path d="M700 498 l9 9 18 -21" stroke="#87540A" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g aria-label="일치" fill="#243548" transform="translate(787.400 508) scale(0.030000 -0.030000)">
+<path d="M301 811C160 811 54 723 54 599C54 476 160 388 301 388C443 388 549 476 549 599C549 723 443 811 301 811ZM301 703C370 703 420 665 420 599C420 533 370 495 301 495C233 495 183 533 183 599C183 665 233 703 301 703ZM677 837V374H810V837ZM194 25V-79H833V25H325V83H810V336H193V234H678V179H194Z" transform="translate(0 0)"/>
+<path d="M676 838V-88H810V838ZM268 816V687H76V582H268V549C268 409 196 252 45 185L116 82C222 128 297 223 337 335C379 230 452 141 557 98L627 199C475 265 401 416 401 549V582H590V687H402V816Z" transform="translate(920 0)"/>
+</g>
+<g aria-label="메모 수정" fill="#243548" transform="translate(753.116 541) scale(0.024000 -0.024000)">
+<path d="M309 639V246H191V639ZM710 838V-88H836V838ZM521 823V501H432V743H67V143H432V394H521V-47H645V823Z" transform="translate(0 0)"/>
+<path d="M657 664V420H260V664ZM129 769V314H393V127H41V19H880V127H525V314H788V769Z" transform="translate(920 0)"/>
+<path d="M390 811V767C390 659 284 538 72 509L124 402C285 427 401 502 461 601C520 502 636 427 797 402L849 509C637 538 531 660 531 767V811ZM41 335V227H390V-89H523V227H879V335Z" transform="translate(2067 0)"/>
+<path d="M502 267C306 267 185 200 185 89C185 -25 306 -90 502 -90C698 -90 819 -25 819 89C819 200 698 267 502 267ZM502 166C622 166 686 141 686 89C686 36 622 11 502 11C381 11 317 36 317 89C317 141 381 166 502 166ZM682 837V614H542V506H682V287H816V837ZM72 781V676H255C251 560 185 443 36 392L103 287C212 324 285 399 325 492C365 410 433 344 534 311L599 415C458 462 393 570 389 676H570V781Z" transform="translate(2987 0)"/>
+</g>
+<g aria-label="break · 반복문 종료" fill="#87540A" transform="translate(721.439 566) scale(0.018000 -0.018000)">
+<path d="M360 -14C483 -14 598 97 598 290C598 461 515 574 377 574C322 574 266 547 221 507L226 597V798H79V0H194L206 59H211C256 12 310 -14 360 -14ZM328 107C297 107 260 118 226 149V396C264 434 298 453 336 453C413 453 447 394 447 287C447 165 394 107 328 107Z" transform="translate(0 0)"/>
+<path d="M79 0H226V334C258 415 310 444 353 444C377 444 393 441 413 435L437 562C421 569 403 574 372 574C314 574 254 534 213 461H210L199 560H79Z" transform="translate(644 0)"/>
+<path d="M323 -14C392 -14 463 10 518 48L468 138C427 113 388 100 343 100C259 100 199 147 187 238H532C536 252 539 279 539 306C539 462 459 574 305 574C172 574 44 461 44 280C44 95 166 -14 323 -14ZM184 337C196 418 248 460 307 460C380 460 413 412 413 337Z" transform="translate(1080 0)"/>
+<path d="M216 -14C281 -14 337 17 385 60H390L400 0H520V327C520 489 447 574 305 574C217 574 137 540 72 500L124 402C176 433 226 456 278 456C347 456 371 414 373 359C148 335 51 272 51 153C51 57 116 -14 216 -14ZM265 101C222 101 191 120 191 164C191 215 236 252 373 268V156C338 121 307 101 265 101Z" transform="translate(1661 0)"/>
+<path d="M79 0H224V142L302 233L438 0H598L388 329L580 560H419L228 320H224V798H79Z" transform="translate(2252 0)"/>
+<path d="M295 276C346 276 386 318 386 372C386 426 346 468 295 468C242 468 203 426 203 372C203 318 242 276 295 276Z" transform="translate(3083 0)"/>
+<path d="M67 771V301H512V771H381V639H199V771ZM199 537H381V406H199ZM636 837V156H769V467H892V577H769V837ZM172 224V-73H802V34H306V224Z" transform="translate(3902 0)"/>
+<path d="M133 210V106H644V-89H777V210ZM278 633H640V561H278ZM147 814V457H392V380H40V274H878V380H524V457H772V814H640V732H278V814Z" transform="translate(4822 0)"/>
+<path d="M143 799V454H772V799ZM641 695V559H274V695ZM40 380V275H404V119H537V275H878V380ZM137 197V-73H786V34H270V197Z" transform="translate(5742 0)"/>
+<path d="M457 238C256 238 136 179 136 74C136 -30 256 -89 457 -89C658 -89 779 -30 779 74C779 179 658 238 457 238ZM457 138C582 138 644 118 644 74C644 30 582 10 457 10C332 10 270 30 270 74C270 118 332 138 457 138ZM40 394V289H878V394H524V506H391V394ZM117 799V694H361C338 632 247 571 76 557L122 453C297 469 411 534 459 623C508 534 622 469 797 453L843 557C670 571 580 632 557 694H803V799Z" transform="translate(6889 0)"/>
+<path d="M137 369V263H253V121H41V13H880V121H676V263H806V369H269V471H785V778H136V672H653V575H137ZM384 121V263H546V121Z" transform="translate(7809 0)"/>
+</g>
+<path d="M645 522 H663" stroke="#B77B12" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M661 512 L674 522 661 532 Z" stroke="#B77B12" stroke-width="1" fill="#B77B12" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M925 522 H943" stroke="#B77B12" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M941 512 L954 522 941 532 Z" stroke="#B77B12" stroke-width="1" fill="#B77B12" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="610" width="598" height="144" rx="12" fill="#FFFFFF" stroke="#A2AEBE" stroke-width="1.8"/>
+<rect x="75" y="649" width="9" height="19" rx="0" fill="#546273" stroke="none" stroke-width="0"/>
+<rect x="94" y="649" width="9" height="19" rx="0" fill="#546273" stroke="none" stroke-width="0"/>
+<rect x="68" y="668" width="43" height="22" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="79" y="690" width="20" height="10" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="86" y="700" width="10" height="12" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="86" y="712" width="30" height="8" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="143" y="625" width="113" height="36" rx="8" fill="#E7EBEF" stroke="none" stroke-width="1.3"/>
+<g aria-label="E103" fill="#243548" transform="translate(168.495 651) scale(0.026000 -0.026000)">
+<path d="M91 0H556V124H239V322H498V446H239V617H545V741H91Z" transform="translate(0 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(615 0)"/>
+<path d="M295 -14C446 -14 546 118 546 374C546 628 446 754 295 754C144 754 44 629 44 374C44 118 144 -14 295 -14ZM295 101C231 101 183 165 183 374C183 580 231 641 295 641C359 641 406 580 406 374C406 165 359 101 295 101Z" transform="translate(1205 0)"/>
+<path d="M273 -14C415 -14 534 64 534 200C534 298 470 360 387 383V388C465 419 510 477 510 557C510 684 413 754 270 754C183 754 112 719 48 664L124 573C167 614 210 638 263 638C326 638 362 604 362 546C362 479 318 433 183 433V327C343 327 386 282 386 209C386 143 335 106 260 106C192 106 139 139 95 182L26 89C78 30 157 -14 273 -14Z" transform="translate(1795 0)"/>
+</g>
+<g aria-label="연장선 · 동아리실" fill="#243548" transform="translate(143.000 693) scale(0.026000 -0.026000)">
+<path d="M296 666C364 666 414 620 414 543C414 466 364 420 296 420C229 420 178 466 178 543C178 620 229 666 296 666ZM682 602V484H534C539 503 541 522 541 543C541 564 539 583 534 602ZM296 782C159 782 52 682 52 543C52 404 159 303 296 303C368 303 432 331 476 377H682V160H816V837H682V709H476C432 755 368 782 296 782ZM204 226V-73H837V34H337V226Z" transform="translate(0 0)"/>
+<path d="M467 272C275 272 153 204 153 92C153 -22 275 -89 467 -89C659 -89 780 -22 780 92C780 204 659 272 467 272ZM467 168C585 168 648 144 648 92C648 39 585 14 467 14C349 14 286 39 286 92C286 144 349 168 467 168ZM62 776V670H247C245 554 178 437 28 387L94 282C204 318 277 391 318 484C358 406 427 345 529 314L593 418C447 461 383 564 381 670H563V776ZM636 837V288H769V516H892V625H769V837Z" transform="translate(920 0)"/>
+<path d="M682 837V641H513V533H682V154H816V837ZM253 781V681C253 550 188 422 35 370L105 266C211 305 283 380 322 476C361 391 427 324 524 289L594 391C449 442 387 561 387 680V781ZM203 222V-73H836V34H336V222Z" transform="translate(1840 0)"/>
+<path d="M295 276C346 276 386 318 386 372C386 426 346 468 295 468C242 468 203 426 203 372C203 318 242 276 295 276Z" transform="translate(2987 0)"/>
+<path d="M457 251C257 251 136 189 136 80C136 -28 257 -90 457 -90C657 -90 779 -28 779 80C779 189 657 251 457 251ZM457 150C581 150 644 128 644 80C644 33 581 11 457 11C333 11 270 33 270 80C270 128 333 150 457 150ZM143 798V479H394V402H42V297H879V402H527V479H784V583H275V693H779V798Z" transform="translate(3806 0)"/>
+<path d="M289 774C148 774 45 646 45 443C45 240 148 111 289 111C429 111 532 240 532 443C532 646 429 774 289 774ZM289 653C357 653 404 580 404 443C404 305 357 232 289 232C220 232 173 305 173 443C173 580 220 653 289 653ZM632 837V-89H766V379H900V488H766V837Z" transform="translate(4726 0)"/>
+<path d="M678 839V-90H812V839ZM89 760V653H391V506H91V125H173C341 125 478 131 628 158L614 265C484 242 366 235 226 234V401H526V760Z" transform="translate(5646 0)"/>
+<path d="M677 837V370H810V837ZM194 21V-83H833V21H325V78H810V329H193V227H678V173H194ZM258 816V747C258 634 191 518 36 471L100 366C210 399 285 470 327 558C368 477 440 413 545 382L609 486C459 529 393 637 393 747V816Z" transform="translate(6566 0)"/>
+</g>
+<g aria-label="종류: 전기" fill="#48596D" transform="translate(143.000 725) scale(0.023000 -0.023000)">
+<path d="M458 236C264 236 148 180 148 80C148 -20 264 -76 458 -76C652 -76 767 -20 767 80C767 180 652 236 458 236ZM458 171C600 171 684 138 684 80C684 21 600 -12 458 -12C315 -12 232 21 232 80C232 138 315 171 458 171ZM50 377V309H867V377H499V505H417V377ZM125 785V718H405C398 619 253 543 95 526L125 460C275 478 410 544 458 643C508 544 643 478 792 460L822 526C664 543 519 620 512 718H793V785Z" transform="translate(0 0)"/>
+<path d="M49 288V221H262V-78H345V221H573V-78H656V221H869V288ZM150 448V380H790V448H233V559H770V792H147V724H686V622H150Z" transform="translate(920 0)"/>
+<path d="M139 390C175 390 205 418 205 460C205 501 175 530 139 530C102 530 73 501 73 460C73 418 102 390 139 390ZM139 -13C175 -13 205 15 205 56C205 98 175 126 139 126C102 126 73 98 73 56C73 15 102 -13 139 -13Z" transform="translate(1840 0)"/>
+<path d="M711 826V577H529V509H711V163H794V826ZM217 222V-58H819V10H299V222ZM79 753V685H280V641C280 512 187 392 53 345L96 278C203 318 285 401 323 504C362 411 440 336 541 299L583 365C452 411 364 525 364 641V685H562V753Z" transform="translate(2342 0)"/>
+<path d="M709 827V-78H792V827ZM103 729V662H442C425 446 303 274 61 158L105 91C408 238 526 468 526 729Z" transform="translate(3262 0)"/>
+</g>
+<path d="M353 630 v104" stroke="#A2AEBE" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="370" y="645" width="250" height="70" rx="8" fill="#F2F4F6" stroke="#A2AEBE" stroke-width="1.6" stroke-dasharray="7 5"/>
+<g aria-label="비어 있음" fill="#48596D" transform="translate(444.248 689) scale(0.026000 -0.026000)">
+<path d="M707 827V-79H790V827ZM101 750V139H527V750H445V512H184V750ZM184 446H445V208H184Z" transform="translate(0 0)"/>
+<path d="M291 683C378 683 438 588 438 442C438 295 378 200 291 200C205 200 145 295 145 442C145 588 205 683 291 683ZM712 827V482H515C503 651 414 757 291 757C159 757 66 634 66 442C66 249 159 126 291 126C417 126 507 238 515 415H712V-79H794V827Z" transform="translate(920 0)"/>
+<path d="M708 826V310H791V826ZM306 774C170 774 70 688 70 562C70 438 170 352 306 352C443 352 542 438 542 562C542 688 443 774 306 774ZM306 704C396 704 461 646 461 562C461 479 396 421 306 421C216 421 151 479 151 562C151 646 216 704 306 704ZM610 270V222C610 152 566 61 481 8C397 57 355 142 355 222V270H275V222C275 135 208 38 94 -4L135 -65C221 -33 282 29 314 102C341 27 396 -39 483 -73C566 -38 621 31 649 105C680 29 742 -33 831 -65L872 -4C757 35 691 128 691 222V270Z" transform="translate(2064 0)"/>
+<path d="M458 807C263 807 140 743 140 635C140 528 263 465 458 465C654 465 776 528 776 635C776 743 654 807 458 807ZM458 741C601 741 691 702 691 635C691 570 601 531 458 531C315 531 225 570 225 635C225 702 315 741 458 741ZM150 232V-66H767V232ZM686 165V2H231V165ZM50 388V320H867V388Z" transform="translate(2984 0)"/>
+</g>
+<rect x="960" y="610" width="598" height="144" rx="12" fill="#FFFFFF" stroke="#A2AEBE" stroke-width="1.8"/>
+<rect x="993" y="649" width="9" height="19" rx="0" fill="#546273" stroke="none" stroke-width="0"/>
+<rect x="1012" y="649" width="9" height="19" rx="0" fill="#546273" stroke="none" stroke-width="0"/>
+<rect x="986" y="668" width="43" height="22" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="997" y="690" width="20" height="10" rx="0" fill="#48596D" stroke="none" stroke-width="0"/>
+<rect x="1004" y="700" width="10" height="12" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1004" y="712" width="30" height="8" rx="0" fill="#243548" stroke="none" stroke-width="0"/>
+<rect x="1061" y="625" width="113" height="36" rx="8" fill="#E7EBEF" stroke="none" stroke-width="1.3"/>
+<g aria-label="E103" fill="#243548" transform="translate(1086.495 651) scale(0.026000 -0.026000)">
+<path d="M91 0H556V124H239V322H498V446H239V617H545V741H91Z" transform="translate(0 0)"/>
+<path d="M82 0H527V120H388V741H279C232 711 182 692 107 679V587H242V120H82Z" transform="translate(615 0)"/>
+<path d="M295 -14C446 -14 546 118 546 374C546 628 446 754 295 754C144 754 44 629 44 374C44 118 144 -14 295 -14ZM295 101C231 101 183 165 183 374C183 580 231 641 295 641C359 641 406 580 406 374C406 165 359 101 295 101Z" transform="translate(1205 0)"/>
+<path d="M273 -14C415 -14 534 64 534 200C534 298 470 360 387 383V388C465 419 510 477 510 557C510 684 413 754 270 754C183 754 112 719 48 664L124 573C167 614 210 638 263 638C326 638 362 604 362 546C362 479 318 433 183 433V327C343 327 386 282 386 209C386 143 335 106 260 106C192 106 139 139 95 182L26 89C78 30 157 -14 273 -14Z" transform="translate(1795 0)"/>
+</g>
+<g aria-label="연장선 · 동아리실" fill="#243548" transform="translate(1061.000 693) scale(0.026000 -0.026000)">
+<path d="M296 666C364 666 414 620 414 543C414 466 364 420 296 420C229 420 178 466 178 543C178 620 229 666 296 666ZM682 602V484H534C539 503 541 522 541 543C541 564 539 583 534 602ZM296 782C159 782 52 682 52 543C52 404 159 303 296 303C368 303 432 331 476 377H682V160H816V837H682V709H476C432 755 368 782 296 782ZM204 226V-73H837V34H337V226Z" transform="translate(0 0)"/>
+<path d="M467 272C275 272 153 204 153 92C153 -22 275 -89 467 -89C659 -89 780 -22 780 92C780 204 659 272 467 272ZM467 168C585 168 648 144 648 92C648 39 585 14 467 14C349 14 286 39 286 92C286 144 349 168 467 168ZM62 776V670H247C245 554 178 437 28 387L94 282C204 318 277 391 318 484C358 406 427 345 529 314L593 418C447 461 383 564 381 670H563V776ZM636 837V288H769V516H892V625H769V837Z" transform="translate(920 0)"/>
+<path d="M682 837V641H513V533H682V154H816V837ZM253 781V681C253 550 188 422 35 370L105 266C211 305 283 380 322 476C361 391 427 324 524 289L594 391C449 442 387 561 387 680V781ZM203 222V-73H836V34H336V222Z" transform="translate(1840 0)"/>
+<path d="M295 276C346 276 386 318 386 372C386 426 346 468 295 468C242 468 203 426 203 372C203 318 242 276 295 276Z" transform="translate(2987 0)"/>
+<path d="M457 251C257 251 136 189 136 80C136 -28 257 -90 457 -90C657 -90 779 -28 779 80C779 189 657 251 457 251ZM457 150C581 150 644 128 644 80C644 33 581 11 457 11C333 11 270 33 270 80C270 128 333 150 457 150ZM143 798V479H394V402H42V297H879V402H527V479H784V583H275V693H779V798Z" transform="translate(3806 0)"/>
+<path d="M289 774C148 774 45 646 45 443C45 240 148 111 289 111C429 111 532 240 532 443C532 646 429 774 289 774ZM289 653C357 653 404 580 404 443C404 305 357 232 289 232C220 232 173 305 173 443C173 580 220 653 289 653ZM632 837V-89H766V379H900V488H766V837Z" transform="translate(4726 0)"/>
+<path d="M678 839V-90H812V839ZM89 760V653H391V506H91V125H173C341 125 478 131 628 158L614 265C484 242 366 235 226 234V401H526V760Z" transform="translate(5646 0)"/>
+<path d="M677 837V370H810V837ZM194 21V-83H833V21H325V78H810V329H193V227H678V173H194ZM258 816V747C258 634 191 518 36 471L100 366C210 399 285 470 327 558C368 477 440 413 545 382L609 486C459 529 393 637 393 747V816Z" transform="translate(6566 0)"/>
+</g>
+<g aria-label="종류: 전기" fill="#48596D" transform="translate(1061.000 725) scale(0.023000 -0.023000)">
+<path d="M458 236C264 236 148 180 148 80C148 -20 264 -76 458 -76C652 -76 767 -20 767 80C767 180 652 236 458 236ZM458 171C600 171 684 138 684 80C684 21 600 -12 458 -12C315 -12 232 21 232 80C232 138 315 171 458 171ZM50 377V309H867V377H499V505H417V377ZM125 785V718H405C398 619 253 543 95 526L125 460C275 478 410 544 458 643C508 544 643 478 792 460L822 526C664 543 519 620 512 718H793V785Z" transform="translate(0 0)"/>
+<path d="M49 288V221H262V-78H345V221H573V-78H656V221H869V288ZM150 448V380H790V448H233V559H770V792H147V724H686V622H150Z" transform="translate(920 0)"/>
+<path d="M139 390C175 390 205 418 205 460C205 501 175 530 139 530C102 530 73 501 73 460C73 418 102 390 139 390ZM139 -13C175 -13 205 15 205 56C205 98 175 126 139 126C102 126 73 98 73 56C73 15 102 -13 139 -13Z" transform="translate(1840 0)"/>
+<path d="M711 826V577H529V509H711V163H794V826ZM217 222V-58H819V10H299V222ZM79 753V685H280V641C280 512 187 392 53 345L96 278C203 318 285 401 323 504C362 411 440 336 541 299L583 365C452 411 364 525 364 641V685H562V753Z" transform="translate(2342 0)"/>
+<path d="M709 827V-78H792V827ZM103 729V662H442C425 446 303 274 61 158L105 91C408 238 526 468 526 729Z" transform="translate(3262 0)"/>
+</g>
+<path d="M1271 630 v104" stroke="#A2AEBE" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1288" y="645" width="250" height="70" rx="8" fill="#F2F4F6" stroke="#A2AEBE" stroke-width="1.6" stroke-dasharray="7 5"/>
+<g aria-label="비어 있음" fill="#48596D" transform="translate(1362.248 689) scale(0.026000 -0.026000)">
+<path d="M707 827V-79H790V827ZM101 750V139H527V750H445V512H184V750ZM184 446H445V208H184Z" transform="translate(0 0)"/>
+<path d="M291 683C378 683 438 588 438 442C438 295 378 200 291 200C205 200 145 295 145 442C145 588 205 683 291 683ZM712 827V482H515C503 651 414 757 291 757C159 757 66 634 66 442C66 249 159 126 291 126C417 126 507 238 515 415H712V-79H794V827Z" transform="translate(920 0)"/>
+<path d="M708 826V310H791V826ZM306 774C170 774 70 688 70 562C70 438 170 352 306 352C443 352 542 438 542 562C542 688 443 774 306 774ZM306 704C396 704 461 646 461 562C461 479 396 421 306 421C216 421 151 479 151 562C151 646 216 704 306 704ZM610 270V222C610 152 566 61 481 8C397 57 355 142 355 222V270H275V222C275 135 208 38 94 -4L135 -65C221 -33 282 29 314 102C341 27 396 -39 483 -73C566 -38 621 31 649 105C680 29 742 -33 831 -65L872 -4C757 35 691 128 691 222V270Z" transform="translate(2064 0)"/>
+<path d="M458 807C263 807 140 743 140 635C140 528 263 465 458 465C654 465 776 528 776 635C776 743 654 807 458 807ZM458 741C601 741 691 702 691 635C691 570 601 531 458 531C315 531 225 570 225 635C225 702 315 741 458 741ZM150 232V-66H767V232ZM686 165V2H231V165ZM50 388V320H867V388Z" transform="translate(2984 0)"/>
+</g>
+<g aria-label="기존 값 유지" fill="#48596D" transform="translate(1359.933 738) scale(0.021000 -0.021000)">
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(0 0)"/>
+<path d="M117 798V693H365C349 619 258 542 77 522L126 416C298 437 411 509 459 605C507 509 620 437 793 416L841 522C659 542 568 618 553 693H803V798ZM142 192V-73H784V34H275V192ZM391 482V355H40V249H879V355H524V482Z" transform="translate(920 0)"/>
+<path d="M254 105H344V25H254ZM636 838V335H769V536H892V645H769V838ZM80 790V684H367C351 572 249 477 35 431L84 324C365 388 515 542 515 790ZM598 299V230C598 150 558 69 465 21V289H344V202H254V289H131V-76H465V-8L519 -85C586 -57 632 -8 661 50C689 -9 736 -57 804 -85L872 14C768 57 725 143 725 231V299Z" transform="translate(2067 0)"/>
+<path d="M458 806C260 806 123 726 123 599C123 473 260 392 458 392C656 392 792 473 792 599C792 726 656 806 458 806ZM458 701C579 701 656 665 656 599C656 533 579 498 458 498C336 498 260 533 260 599C260 665 336 701 458 701ZM41 322V215H230V-88H365V215H550V-88H685V215H879V322Z" transform="translate(3214 0)"/>
+<path d="M676 837V-89H809V837ZM70 749V639H264V587C264 431 188 260 33 190L109 85C218 135 292 235 333 355C375 245 449 154 555 108L628 214C473 278 398 438 398 587V639H590V749Z" transform="translate(4134 0)"/>
+</g>
+<rect x="680" y="626" width="240" height="112" rx="11" fill="#E7EBEF" stroke="#546273" stroke-width="1.8" stroke-dasharray="8 6"/>
+<g aria-label="검사하지 않음" fill="#48596D" transform="translate(728.163 667) scale(0.025000 -0.025000)">
+<path d="M205 282V-79H816V282ZM685 178V26H336V178ZM95 785V679H374C354 556 243 456 45 402L96 298C367 373 518 540 518 785ZM523 618V510H682V320H816V838H682V618Z" transform="translate(0 0)"/>
+<path d="M249 766V632C249 459 178 282 22 209L102 102C206 152 276 249 316 367C354 257 419 167 515 118L596 224C447 297 382 465 382 632V766ZM632 837V-89H766V371H900V481H766V837Z" transform="translate(920 0)"/>
+<path d="M308 542C173 542 73 451 73 322C73 192 173 101 308 101C442 101 542 192 542 322C542 451 442 542 308 542ZM308 434C370 434 415 393 415 322C415 251 370 209 308 209C245 209 200 251 200 322C200 393 245 434 308 434ZM634 837V-89H767V366H900V476H767V837ZM240 822V701H36V595H576V701H374V822Z" transform="translate(1840 0)"/>
+<path d="M676 837V-89H809V837ZM70 749V639H264V587C264 431 188 260 33 190L109 85C218 135 292 235 333 355C375 245 449 154 555 108L628 214C473 278 398 438 398 587V639H590V749Z" transform="translate(2760 0)"/>
+<path d="M294 793C152 793 47 703 47 577C47 450 152 360 294 360C436 360 541 450 541 577C541 703 436 793 294 793ZM294 685C362 685 412 644 412 577C412 509 362 469 294 469C227 469 175 509 175 577C175 644 227 685 294 685ZM612 171C507 171 433 120 433 41C433 -39 507 -90 612 -90C717 -90 791 -39 791 41C791 120 717 171 612 171ZM612 81C646 81 673 68 673 41C673 13 646 0 612 0C577 0 551 13 551 41C551 68 577 81 612 81ZM636 837V382H769V537H892V646H769V837ZM122 293V-65H174C264 -65 337 -60 413 -34L394 71C348 55 301 47 251 44V293ZM548 356V290H381V195H843V290H677V356Z" transform="translate(3907 0)"/>
+<path d="M459 820C255 820 124 752 124 640C124 527 255 459 459 459C664 459 795 527 795 640C795 752 664 820 459 820ZM459 718C586 718 657 692 657 640C657 587 586 562 459 562C333 562 262 587 262 640C262 692 333 718 459 718ZM138 237V-79H778V237ZM648 132V26H268V132ZM40 406V302H878V406Z" transform="translate(4827 0)"/>
+</g>
+<g aria-label="이미 반복문 종료" fill="#48596D" transform="translate(724.232 702) scale(0.022000 -0.022000)">
+<path d="M707 827V-79H790V827ZM313 757C179 757 83 634 83 442C83 249 179 126 313 126C446 126 542 249 542 442C542 634 446 757 313 757ZM313 683C401 683 462 588 462 442C462 295 401 200 313 200C224 200 163 295 163 442C163 588 224 683 313 683Z" transform="translate(0 0)"/>
+<path d="M101 738V149H517V738ZM437 672V216H183V672ZM707 827V-79H790V827Z" transform="translate(920 0)"/>
+<path d="M87 761V314H506V761H424V610H169V761ZM169 545H424V381H169ZM669 826V162H752V484H885V553H752V826ZM189 226V-58H792V10H271V226Z" transform="translate(2064 0)"/>
+<path d="M141 204V137H683V-78H766V204ZM240 639H678V534H240ZM158 806V467H417V360H50V292H867V360H500V467H760V806H678V703H240V806Z" transform="translate(2984 0)"/>
+<path d="M155 784V467H762V784ZM681 718V533H236V718ZM49 365V297H424V114H506V297H869V365ZM153 201V-58H778V10H236V201Z" transform="translate(3904 0)"/>
+<path d="M458 236C264 236 148 180 148 80C148 -20 264 -76 458 -76C652 -76 767 -20 767 80C767 180 652 236 458 236ZM458 171C600 171 684 138 684 80C684 21 600 -12 458 -12C315 -12 232 21 232 80C232 138 315 171 458 171ZM50 377V309H867V377H499V505H417V377ZM125 785V718H405C398 619 253 543 95 526L125 460C275 478 410 544 458 643C508 544 643 478 792 460L822 526C664 543 519 620 512 718H793V785Z" transform="translate(5048 0)"/>
+<path d="M152 341V273H279V103H50V34H870V103H649V273H789V341H234V486H768V760H150V692H686V553H152ZM360 103V273H568V103Z" transform="translate(5968 0)"/>
+</g>
+<path d="M645 682 h29" stroke="#48596D" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M925 682 h29" stroke="#48596D" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="42" y="780" width="1516" height="83" rx="12" fill="#FFFAE9" stroke="#B77B12" stroke-width="2.4"/>
+<rect x="63" y="799" width="132" height="45" rx="8" fill="#F5BD3E" stroke="none" stroke-width="1.8"/>
+<g aria-label="핵심 정리" fill="#243548" transform="translate(82.116 829) scale(0.024000 -0.024000)">
+<path d="M262 612C147 612 62 544 62 446C62 349 147 280 262 280C379 280 462 349 462 446C462 544 379 612 262 612ZM262 515C311 515 344 491 344 446C344 401 311 377 262 377C214 377 181 401 181 446C181 491 214 515 262 515ZM193 215V110H697V-89H830V215ZM196 830V745H36V642H486V745H327V830ZM512 822V262H637V487H704V257H830V837H704V593H637V822Z" transform="translate(0 0)"/>
+<path d="M677 837V314H810V837ZM194 272V-79H810V272ZM680 167V26H325V167ZM258 803V715C258 600 192 482 36 434L100 330C210 364 285 435 327 524C368 441 440 378 545 347L609 450C458 494 393 603 393 715V803Z" transform="translate(920 0)"/>
+<path d="M502 267C306 267 185 200 185 89C185 -25 306 -90 502 -90C698 -90 819 -25 819 89C819 200 698 267 502 267ZM502 166C622 166 686 141 686 89C686 36 622 11 502 11C381 11 317 36 317 89C317 141 381 166 502 166ZM682 837V614H542V506H682V287H816V837ZM72 781V676H255C251 560 185 443 36 392L103 287C212 324 285 399 325 492C365 410 433 344 534 311L599 415C458 462 393 570 389 676H570V781Z" transform="translate(2067 0)"/>
+<path d="M678 839V-90H812V839ZM89 760V653H391V506H91V125H173C341 125 478 131 628 158L614 265C484 242 366 235 226 234V401H526V760Z" transform="translate(2987 0)"/>
+</g>
+<g aria-label="관리 번호가 일치한 기록만 수정하고, 나머지 장비 기록은 그대로 유지합니다." fill="#243548" transform="translate(216.000 831) scale(0.028000 -0.028000)">
+<path d="M82 770V664H426C425 609 421 541 406 455L535 440C557 556 557 647 557 712V770ZM39 268C198 269 414 273 605 308L596 403C511 391 418 384 327 379V554H196V375L27 374ZM646 838V145H780V446H891V555H780V838ZM162 206V-73H810V34H296V206Z" transform="translate(0 0)"/>
+<path d="M678 839V-90H812V839ZM89 760V653H391V506H91V125H173C341 125 478 131 628 158L614 265C484 242 366 235 226 234V401H526V760Z" transform="translate(920 0)"/>
+<path d="M211 534H387V404H211ZM79 776V298H518V485H682V154H816V837H682V592H518V776H387V636H211V776ZM203 221V-73H836V34H336V221Z" transform="translate(2067 0)"/>
+<path d="M457 474C573 474 635 449 635 396C635 343 573 319 457 319C341 319 279 343 279 396C279 449 341 474 457 474ZM392 828V722H77V616H840V722H525V828ZM457 577C264 577 144 510 144 396C144 295 237 231 392 218V111H41V4H880V111H525V218C678 232 771 296 771 396C771 510 650 577 457 577Z" transform="translate(2987 0)"/>
+<path d="M632 839V-87H766V375H895V484H766V839ZM82 743V636H384C361 430 246 284 31 173L106 72C414 227 520 465 520 743Z" transform="translate(3907 0)"/>
+<path d="M301 811C160 811 54 723 54 599C54 476 160 388 301 388C443 388 549 476 549 599C549 723 443 811 301 811ZM301 703C370 703 420 665 420 599C420 533 370 495 301 495C233 495 183 533 183 599C183 665 233 703 301 703ZM677 837V374H810V837ZM194 25V-79H833V25H325V83H810V336H193V234H678V179H194Z" transform="translate(5054 0)"/>
+<path d="M676 838V-88H810V838ZM268 816V687H76V582H268V549C268 409 196 252 45 185L116 82C222 128 297 223 337 335C379 230 452 141 557 98L627 199C475 265 401 416 401 549V582H590V687H402V816Z" transform="translate(5974 0)"/>
+<path d="M313 603C180 603 85 530 85 425C85 318 180 246 313 246C446 246 541 318 541 425C541 530 446 603 313 603ZM313 502C372 502 413 475 413 425C413 374 372 347 313 347C254 347 213 374 213 425C213 475 254 502 313 502ZM636 837V145H769V445H892V555H769V837ZM247 838V740H41V636H585V740H379V838ZM172 197V-73H802V34H306V197Z" transform="translate(6894 0)"/>
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(8041 0)"/>
+<path d="M133 184V78H650V-86H783V184ZM145 508V407H394V341H41V236H879V341H526V407H795V508H276V569H777V820H144V719H646V663H145Z" transform="translate(8961 0)"/>
+<path d="M67 762V314H509V762ZM378 656V419H198V656ZM636 837V162H769V461H892V570H769V837ZM172 228V-73H802V34H306V228Z" transform="translate(9881 0)"/>
+<path d="M390 811V767C390 659 284 538 72 509L124 402C285 427 401 502 461 601C520 502 636 427 797 402L849 509C637 538 531 660 531 767V811ZM41 335V227H390V-89H523V227H879V335Z" transform="translate(11028 0)"/>
+<path d="M502 267C306 267 185 200 185 89C185 -25 306 -90 502 -90C698 -90 819 -25 819 89C819 200 698 267 502 267ZM502 166C622 166 686 141 686 89C686 36 622 11 502 11C381 11 317 36 317 89C317 141 381 166 502 166ZM682 837V614H542V506H682V287H816V837ZM72 781V676H255C251 560 185 443 36 392L103 287C212 324 285 399 325 492C365 410 433 344 534 311L599 415C458 462 393 570 389 676H570V781Z" transform="translate(11948 0)"/>
+<path d="M308 542C173 542 73 451 73 322C73 192 173 101 308 101C442 101 542 192 542 322C542 451 442 542 308 542ZM308 434C370 434 415 393 415 322C415 251 370 209 308 209C245 209 200 251 200 322C200 393 245 434 308 434ZM634 837V-89H767V366H900V476H767V837ZM240 822V701H36V595H576V701H374V822Z" transform="translate(12868 0)"/>
+<path d="M127 759V653H665C665 545 663 416 629 241L762 227C799 424 799 555 799 671V759ZM337 449V131H41V23H879V131H471V449Z" transform="translate(13788 0)"/>
+<path d="M84 -214C205 -173 273 -84 273 33C273 124 235 178 168 178C115 178 72 144 72 91C72 35 116 4 164 4L174 5C173 -53 130 -104 53 -134Z" transform="translate(14708 0)"/>
+<path d="M632 839V-87H766V378H895V488H766V839ZM69 249V138H148C285 138 433 147 587 179L573 287C444 262 318 252 201 250V750H69Z" transform="translate(15260 0)"/>
+<path d="M385 652V241H206V652ZM685 839V519H516V757H75V137H516V412H685V-90H818V839Z" transform="translate(16180 0)"/>
+<path d="M676 837V-89H809V837ZM70 749V639H264V587C264 431 188 260 33 190L109 85C218 135 292 235 333 355C375 245 449 154 555 108L628 214C473 278 398 438 398 587V639H590V749Z" transform="translate(17100 0)"/>
+<path d="M467 272C275 272 153 204 153 92C153 -22 275 -89 467 -89C659 -89 780 -22 780 92C780 204 659 272 467 272ZM467 168C585 168 648 144 648 92C648 39 585 14 467 14C349 14 286 39 286 92C286 144 349 168 467 168ZM62 776V670H247C245 554 178 437 28 387L94 282C204 318 277 391 318 484C358 406 427 345 529 314L593 418C447 461 383 564 381 670H563V776ZM636 837V288H769V516H892V625H769V837Z" transform="translate(18247 0)"/>
+<path d="M676 839V-90H809V839ZM86 765V126H542V765H410V539H218V765ZM218 436H410V232H218Z" transform="translate(19167 0)"/>
+<path d="M679 838V-88H812V838ZM93 742V636H402C382 431 279 286 43 173L113 68C442 227 537 458 537 742Z" transform="translate(20314 0)"/>
+<path d="M133 184V78H650V-86H783V184ZM145 508V407H394V341H41V236H879V341H526V407H795V508H276V569H777V820H144V719H646V663H145Z" transform="translate(21234 0)"/>
+<path d="M40 365V260H878V365ZM459 810C258 810 124 737 124 620C124 501 258 429 459 429C661 429 795 501 795 620C795 737 661 810 459 810ZM459 705C584 705 657 676 657 620C657 563 584 534 459 534C335 534 262 563 262 620C262 676 335 705 459 705ZM142 198V-73H784V34H275V198Z" transform="translate(22154 0)"/>
+<path d="M41 140V32H879V140ZM127 753V647H643V643C643 517 643 385 609 208L742 196C776 386 776 513 776 643V753Z" transform="translate(23301 0)"/>
+<path d="M502 822V-45H625V374H709V-88H836V838H709V481H625V822ZM67 730V120H132C250 120 348 124 461 145L450 253C363 237 284 232 198 230V623H408V730Z" transform="translate(24221 0)"/>
+<path d="M137 366V260H393V121H41V13H880V121H525V260H806V366H269V469H785V778H136V672H653V573H137Z" transform="translate(25141 0)"/>
+<path d="M458 806C260 806 123 726 123 599C123 473 260 392 458 392C656 392 792 473 792 599C792 726 656 806 458 806ZM458 701C579 701 656 665 656 599C656 533 579 498 458 498C336 498 260 533 260 599C260 665 336 701 458 701ZM41 322V215H230V-88H365V215H550V-88H685V215H879V322Z" transform="translate(26288 0)"/>
+<path d="M676 837V-89H809V837ZM70 749V639H264V587C264 431 188 260 33 190L109 85C218 135 292 235 333 355C375 245 449 154 555 108L628 214C473 278 398 438 398 587V639H590V749Z" transform="translate(27208 0)"/>
+<path d="M167 259V-79H769V259H638V190H299V259ZM299 90H638V25H299ZM313 628C179 628 85 562 85 464C85 366 179 300 313 300C447 300 541 366 541 464C541 562 447 628 313 628ZM313 531C373 531 413 507 413 464C413 420 373 396 313 396C254 396 213 420 213 464C213 507 254 531 313 531ZM636 837V295H769V506H892V615H769V837ZM247 845V757H41V652H585V757H379V845Z" transform="translate(28128 0)"/>
+<path d="M682 838V-88H814V838ZM89 253V140H172C313 140 466 149 624 182L610 293C475 266 343 256 222 253V750H89Z" transform="translate(29048 0)"/>
+<path d="M632 839V-90H766V386H900V496H766V839ZM76 753V132H154C315 132 442 137 582 162L569 272C450 251 341 244 209 242V646H508V753Z" transform="translate(29968 0)"/>
+<path d="M163 -14C215 -14 254 28 254 82C254 137 215 178 163 178C110 178 71 137 71 82C71 28 110 -14 163 -14Z" transform="translate(30888 0)"/>
+</g>
 </svg>
