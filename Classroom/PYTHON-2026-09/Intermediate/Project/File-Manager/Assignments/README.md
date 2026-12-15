@@ -19,7 +19,7 @@
     <tr><td><a href="./02-Book-Loans/README.md">과제 02. 같은 제목의 책 대여하기</a></td><td>책 한 권을 골라 대여·반납 상태 바꾸기</td></tr>
     <tr><td><a href="./03-Lost-and-Found/README.md">과제 03. 분실물 관리 프로그램 만들기</a></td><td>분실물 등록, 필터링, 검색, 수정, 삭제 및 저장</td></tr>
     <tr><td><a href="./04-File-Manager-Metadata/README.md">과제 04. 같은 이름의 축제 요청 구분하기</a></td><td>축제 요청별 메모와 담당 분류를 저장하고 복원</td></tr>
-    <tr><td align="center"><a href="./05-File-Manager-Rules/README.md">과제 05. 내 파일 매니저에서 자동 분류 규칙 관리하기</a></td><td>분류 규칙 추가·수정·삭제 및 재실행 확인</td></tr>
+    <tr><td><a href="./05-File-Manager-Rules/README.md">과제 05. 축제 요청 자동 분류 규칙 적용하기</a></td><td>축제 요청에 첫 일치 규칙 적용 및 미분류 처리</td></tr>
   </tbody>
 </table>
 
