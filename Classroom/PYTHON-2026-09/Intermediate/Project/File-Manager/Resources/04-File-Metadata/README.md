@@ -10,12 +10,12 @@
 
 <table align="center">
   <thead>
-    <tr><th align="center">관리 번호</th><th align="center">장비명</th><th align="center">보관 장소</th><th align="center">종류</th></tr>
+    <tr><th align="center">관리 번호</th><th align="left">장비명</th><th align="left">보관 장소</th><th align="left">종류</th></tr>
   </thead>
   <tbody>
-    <tr><td align="center"><code>E101</code></td><td align="center">삼각대</td><td align="center">방송실</td><td align="center">촬영</td></tr>
-    <tr><td align="center"><code>E102</code></td><td align="center">삼각대</td><td align="center">강당</td><td align="center">촬영</td></tr>
-    <tr><td align="center"><code>E103</code></td><td align="center">연장선</td><td align="center">동아리실</td><td align="center">전기</td></tr>
+    <tr><td align="center"><code>E101</code></td><td align="left">삼각대</td><td align="left">방송실</td><td align="left">촬영</td></tr>
+    <tr><td align="center"><code>E102</code></td><td align="left">삼각대</td><td align="left">강당</td><td align="left">촬영</td></tr>
+    <tr><td align="center"><code>E103</code></td><td align="left">연장선</td><td align="left">동아리실</td><td align="left">전기</td></tr>
   </tbody>
 </table>
 
