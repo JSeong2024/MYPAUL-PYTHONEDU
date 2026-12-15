@@ -22,19 +22,65 @@
 
 로컬 Python 3.12 이상과 PySide6(Qt Widgets)를 사용합니다. Week 09에서 학습한 Tkinter의 위젯과 이벤트 개념은 그대로 활용하되, 이번 프로젝트의 화면은 PySide6로 작성합니다.
 
-저장소에서 Code → Download ZIP으로 내려받은 뒤 [실습 폴더](./practice/)를 별도의 작업 위치에 복사하세요. VS Code에서 복사한 `practice` 폴더를 열고, Python 파일은 `sample_files`와 같은 위치에 작성합니다.
+저장소에서 **Code → Download ZIP**을 선택해 내려받으세요. 압축을 푼 뒤 [실습 폴더](./practice/)를 별도의 작업 위치에 복사합니다.
 
-터미널에서 다음 명령을 실행하여 실습용 가상 환경을 구성합니다. (Windows 기준)
+아래 단계를 순서대로 진행하세요. **설치 명령은 VS Code 아래쪽의 PowerShell 터미널에 한 줄씩 입력합니다.** `.py` 파일에는 기본 창 예제 코드를 작성합니다.
 
-```bash
+<details>
+<summary><strong>1. 실습 폴더와 터미널 열기</strong></summary>
+
+VS Code에서 **파일 → 폴더 열기**를 선택하고 복사한 `practice` 폴더를 여세요. 왼쪽 탐색기에 `sample_files` 폴더가 보이면 올바른 위치입니다.
+
+상단 메뉴에서 **터미널 → 새 터미널**을 선택하세요. PowerShell 프롬프트에서 `PS`와 `>` 사이에 표시된 경로가 `practice`로 끝나는지 확인합니다.
+
+</details>
+
+<details>
+<summary><strong>2. 가상 환경 만들기</strong></summary>
+
+터미널에 아래 명령을 입력하세요. `practice` 안에 실습용 Python 환경인 `.venv`가 만들어집니다.
+
+```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install PySide6
-.venv\Scripts\python.exe -c "import PySide6; print(PySide6.__version__)"
 ```
 
-위 명령은 VS Code의 PowerShell 또는 명령 프롬프트에서 실행할 수 있습니다. VS Code의 Python 인터프리터 선택 메뉴에서 `.venv\Scripts\python.exe`를 선택하세요. 터미널에 가상 환경이 활성화되어 있지 않다면 실습 파일도 `.venv\Scripts\python.exe 파일이름.py`로 실행합니다.
+오류 없이 새 입력 줄이 나타나면 다음 단계로 넘어가세요. 왼쪽 탐색기에서도 `.venv` 폴더를 확인할 수 있습니다.
 
-설치가 완료되면 [PySide6 Guide](./PySide6_Guide.md)의 기본 창 예제를 실행하세요. Qt Designer나 별도의 Qt SDK를 설치할 필요는 없습니다.
+</details>
+
+<details>
+<summary><strong>3. PySide6 설치하고 확인하기</strong></summary>
+
+같은 터미널에서 아래 명령을 실행하세요. `.\.venv`로 시작하는 경로는 코드 블록에서 그대로 복사하세요.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install PySide6
+```
+
+설치가 끝나면 아래 명령을 실행해 PySide6 버전을 확인하세요.
+
+```powershell
+.\.venv\Scripts\python.exe -c "import PySide6; print(PySide6.__version__)"
+```
+
+버전 번호가 출력되면 설치 완료입니다. pip 업데이트 `[notice]`가 표시돼도 버전 번호가 나오면 다음 단계로 진행하세요.
+
+`python.exe`를 찾을 수 없다는 오류가 나오면 터미널이 `practice` 폴더에 열려 있는지, 2단계에서 `.venv`가 만들어졌는지 확인하세요.
+
+이번 실습에 필요한 PySide6는 위 명령으로 설치됩니다. VS Code의 `Qt for Python` 확장, Qt Designer, 별도의 Qt SDK는 설치할 필요가 없습니다.
+
+</details>
+
+<details>
+<summary><strong>4. 기본 창 예제 실행하기</strong></summary>
+
+`Ctrl + Shift + P`를 누르고 **Python: Select Interpreter**를 선택하세요. 목록에서 `.venv`의 Python을 선택합니다.
+
+`practice` 폴더에서 `sample_files`와 같은 위치에 `main.py`를 만드세요. [PySide6 Guide](./PySide6_Guide.md)의 기본 창 예제를 붙여넣고 저장합니다.
+
+`main.py`를 열어 둔 상태에서 `Ctrl + F5`를 누르세요. **자료 검색** 창이 뜨면 실습 준비 완료입니다.
+
+</details>
 
 자료를 차례로 읽고 LAB 10.1~10.3을 진행하세요. 프로젝트에서 사용하는 데이터 구조와 화면 배치는 직접 설계합니다.
 
