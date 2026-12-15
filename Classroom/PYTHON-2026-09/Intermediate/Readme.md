@@ -175,14 +175,14 @@ Python의 핵심 개념을 바탕으로 데이터 처리, 자료구조와 알고
     </tr>
     <tr>
       <td align="center">Week 11</td>
-      <td align="center">2026.12.19.</td>
+      <td align="center">2027.01.09.</td>
       <td align="center">10:30 ~ 11:50</td>
       <td align="center">미등록</td>
     </tr>
     <tr>
       <td align="center">Week 12</td>
       <td align="center">2027.01.09.</td>
-      <td align="center">10:30 ~ 11:50</td>
+      <td align="center">15:30 ~ 17:20</td>
       <td align="center">미등록</td>
     </tr>
   </tbody>
