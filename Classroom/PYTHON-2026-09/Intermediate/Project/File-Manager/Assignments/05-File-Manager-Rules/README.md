@@ -86,6 +86,6 @@ for request in requests:
 
 ---
 
-<p align="center"><a href="../04-File-Manager-Metadata/README.md">← 이전 과제</a> &nbsp;│&nbsp; <a href="../README.md">과제 목록</a></p>
+<p align="center"><a href="../04-File-Manager-Metadata/README.md">← 이전 과제</a> &nbsp;│&nbsp; <a href="../06-Festival-Category-Cleanup/README.md">다음 과제 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
