@@ -21,6 +21,12 @@
 
 <p>장비 이름은 같을 수 있지만, <strong>관리 번호는 장비마다 고유하게 부여됩니다.</strong> 학습자료 03에서 자료 번호로 기록을 구분했던 것처럼, 이번 예제에서도 관리 번호를 기준으로 장비 한 건을 찾아 메모를 수정해 보겠습니다.</p>
 
+<p align="center">
+  <picture>
+    <img src="images/record-id-memo-update.svg" width="100%" alt="관리 번호 E102와 일치하는 기록의 메모만 수정하고 반복문을 종료하는 과정">
+  </picture>
+</p>
+
 <pre><code class="language-python">equipment = [
     {"id": "E101", "name": "삼각대", "kind": "촬영", "memo": "", "manual_category": ""},
     {"id": "E102", "name": "삼각대", "kind": "촬영", "memo": "", "manual_category": ""},
