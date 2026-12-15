@@ -119,6 +119,61 @@ rules[:] = new_rules</code></pre>
 <p><code>rules = new_rules</code>는 함수 내부의 변수에 새 리스트를 대입하는 코드입니다. 반면 <code>rules[:] = new_rules</code>는 기존 리스트의 내용 전체를 변경하는 코드입니다.</p>
 </details>
 
+<h2 id="example">실행 예시</h2>
+
+<p>각 예시는 시작 코드의 <code>remove_category()</code> 호출에 전달하는 분류명만 바꾸어 초기 상태에서 실행합니다.</p>
+
+<h3>예시 1. 삭제할 수 있는 분류 항목</h3>
+
+<p><strong>함수 호출</strong></p>
+
+<pre><code class="language-python">remove_category("부스 지원", categories, requests, rules)</code></pre>
+
+<p><strong>실행 결과</strong></p>
+
+<pre><code>[삭제 전]
+R101 부스 지원
+R102 개장 전 준비
+R103 부스 지원
+[삭제 후]
+R101 전기 지원
+R102 개장 전 준비
+R103 미분류</code></pre>
+
+<h3>예시 2. 삭제할 수 없는 분류 항목</h3>
+
+<p><strong>함수 호출</strong></p>
+
+<pre><code class="language-python">remove_category("미분류", categories, requests, rules)</code></pre>
+
+<p><strong>실행 결과</strong></p>
+
+<pre><code>[삭제 전]
+R101 부스 지원
+R102 개장 전 준비
+R103 부스 지원
+[삭제 후]
+R101 부스 지원
+R102 개장 전 준비
+R103 부스 지원</code></pre>
+
+<h3>예시 3. 분류 목록에 없는 항목</h3>
+
+<p><strong>함수 호출</strong></p>
+
+<pre><code class="language-python">remove_category("시설 지원", categories, requests, rules)</code></pre>
+
+<p><strong>실행 결과</strong></p>
+
+<pre><code>[삭제 전]
+R101 부스 지원
+R102 개장 전 준비
+R103 부스 지원
+[삭제 후]
+R101 부스 지원
+R102 개장 전 준비
+R103 부스 지원</code></pre>
+
 <h2 id="check">실행 점검</h2>
 
 <p>필요한 경우 출력 코드를 추가하여 아래 항목을 순서대로 확인하세요.</p>
@@ -130,19 +185,6 @@ rules[:] = new_rules</code></pre>
   <li>‘의자 → 부스 지원’ 규칙이 제거되고, <code>R103</code>의 분류 결과가 ‘미분류’로 바뀌었는지 확인하세요.</li>
   <li>남은 자동 분류 규칙의 순서가 <strong>‘개장 전 준비’ → ‘전기 지원’</strong>인지 확인하세요.</li>
 </ol>
-
-<p>삭제 전후의 분류 결과는 다음과 같아야 합니다.</p>
-
-<table align="center">
-  <thead>
-    <tr><th align="center">요청 번호</th><th align="left">삭제 전</th><th align="left">삭제 후</th></tr>
-  </thead>
-  <tbody>
-    <tr><td align="center"><code>R101</code></td><td align="left">부스 지원</td><td align="left">전기 지원</td></tr>
-    <tr><td align="center"><code>R102</code></td><td align="left">개장 전 준비</td><td align="left">개장 전 준비</td></tr>
-    <tr><td align="center"><code>R103</code></td><td align="left">부스 지원</td><td align="left">미분류</td></tr>
-  </tbody>
-</table>
 
 <p>추가로 삭제할 분류명을 ‘미분류’와 분류 목록에 없는 ‘시설 지원’으로 각각 바꾸어 처음부터 실행하세요. 두 경우 모두 <strong>분류 목록, 요청 기록, 자동 분류 규칙</strong>에 변경이 없어야 합니다.</p>
 
