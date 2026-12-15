@@ -116,6 +116,6 @@ for item in equipment:
 
 ---
 
-<p align="center"><a href="../04-File-Metadata/README.md">← 이전 학습자료</a> &nbsp;│&nbsp; <a href="../README.md">학습자료 목록</a></p>
+<p align="center"><a href="../04-File-Metadata/README.md">← 이전 학습자료</a> &nbsp;│&nbsp; <a href="../06-Category-Cleanup/README.md">다음 학습자료 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
