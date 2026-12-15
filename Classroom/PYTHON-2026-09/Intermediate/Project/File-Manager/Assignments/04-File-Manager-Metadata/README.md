@@ -78,6 +78,6 @@ default_categories = {"전기": "전기 지원", "비품": "비품 지원"}</cod
 
 ---
 
-<p align="center"><a href="../03-Lost-and-Found/README.md">← 이전 과제</a></p>
+<p align="center"><a href="../03-Lost-and-Found/README.md">← 이전 과제</a> &nbsp;│&nbsp; <a href="../05-File-Manager-Rules/README.md">다음 과제 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>
