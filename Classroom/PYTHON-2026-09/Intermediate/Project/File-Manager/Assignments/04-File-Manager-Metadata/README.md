@@ -10,12 +10,12 @@
 
 <table align="center">
   <thead>
-    <tr><th align="center">요청 번호</th><th align="center">신청 부스</th><th align="center">요청 항목</th><th align="center">요청 종류</th></tr>
+    <tr><th align="center">요청 번호</th><th align="left">신청 부스</th><th align="left">요청 항목</th><th align="left">요청 종류</th></tr>
   </thead>
   <tbody>
-    <tr><td align="center"><code>R101</code></td><td align="center">전시부</td><td align="center">멀티탭 지원</td><td align="center">전기</td></tr>
-    <tr><td align="center"><code>R102</code></td><td align="center">체험부</td><td align="center">멀티탭 지원</td><td align="center">전기</td></tr>
-    <tr><td align="center"><code>R103</code></td><td align="center">안내부</td><td align="center">의자 추가 지원</td><td align="center">비품</td></tr>
+    <tr><td align="center"><code>R101</code></td><td align="left">전시부</td><td align="left">멀티탭 지원</td><td align="left">전기</td></tr>
+    <tr><td align="center"><code>R102</code></td><td align="left">체험부</td><td align="left">멀티탭 지원</td><td align="left">전기</td></tr>
+    <tr><td align="center"><code>R103</code></td><td align="left">안내부</td><td align="left">의자 추가 지원</td><td align="left">비품</td></tr>
   </tbody>
 </table>
 
@@ -60,13 +60,13 @@ default_categories = {"전기": "전기 지원", "비품": "비품 지원"}</cod
 
 <table align="center">
   <thead>
-    <tr><th align="center">순서</th><th align="center">조작</th><th align="center">기대 결과</th></tr>
+    <tr><th align="center">순서</th><th align="left">조작</th><th align="left">기대 결과</th></tr>
   </thead>
   <tbody>
-    <tr><td align="center">1</td><td align="center"><code>R102</code>에만 ‘개장 전’ 메모 입력</td><td align="center"><code>R102</code>에만 메모가 표시되고 <code>R101</code>의 메모는 비어 있음</td></tr>
-    <tr><td align="center">2</td><td align="center"><code>R102</code>를 ‘우선 처리’로 직접 지정</td><td align="center"><code>R102</code>는 ‘우선 처리’, <code>R101</code>은 ‘전기 지원’, <code>R103</code>은 ‘비품 지원’</td></tr>
-    <tr><td align="center">3</td><td align="center">요청 목록을 저장한 뒤 종료하고 다시 실행</td><td align="center"><code>R102</code>의 메모 ‘개장 전’과 수동 분류 ‘우선 처리’가 복원됨</td></tr>
-    <tr><td align="center">4</td><td align="center"><code>R102</code>의 수동 분류 해제</td><td align="center">‘전기 지원’으로 돌아가고 메모 ‘개장 전’은 유지됨</td></tr>
+    <tr><td align="center">1</td><td align="left"><code>R102</code>에만 ‘개장 전’ 메모 입력</td><td align="left"><code>R102</code>에만 메모가 표시되고 <code>R101</code>의 메모는 비어 있음</td></tr>
+    <tr><td align="center">2</td><td align="left"><code>R102</code>를 ‘우선 처리’로 직접 지정</td><td align="left"><code>R102</code>는 ‘우선 처리’, <code>R101</code>은 ‘전기 지원’, <code>R103</code>은 ‘비품 지원’</td></tr>
+    <tr><td align="center">3</td><td align="left">요청 목록을 저장한 뒤 종료하고 다시 실행</td><td align="left"><code>R102</code>의 메모 ‘개장 전’과 수동 분류 ‘우선 처리’가 복원됨</td></tr>
+    <tr><td align="center">4</td><td align="left"><code>R102</code>의 수동 분류 해제</td><td align="left">‘전기 지원’으로 돌아가고 메모 ‘개장 전’은 유지됨</td></tr>
   </tbody>
 </table>
 
