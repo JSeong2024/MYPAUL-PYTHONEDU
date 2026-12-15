@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">필터링과 검색을 함께 적용하기</title>
+<desc id="desc">전체 기록 101, 102, 103, 104 중 영상 필터로 101, 102, 104를 표시하고, 제목이나 메모에 계주가 포함된 기록을 검색하면 101만 표시합니다. 종류 필터만 해제하면 101, 103이 표시됩니다. 전체 기록은 유지됩니다.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F6F8" stroke="none" stroke-width="1.7"/>
+<text x="48" y="70" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="45" font-weight="700" fill="#243548" text-anchor="start">필터링과 검색을 함께 적용하기</text>
+<text x="50" y="117" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="400" fill="#607287" text-anchor="start">전체 기록은 그대로 두고, 조건에 맞는 기록만 골라 표시합니다.</text>
+<rect x="48" y="155" width="485" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
+<text x="290.5" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">전체 기록</text>
+<rect x="48" y="220" width="485" height="50" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="66" y="254" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">전체 자료</text>
+<text x="515" y="254" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#607287" text-anchor="end">4건</text>
+<rect x="610" y="155" width="425" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
+<text x="822.5" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">종류 필터</text>
+<rect x="610" y="220" width="425" height="50" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="628" y="254" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">종류: 영상</text>
+<text x="1017" y="254" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#607287" text-anchor="end">3건</text>
+<rect x="1112" y="155" width="440" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
+<text x="1332" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">검색 결과</text>
+<rect x="1112" y="220" width="440" height="50" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="1130" y="254" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">검색어: 계주</text>
+<text x="1534" y="254" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#286A53" text-anchor="end">1건</text>
+<rect x="48" y="285" width="485" height="100" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="66" y="322" width="42" height="31" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="71" y="327" width="32" height="21" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="108" y="329" width="10" height="17" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="118" y="324" width="7" height="27" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<path d="M82 332 l12 6 -12 6 Z" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="140" y="298" width="76" height="32" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="178" y="321" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">101</text>
+<text x="229" y="323" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#243548" text-anchor="start">운동회</text>
+<text x="140" y="363" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">오전 계주 결승</text>
+<rect x="445" y="340" width="69" height="32" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="479.5" y="363" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#607287" text-anchor="middle">영상</text>
+<path d="M548 335 H596 M586 328 L596 335 586 342" fill="none" stroke="#286A53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="610" y="285" width="425" height="100" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="628" y="300" width="75" height="32" rx="7" fill="#E7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="665.5" y="323" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">101</text>
+<text x="720" y="325" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">운동회</text>
+<text x="628" y="363" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="400" fill="#607287" text-anchor="start">오전 계주 결승</text>
+<path d="M1050 335 H1098 M1088 328 L1098 335 1088 342" fill="none" stroke="#286A53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1112" y="285" width="440" height="100" rx="12" fill="#E7F4ED" stroke="#94BFAA" stroke-width="2"/>
+<rect x="1130" y="300" width="75" height="32" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1.7"/>
+<text x="1167.5" y="323" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#286A53" text-anchor="middle">101</text>
+<text x="1222" y="325" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#286A53" text-anchor="start">운동회</text>
+<text x="1130" y="363" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#286A53" text-anchor="start">오전 계주 결승</text>
+<path d="M1506 332 l9 9 17 -20" fill="none" stroke="#286A53" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="398" width="485" height="100" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="66" y="435" width="42" height="31" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="71" y="440" width="32" height="21" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="108" y="442" width="10" height="17" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="118" y="437" width="7" height="27" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<path d="M82 445 l12 6 -12 6 Z" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="140" y="411" width="76" height="32" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="178" y="434" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">102</text>
+<text x="229" y="436" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#243548" text-anchor="start">운동회</text>
+<text x="140" y="476" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">오후 응원전</text>
+<rect x="445" y="453" width="69" height="32" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="479.5" y="476" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#607287" text-anchor="middle">영상</text>
+<path d="M548 448 H596 M586 441 L596 448 586 455" fill="none" stroke="#286A53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="610" y="398" width="425" height="100" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="628" y="413" width="75" height="32" rx="7" fill="#E7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="665.5" y="436" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">102</text>
+<text x="720" y="438" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">운동회</text>
+<text x="628" y="476" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="400" fill="#607287" text-anchor="start">오후 응원전</text>
+<path d="M1050 448 H1098 M1088 441 L1098 448 1088 455" fill="none" stroke="#8798AA" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1112" y="398" width="440" height="100" rx="12" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="1332" y="456" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">검색어 불일치 · 표시하지 않음</text>
+<rect x="48" y="511" width="485" height="100" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="66" y="544" width="55" height="40" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="71" y="549" width="45" height="30" rx="0" fill="#EAF0F4" stroke="none" stroke-width="0"/>
+<rect x="77" y="554" width="8" height="8" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
+<path d="M74 575 l14 -13 8 7 9 -10 9 16 Z" fill="#607287" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="140" y="524" width="76" height="32" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="178" y="547" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">103</text>
+<text x="229" y="549" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#243548" text-anchor="start">운동회</text>
+<text x="140" y="589" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">계주 출발선</text>
+<rect x="445" y="566" width="69" height="32" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="479.5" y="589" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#607287" text-anchor="middle">사진</text>
+<path d="M548 561 H596 M586 554 L596 561 586 568" fill="none" stroke="#8798AA" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="610" y="511" width="425" height="100" rx="12" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="822.5" y="569" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">종류 불일치 · 표시하지 않음</text>
+<rect x="1112" y="511" width="440" height="100" rx="12" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="1332" y="569" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">종류 필터에서 제외됨</text>
+<rect x="48" y="624" width="485" height="100" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="66" y="661" width="42" height="31" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="71" y="666" width="32" height="21" rx="0" fill="#607287" stroke="none" stroke-width="0"/>
+<rect x="108" y="668" width="10" height="17" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<rect x="118" y="663" width="7" height="27" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
+<path d="M82 671 l12 6 -12 6 Z" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="140" y="637" width="76" height="32" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="178" y="660" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">104</text>
+<text x="229" y="662" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#243548" text-anchor="start">동아리 발표회</text>
+<text x="140" y="702" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">밴드부 공연</text>
+<rect x="445" y="679" width="69" height="32" rx="7" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="479.5" y="702" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#607287" text-anchor="middle">영상</text>
+<path d="M548 674 H596 M586 667 L596 674 586 681" fill="none" stroke="#286A53" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="610" y="624" width="425" height="100" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
+<rect x="628" y="639" width="75" height="32" rx="7" fill="#E7F4ED" stroke="none" stroke-width="1.7"/>
+<text x="665.5" y="662" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">104</text>
+<text x="720" y="664" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#243548" text-anchor="start">동아리 발표회</text>
+<text x="628" y="702" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="400" fill="#607287" text-anchor="start">밴드부 공연</text>
+<path d="M1050 674 H1098 M1088 667 L1098 674 1088 681" fill="none" stroke="#8798AA" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1112" y="624" width="440" height="100" rx="12" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="1332" y="682" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">검색어 불일치 · 표시하지 않음</text>
+<rect x="48" y="768" width="1504" height="101" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
+<text x="72" y="807" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#243548" text-anchor="start">종류 필터만 해제하면</text>
+<rect x="350" y="782" width="75" height="32" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1.7"/>
+<text x="387.5" y="805" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">101</text>
+<rect x="435" y="782" width="75" height="32" rx="7" fill="#FFFFFF" stroke="none" stroke-width="1.7"/>
+<text x="472.5" y="805" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#243548" text-anchor="middle">103</text>
+<text x="529" y="807" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="400" fill="#2D4055" text-anchor="start">두 자료가 검색 결과에 나타납니다.</text>
+<text x="72" y="847" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#243548" text-anchor="start">전체 기록(records)은 4건 그대로 유지됩니다. 필터링은 기록을 삭제하는 작업이 아닙니다.</text>
+</svg>

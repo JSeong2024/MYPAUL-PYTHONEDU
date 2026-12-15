@@ -125,6 +125,12 @@ for record in records:
   </tbody>
 </table>
 
+<p align="center">
+  <picture>
+    <img src="images/record-filter-and-search.svg" width="100%" alt="전체 기록 네 건에 영상 필터와 계주 검색어를 함께 적용하는 과정">
+  </picture>
+</p>
+
 종류가 ‘영상’이면서 검색어도 포함되어 있어야 하므로 두 조건을 `and`로 연결합니다. 검색어는 제목과 메모 중 어느 한 곳에만 포함되어 있어도 되므로 괄호 안에서는 `or`를 사용합니다.
 
 ```python
