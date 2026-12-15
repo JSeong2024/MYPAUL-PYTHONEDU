@@ -74,8 +74,6 @@ default_categories = {"전기": "전기 지원", "비품": "비품 지원"}</cod
 
 <p><code>festival_requests.py</code>와 실행 점검 결과를 제출하세요. 점검 결과에는 두 멀티탭 요청을 구별한 값과 재실행 후 복원된 메모·분류를 적어 주세요.</p>
 
-<p>이미 프로젝트 연계형을 진행한 경우 <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/8f60a5f5d9c5f5ed5be07039e8f57fa14df921bf/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager/Assignments/04-File-Manager-Metadata/README.md">기존 과제 04 안내</a>에 따라 제출해도 됩니다.</p>
-
 ---
 
 <p align="center"><a href="../03-Lost-and-Found/README.md">← 이전 과제</a> &nbsp;│&nbsp; <a href="../05-File-Manager-Rules/README.md">다음 과제 →</a></p>
