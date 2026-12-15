@@ -1,72 +1,80 @@
 <p align="center"><strong>과제 04</strong></p>
-<h1 align="center">내 파일 매니저에 메모와 자동 분류 추가하기</h1>
-<p align="center"><a href="../../Resources/04-File-Metadata/README.md">학습자료 04</a></p>
+<h1 align="center">같은 이름의 축제 요청 구분하기</h1>
+<p align="center"><a href="../README.md">과제 목록</a> &nbsp;·&nbsp; <a href="../../Resources/04-File-Metadata/README.md">학습자료 04</a></p>
 
 ---
 
-Week 10에 만든 PySide6 파일 목록에 메모와 분류 기능을 추가하세요. 서로 다른 폴더에 있는 두 `보고서.pdf`를 구별하고, 앱을 다시 실행해도 저장한 정보를 찾을 수 있어야 합니다.
+<p>축제 준비위원회에 전시부와 체험부가 각각 ‘멀티탭 지원’을 요청했습니다. 체험부 요청에만 ‘개장 전’이라는 메모를 남기고, 두 요청의 담당 분류를 따로 관리하는 프로그램을 작성하세요.</p>
 
-## 준비
+<h2 id="prepare">요청 목록</h2>
 
-[sample_files.zip](./sample_files.zip)을 풀고, 파일 매니저에서 안쪽의 `sample_files` 폴더를 선택하세요.
+<table align="center">
+  <thead>
+    <tr><th align="center">요청 번호</th><th align="center">신청 부스</th><th align="center">요청 항목</th><th align="center">요청 종류</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>R101</code></td><td align="center">전시부</td><td align="center">멀티탭 지원</td><td align="center">전기</td></tr>
+    <tr><td align="center"><code>R102</code></td><td align="center">체험부</td><td align="center">멀티탭 지원</td><td align="center">전기</td></tr>
+    <tr><td align="center"><code>R103</code></td><td align="center">안내부</td><td align="center">의자 추가 지원</td><td align="center">비품</td></tr>
+  </tbody>
+</table>
 
-| 선택한 폴더 기준 경로 | 처음 메모 | 처음 자동 분류 |
-| --- | --- | --- |
-| `수업/보고서.pdf` | 없음 | 문서 |
-| `제출/보고서.pdf` | 없음 | 문서 |
-| `사진/운동회.jpg` | 없음 | 미분류 |
+<p>아래 데이터를 <code>festival_requests.py</code>에 붙여넣고 시작하세요. 각 요청의 메모와 수동 분류는 처음에 비어 있습니다.</p>
 
-## 요구사항
+<pre><code class="language-python">requests = [
+    {
+        "id": "R101", "booth": "전시부", "item": "멀티탭 지원",
+        "kind": "전기", "memo": "", "manual_category": "",
+    },
+    {
+        "id": "R102", "booth": "체험부", "item": "멀티탭 지원",
+        "kind": "전기", "memo": "", "manual_category": "",
+    },
+    {
+        "id": "R103", "booth": "안내부", "item": "의자 추가 지원",
+        "kind": "비품", "memo": "", "manual_category": "",
+    },
+]
 
-| 기능 | 구현 내용 |
-| --- | --- |
-| 파일 선택 | 화면에서 파일 한 건을 선택하면 경로, 메모, 현재 카테고리를 확인합니다. 파일을 선택하지 않은 상태에서는 메모나 분류를 변경할 수 없습니다. |
-| 메모와 검색 | 선택한 파일에 메모를 작성·수정·삭제합니다. 파일명 또는 메모에 검색어가 포함된 파일을 표시합니다. |
-| 수동 분류 | 카테고리를 직접 지정하거나 해제합니다. ‘보관’을 선택할 수 있어야 하며, 해제하면 자동 분류 결과나 ‘미분류’를 표시합니다. |
-| 자동 분류 | 제공된 규칙을 표의 위에서부터 적용합니다. 조건이 여러 개 일치하면 먼저 일치한 규칙을 적용하고, 수동 분류가 있으면 그 값을 우선 표시합니다. |
-| 저장과 복원 | 메모와 수동 분류를 별도 JSON 파일에 저장합니다. 다시 실행해 같은 폴더를 선택하면 파일별 정보가 복원됩니다. |
+default_categories = {"전기": "전기 지원", "비품": "비품 지원"}</code></pre>
 
-### 자동 분류 규칙
+<h2 id="spec">요구사항</h2>
 
-| 순서 | 조건 | 카테고리 |
-| --- | --- | --- |
-| 1 | 메모에 ‘제출’ 포함 | 제출 자료 |
-| 2 | 확장자가 `pdf`와 일치 | 문서 |
-
-- 확장자 비교에서는 앞의 마침표 유무와 영문 대소문자를 구분하지 않습니다.
-- 메모를 입력하거나 수동 분류를 해제한 뒤에는 즉시 재계산하거나 ‘자동 분류’ 버튼을 눌러 결과를 갱신할 수 있어야 합니다.
-- 연습에서는 위 두 가지 규칙을 코드에 정의해도 됩니다. 규칙 추가·수정·삭제 화면은 최종 프로젝트에서 연결합니다.
-- 앱이 만든 JSON 파일은 탐색 대상 밖에 저장하세요. 원본 파일의 위치, 이름, 내용은 그대로 유지합니다.
+<ol>
+  <li>요청 번호로 한 건을 찾아 메모를 작성하거나 수정하세요. 존재하지 않는 요청 번호는 안내를 표시하고 기존 기록을 유지합니다.</li>
+  <li>요청 한 건에 담당 분류를 직접 지정하거나 해제하세요. 수동 분류가 있으면 그 값을 우선 표시하고, 해제하면 요청 종류에 따라 ‘전기 지원’ 또는 ‘비품 지원’을 표시합니다. 기본 분류가 없는 종류는 ‘미분류’로 표시합니다.</li>
+  <li>요청 목록을 <code>festival_requests.json</code>에 저장하세요. 다시 실행할 때 저장 파일이 있으면 그 내용을 불러오고, 첫 실행처럼 파일이 없으면 시작 데이터를 사용합니다.</li>
+  <li>각 요청의 번호, 메모, 현재 담당 분류를 터미널에서 확인할 수 있게 하세요. 점검용 호출을 코드에 적어 실행해도 됩니다.</li>
+</ol>
 
 <details>
 <summary>구현 순서가 막힐 때</summary>
 
-먼저 같은 이름의 파일 두 개 중 한 건에만 메모를 저장해 보세요. 메모가 경로별로 구별되면 수동 분류, 자동 분류, JSON 저장 순으로 연결합니다. 기존 검색 함수를 사용할 때는 현재 메모가 반영된 목록을 전달하세요.
+<p>먼저 <code>R102</code>를 찾아 메모 한 건만 바꿔 보세요. 그 다음 요청 한 건을 받아 현재 담당 분류를 반환하는 함수를 작성하세요. 두 기능을 실행해 본 뒤 JSON 저장과 불러오기를 연결합니다.</p>
 
 </details>
 
-<a id="check"></a>
+<h2 id="check">실행 점검</h2>
 
-## 실행 점검
+<p>저장한 기록이 없는 상태에서 아래 순서로 확인하세요.</p>
 
-이전에 입력한 관리 정보가 없는 상태에서 아래 순서로 확인하세요.
+<table align="center">
+  <thead>
+    <tr><th align="center">순서</th><th align="center">조작</th><th align="center">기대 결과</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">1</td><td align="center"><code>R102</code>에만 ‘개장 전’ 메모 입력</td><td align="center"><code>R102</code>에만 메모가 표시되고 <code>R101</code>의 메모는 비어 있음</td></tr>
+    <tr><td align="center">2</td><td align="center"><code>R102</code>를 ‘우선 처리’로 직접 지정</td><td align="center"><code>R102</code>는 ‘우선 처리’, <code>R101</code>은 ‘전기 지원’, <code>R103</code>은 ‘비품 지원’</td></tr>
+    <tr><td align="center">3</td><td align="center">요청 목록을 저장한 뒤 종료하고 다시 실행</td><td align="center"><code>R102</code>의 메모 ‘개장 전’과 수동 분류 ‘우선 처리’가 복원됨</td></tr>
+    <tr><td align="center">4</td><td align="center"><code>R102</code>의 수동 분류 해제</td><td align="center">‘전기 지원’으로 돌아가고 메모 ‘개장 전’은 유지됨</td></tr>
+  </tbody>
+</table>
 
-| 순서 | 조작 | 기대 결과 |
-| --- | --- | --- |
-| 1 | 샘플 폴더 선택, 자동 분류 적용 | 두 PDF는 ‘문서’, 사진은 ‘미분류’ |
-| 2 | `제출/보고서.pdf`에만 ‘최종 제출용’ 메모 입력 후 ‘최종’ 검색 | `제출/보고서.pdf` 한 건만 표시 |
-| 3 | 검색어를 지우고 자동 분류 적용 | `제출/보고서.pdf`는 ‘제출 자료’, `수업/보고서.pdf`는 메모 없이 ‘문서’ |
-| 4 | `제출/보고서.pdf`를 ‘보관’으로 지정하고 자동 분류 적용 | ‘보관’ 유지 |
-| 5 | `제출/보고서.pdf`의 수동 분류 해제 | 다시 ‘제출 자료’로 표시 |
-| 6 | ‘보관’을 다시 지정해 저장한 뒤 프로그램을 종료하고 같은 폴더 열기 | ‘최종 제출용’과 ‘보관’이 복원됨. 원본 파일 3개는 처음 위치에서 열 수 있음 |
+<h2 id="submit">제출</h2>
 
-추가로 메모를 지운 뒤 다시 검색해 보세요. 메모가 사라지고 ‘최종’ 검색 결과가 비어야 합니다. 수동 분류도 해제하면 확장자 규칙이 적용되어 ‘문서’로 표시됩니다.
+<p><code>festival_requests.py</code>와 실행 점검 결과를 제출하세요. 점검 결과에는 두 멀티탭 요청을 구별한 값과 재실행 후 복원된 메모·분류를 적어 주세요.</p>
 
-<a id="submit"></a>
-
-## 제출
-
-실행에 필요한 Python 소스와 점검 결과를 제출하세요. 점검 결과에는 같은 이름의 두 파일을 구별한 기준과 재실행 후 메모·수동 분류가 복원됐는지 적어 주세요.
+<p>이미 프로젝트 연계형을 진행한 경우 <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/8f60a5f5d9c5f5ed5be07039e8f57fa14df921bf/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager/Assignments/04-File-Manager-Metadata/README.md">기존 과제 04 안내</a>에 따라 제출해도 됩니다.</p>
 
 ---
 
