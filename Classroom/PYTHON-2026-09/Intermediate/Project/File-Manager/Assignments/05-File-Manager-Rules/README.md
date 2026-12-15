@@ -1,67 +1,90 @@
 <p align="center"><strong>과제 05</strong></p>
-<h1 align="center">내 파일 매니저에서 자동 분류 규칙 관리하기</h1>
+<h1 align="center">축제 요청 자동 분류 규칙 적용하기</h1>
 <p align="center"><a href="../README.md">과제 목록</a> &nbsp;·&nbsp; <a href="../../Resources/05-Automatic-Classification-Rules/README.md">학습자료 05</a></p>
 
 ---
 
-<p>Week 10 실습에서 만든 PySide6 파일 매니저를 바탕으로 자동 분류 규칙을 화면에서 관리할 수 있게 하세요. 규칙을 추가·수정·삭제하고, 현재 파일 목록에 변경 결과가 반영되는지 확인합니다.</p>
+<p>축제 운영팀은 요청을 사전에 정의된 규칙에 따라 자동 분류하려고 합니다. 샘플 요청을 한 건씩 검사하고, 우선순위에 따라 담당 분류를 결정하는 함수를 작성하세요.</p>
 
-<h2 id="prepare">준비</h2>
+<h2 id="prepare">요청 목록</h2>
 
-<p><a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/raw/refs/heads/main/Classroom/PYTHON-2026-09/Intermediate/Lecture/Week-11/practice/sample_files.zip">Week 11 샘플 파일 ZIP</a>을 풀고 파일 매니저에서 <code>sample_files</code> 폴더를 여세요. 실습 파일은 <code>원고/안내문.txt</code>, <code>게시/안내문.txt</code>, <code>이미지/포스터.jpg</code>입니다. 기존에 저장한 메모나 규칙이 결과에 섞이지 않도록 연습용 설정에서 진행하세요.</p>
+<table align="center">
+  <thead>
+    <tr><th align="center">요청 번호</th><th align="left">신청 부스</th><th align="left">요청 항목</th><th align="left">요청 종류</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>R101</code></td><td align="left">전시부</td><td align="left">멀티탭 지원</td><td align="left">전기</td></tr>
+    <tr><td align="center"><code>R102</code></td><td align="left">체험부</td><td align="left">멀티탭 지원</td><td align="left">전기</td></tr>
+    <tr><td align="center"><code>R103</code></td><td align="left">안내부</td><td align="left">의자 추가 지원</td><td align="left">비품</td></tr>
+  </tbody>
+</table>
 
-<p>‘배포 자료’, ‘문서’, ‘홍보 자료’, ‘행사 자료’, ‘보관’ 카테고리를 준비하세요. 프로그램에 고정 카테고리 목록을 두어도 됩니다.</p>
+<p><code>R102</code>에만 ‘개장 전’ 메모가 있습니다. 아래 시작 코드는 과제 04의 저장 파일 없이 실행할 수 있습니다.</p>
+
+<h2 id="rules">자동 분류 규칙</h2>
+
+<table align="center">
+  <thead>
+    <tr><th align="center">순서</th><th align="left">검사 조건</th><th align="left">담당 분류</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">1</td><td align="left">메모에 <code>개장 전</code>이 포함된 경우</td><td align="left">우선 처리</td></tr>
+    <tr><td align="center">2</td><td align="left">요청 종류가 <code>전기</code>와 일치하는 경우</td><td align="left">전기 지원</td></tr>
+    <tr><td align="center">3</td><td align="left">요청 항목에 <code>의자</code>가 포함된 경우</td><td align="left">비품 지원</td></tr>
+  </tbody>
+</table>
 
 <h2 id="spec">요구사항</h2>
 
-<table align="center">
-  <thead>
-    <tr><th align="center">기능</th><th align="center">구현 내용</th></tr>
-  </thead>
-  <tbody>
-    <tr><td align="center">규칙 추가</td><td align="center">화면에서 파일명·확장자·메모 중 검사할 항목과 비교할 값, 카테고리를 지정할 수 있습니다.</td></tr>
-    <tr><td align="center">규칙 수정·삭제</td><td align="center">등록된 규칙을 화면에서 변경하거나 지울 수 있습니다. 변경 즉시 갱신하거나 자동 분류 버튼을 눌러 반영할 수 있습니다.</td></tr>
-    <tr><td align="center">입력 확인</td><td align="center">비교할 값이 비어 있거나 공백뿐인 경우, 또는 유효한 카테고리를 선택하지 않은 경우에는 안내를 표시하고 기존 목록을 유지합니다.</td></tr>
-    <tr><td align="center">자동 분류</td><td align="center">여러 규칙이 맞을 때 적용 기준을 정합니다. 수동 분류를 우선하며, 해당하는 규칙이 없으면 ‘미분류’를 표시합니다.</td></tr>
-    <tr><td align="center">저장과 복원</td><td align="center">프로그램을 다시 실행해도 이번에 편집한 규칙과 적용 순서가 유지됩니다.</td></tr>
-  </tbody>
-</table>
+<ol>
+  <li><code>classify_request(request, rules)</code> 함수에서 규칙을 위에서부터 차례로 검사하세요.</li>
+  <li>처음 일치한 규칙의 담당 분류를 반환하세요. 끝까지 일치한 규칙이 없으면 <code>미분류</code>를 반환합니다.</li>
+  <li>요청마다 함수를 호출해 요청 번호와 담당 분류를 터미널에 표시하세요.</li>
+</ol>
 
-<p>원본 파일의 이름, 위치, 내용은 그대로 유지하세요. 규칙 관리 화면은 기존 창에 넣거나 별도 대화상자로 만들 수 있습니다.</p>
+<p>아래 코드를 <code>classify_festival_requests.py</code>로 저장한 뒤 함수의 TODO를 채우세요.</p>
 
-<h2 id="rules">실습용 규칙</h2>
+<pre><code class="language-python">requests = [
+    {"id": "R101", "booth": "전시부", "item": "멀티탭 지원", "kind": "전기", "memo": ""},
+    {"id": "R102", "booth": "체험부", "item": "멀티탭 지원", "kind": "전기", "memo": "개장 전"},
+    {"id": "R103", "booth": "안내부", "item": "의자 추가 지원", "kind": "비품", "memo": ""},
+]
 
-<table align="center">
-  <thead>
-    <tr><th align="center">순서</th><th align="center">검사할 항목</th><th align="center">비교할 값</th><th align="center">카테고리</th></tr>
-  </thead>
-  <tbody>
-    <tr><td align="center">1</td><td align="center">메모에 포함</td><td align="center"><code>배포</code></td><td align="center">배포 자료</td></tr>
-    <tr><td align="center">2</td><td align="center">확장자 일치</td><td align="center"><code>txt</code></td><td align="center">문서</td></tr>
-    <tr><td align="center">3</td><td align="center">파일명에 포함</td><td align="center"><code>포스터</code></td><td align="center">홍보 자료</td></tr>
-  </tbody>
-</table>
+rules = [
+    {"field": "memo", "operator": "contains", "value": "개장 전", "category": "우선 처리"},
+    {"field": "kind", "operator": "equals", "value": "전기", "category": "전기 지원"},
+    {"field": "item", "operator": "contains", "value": "의자", "category": "비품 지원"},
+]
+
+
+def classify_request(request, rules):
+    # TODO: 규칙을 순서대로 검사하고 담당 분류를 반환하세요.
+    pass
+
+
+for request in requests:
+    print(request["id"], classify_request(request, rules))</code></pre>
 
 <h2 id="check">실행 점검</h2>
 
-<p>아래 기대 결과는 위에서부터 처음 일치한 규칙을 쓰는 예시입니다. 다른 우선순위를 선택했다면 자신의 기준에 따라 기대 결과를 적으세요.</p>
-
 <table align="center">
   <thead>
-    <tr><th align="center">순서</th><th align="center">조작</th><th align="center">기대 결과</th></tr>
+    <tr><th align="center">요청 번호</th><th align="left">일치하는 규칙</th><th align="left">기대 결과</th></tr>
   </thead>
   <tbody>
-    <tr><td align="center">1</td><td align="center">예시 규칙 세 개를 화면에서 등록하고 게시본에만 ‘배포용 최종본’ 입력</td><td align="center">원고는 ‘문서’, 게시본은 ‘배포 자료’, 포스터는 ‘홍보 자료’</td></tr>
-    <tr><td align="center">2</td><td align="center">포스터 규칙의 카테고리를 ‘행사 자료’로 변경</td><td align="center">포스터만 ‘행사 자료’로 변경</td></tr>
-    <tr><td align="center">3</td><td align="center">포스터를 ‘보관’으로 직접 지정하고 포스터 규칙 삭제. 이어서 수동 분류 해제</td><td align="center">규칙 삭제 직후 ‘보관’ 유지, 수동 분류 해제 후 ‘미분류’</td></tr>
-    <tr><td align="center">4</td><td align="center">비교할 값에 공백만 입력해 규칙 추가 시도</td><td align="center">안내가 표시되고 기존 규칙 목록 유지</td></tr>
-    <tr><td align="center">5</td><td align="center">포스터 규칙을 ‘행사 자료’로 다시 등록하고 저장한 뒤, 다시 실행해 같은 폴더 열기</td><td align="center">저장한 규칙과 순서가 복원되고 포스터는 ‘행사 자료’로 표시</td></tr>
+    <tr><td align="center"><code>R101</code></td><td align="left">2번</td><td align="left">전기 지원</td></tr>
+    <tr><td align="center"><code>R102</code></td><td align="left">1번, 2번</td><td align="left">우선 처리</td></tr>
+    <tr><td align="center"><code>R103</code></td><td align="left">3번</td><td align="left">비품 지원</td></tr>
   </tbody>
 </table>
 
+<p>추가로 메모가 비어 있고, 요청 항목이 ‘안내 책자 지원’, 요청 종류가 ‘인쇄’인 요청을 함수에 전달하세요. 세 조건에 모두 해당하지 않으므로 ‘미분류’가 반환되어야 합니다.</p>
+
 <h2 id="submit">제출</h2>
 
-<p>실행에 필요한 Python 소스와 점검표를 제출하세요. 점검표에는 <strong>조작, 기대 결과, 실제 결과</strong>를 기록하고, 여러 규칙이 맞을 때 어떤 기준으로 하나를 선택했는지 한 줄로 적으세요.</p>
+<p><code>classify_festival_requests.py</code>와 실행 결과를 제출하세요. <code>R102</code>가 두 조건에 맞는데도 ‘우선 처리’로 분류되는 이유를 한 줄로 설명하세요.</p>
+
+<p>이미 프로젝트 연계형을 진행한 경우 <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/36b76b4bd449b394a65fe0d39e6b26db38636ba1/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager/Assignments/05-File-Manager-Rules/README.md">기존 과제 05 안내</a>에 따라 제출해도 됩니다.</p>
 
 ---
 
