@@ -1,6 +1,8 @@
-# 박준현
-
-<p align="center"><strong>Mini Project — File Manager</strong></p>
+<p align="center">
+  <picture>
+    <img src="./assets/student-portfolio-card.webp" width="85%" alt="Student Portfolio - 박준현">
+  </picture>
+</p>
 
 ---
 
