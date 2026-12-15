@@ -1,6 +1,6 @@
 <p align="center"><strong>학습자료 04</strong></p>
 <h1 align="center">기록 번호로 메모와 분류 관리하기</h1>
-<p align="center"><a href="../README.md">학습자료 목록</a> &nbsp;·&nbsp; <a href="../../Assignments/04-File-Manager-Metadata/README.md">과제 04</a></p>
+<p align="center"><a href="../../Assignments/04-File-Manager-Metadata/README.md">과제 04</a></p>
 
 ---
 
