@@ -95,11 +95,7 @@ def show_requests(title, requests, rules):
     print(title)
     for request in requests:
         print(request["id"], classify_request(request, rules))
-
-
-show_requests("[삭제 전]", requests, rules)
-remove_category("부스 지원", categories, requests, rules)
-show_requests("[삭제 후]", requests, rules)</code></pre>
+</code></pre>
 
 <details>
 <summary><strong>Hint! 남길 규칙은 어떻게 정리할까요?</strong></summary>
@@ -125,9 +121,10 @@ rules[:] = new_rules</code></pre>
 
 <h3>예시 1. 삭제할 수 있는 분류 항목</h3>
 
-<p><strong>함수 호출</strong></p>
-
-<pre><code class="language-python">remove_category("부스 지원", categories, requests, rules)</code></pre>
+<pre><code class="language-python">show_requests("[삭제 전]", requests, rules)
+remove_category("부스 지원", categories, requests, rules)
+show_requests("[삭제 후]", requests, rules)
+</code></pre>
 
 <p><strong>실행 결과</strong></p>
 
@@ -142,9 +139,10 @@ R103 미분류</code></pre>
 
 <h3>예시 2. 삭제할 수 없는 분류 항목</h3>
 
-<p><strong>함수 호출</strong></p>
-
-<pre><code class="language-python">remove_category("미분류", categories, requests, rules)</code></pre>
+<pre><code class="language-python">show_requests("[삭제 전]", requests, rules)
+remove_category("미분류", categories, requests, rules)
+show_requests("[삭제 후]", requests, rules) 
+</code></pre>
 
 <p><strong>실행 결과</strong></p>
 
@@ -159,9 +157,10 @@ R103 부스 지원</code></pre>
 
 <h3>예시 3. 분류 목록에 없는 항목</h3>
 
-<p><strong>함수 호출</strong></p>
-
-<pre><code class="language-python">remove_category("시설 지원", categories, requests, rules)</code></pre>
+<pre><code class="language-python">show_requests("[삭제 전]", requests, rules)
+remove_category("시설 지원", categories, requests, rules)
+show_requests("[삭제 후]", requests, rules) 
+</code></pre>
 
 <p><strong>실행 결과</strong></p>
 
@@ -176,19 +175,18 @@ R103 부스 지원</code></pre>
 
 <h2 id="check">실행 점검</h2>
 
-<p>필요한 경우 출력 코드를 추가하여 아래 항목을 순서대로 확인하세요.</p>
+<p>실행 결과뿐만 아니라 다음 항목도 확인하세요.</p>
 
-<ol>
-  <li>분류 목록에서 ‘부스 지원’ 항목이 삭제되었는지 확인하세요.</li>
-  <li><code>R101</code>의 직접 입력한 분류가 비어 있고, 분류 결과가 ‘전기 지원’으로 바뀌었는지 확인하세요.</li>
-  <li><code>R102</code>의 메모 ‘개장 전’과 분류 결과 ‘개장 전 준비’가 그대로 유지되는지 확인하세요.</li>
-  <li>‘의자 → 부스 지원’ 규칙이 제거되고, <code>R103</code>의 분류 결과가 ‘미분류’로 바뀌었는지 확인하세요.</li>
-  <li>남은 자동 분류 규칙의 순서가 <strong>‘개장 전 준비’ → ‘전기 지원’</strong>인지 확인하세요.</li>
-</ol>
+<ul>
+  <li>분류 목록에서 ‘부스 지원’ 항목이 삭제되었는지</li>
+  <li><code>R101</code>의 직접 입력한 분류가 비어 있는지</li>
+  <li><code>R102</code>의 메모가 그대로 유지되는지</li>
+  <li>‘의자 → 부스 지원’ 규칙이 제거되었는지</li>
+  <li>남은 규칙의 순서가 ‘개장 전 준비’ → ‘전기 지원’인지</li>
+  <li>삭제할 수 없는 분류명을 전달했을 때 모든 데이터가 유지되는지</li>
+</ul>
 
-<p>추가로 삭제할 분류명을 ‘미분류’와 분류 목록에 없는 ‘시설 지원’으로 각각 바꾸어 처음부터 실행하세요. 두 경우 모두 <strong>분류 목록, 요청 기록, 자동 분류 규칙</strong>에 변경이 없어야 합니다.</p>
-
-<h2 id="submit">제출</h2>
+<h2 id="submit">제출 안내</h2>
 
 <p><code>remove_festival_category.py</code>와 삭제 전후 실행 결과를 제출하세요. <strong>삭제 전 분류 결과가 모두 ‘부스 지원’이었던 <code>R101</code>과 <code>R103</code>이 삭제 후 서로 다르게 분류된 이유</strong>를 한두 문장으로 설명해 주세요.</p>
 
