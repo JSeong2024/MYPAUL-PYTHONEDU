@@ -17,13 +17,13 @@
 ## 목록
 
 <table align="center">
-  <thead><tr><th>수강생</th><th>교육과정</th></tr></thead>
+  <thead><tr><th>수강생</th><th>학생 번호</th><th>교육과정</th></tr></thead>
   <tbody>
-    <tr><td><a href="./박준현/">박준현</a></td><td><a href="./박준현/PYTHON-2026-09/">PYTHON-2026-09</a></td></tr>
+    <tr><td><a href="./박준현-260001/">박준현</a></td><td align="center"><code>260001</code></td><td><a href="./박준현-260001/PYTHON-2026-09/">PYTHON-2026-09</a></td></tr>
   </tbody>
 </table>
 
-학생별 포트폴리오 주소는 교육과정이 추가되더라도 동일하게 유지됩니다. 과제 제출 방법은 각 교육과정의 안내를 확인해 주세요.
+학생 번호(Student ID)는 최초 등록 연도 2자리와 연도별 일련번호 4자리로 구성합니다. 학생별 포트폴리오 주소는 교육과정이 추가되더라도 동일하게 유지됩니다. 과제 제출 방법은 각 교육과정의 안내를 확인해 주세요.
 
 <details>
 <summary>포트폴리오 등록 및 관리 안내</summary>
