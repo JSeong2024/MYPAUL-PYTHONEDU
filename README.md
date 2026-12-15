@@ -23,6 +23,7 @@
 <p align="center">
   <a href="./Classroom">강의 아카이브</a> ·
   <a href="./MoreStudy">추가 학습 자료</a> ·
+  <a href="./Portfolio">학생 포트폴리오</a> ·
   <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/releases/latest">Classroom 런처</a> ·
   <a href="./ABOUT.md">교육 안내</a>
 </p>
@@ -36,7 +37,7 @@
 
 ## 📖 소개
 
-**MYPAUL-PYTHONEDU**는 Python 기초·중급 과정의 강의 노트, 예제 코드, 과제 및 보충 자료를 정리한 교육용 저장소입니다. 수업 자료는 `Classroom/`에서 학기별로 관리하고, 추가 학습 자료는 `MoreStudy/`에 모아두었습니다.
+**MYPAUL-PYTHONEDU**는 Python 기초·중급 과정의 강의 노트, 예제 코드, 과제 및 보충 자료를 정리한 교육용 저장소입니다. 수업 자료는 `Classroom/`에서 학기별로 관리하고, 추가 학습 자료는 `MoreStudy/`에 모아두었습니다. 학생별 학습 결과물은 [Portfolio](./Portfolio/)에서 관리합니다.
 
 ## 💻 MYPAUL Classroom
 
@@ -145,6 +146,7 @@ Copyright © 2025–2026 Choi Jae-Seong.
 - **Software & Source Code:** [MIT License](./LICENSE)
 - **Original Educational Content:** [CC BY-NC 4.0](./LICENSE-CONTENT.md)
 - **Third-Party Materials:** 각 원저작자의 이용 조건 적용
+- **Student Portfolios:** 각 학생이 명시한 이용 조건 적용
 
 라이선스의 적용 범위와 자료 이용 안내는 [ABOUT.md](./ABOUT.md)를 참고하세요.
 

@@ -216,7 +216,7 @@ function enhanceReading() {
   reader.append(navigation);
 }
 function renderPortfolio() {
-  const base = repo + "Project/File-Manager/Portfolio/";
+  const base = "https://github.com/JSeong2024/MYPAUL-PYTHONEDU/tree/main/Portfolio/";
   $("page").innerHTML = banner(sections.portfolio) +
     `<div class="portfolio-intro panel"><div><h2>학생 포트폴리오</h2><p>수강생이 수행한 과제와 프로젝트 결과물을 소개합니다. 학생별 보고서, 소스 코드 및 실행 화면을 확인할 수 있습니다.</p></div><a class="cta" href="${base}">GitHub 포트폴리오 ↗</a></div>
     <h2 class="section-title">포트폴리오 목록</h2><div id="portfolio-list" class="portfolio-grid"></div>
@@ -230,7 +230,7 @@ function renderPortfolio() {
   for (const student of portfolios) {
     const link = document.createElement("a");
     link.className = "panel portfolio-card";
-    link.href = base + encodeURIComponent(student.folder) + "/";
+    link.href = base + encodeURIComponent(student.folder) + "/" + encodeURIComponent(student.course) + "/";
     const name = document.createElement("h3");
     name.textContent = student.name;
     const summary = document.createElement("p");

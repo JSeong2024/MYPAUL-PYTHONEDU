@@ -39,7 +39,7 @@
     <tr>
       <th align="center"><a href="./Assignments">과제</a></th>
       <th align="center"><a href="./Resources">학습자료</a></th>
-      <th align="center"><a href="./Portfolio">포트폴리오</a></th>
+      <th align="center"><a href="../../../../../Portfolio/">포트폴리오</a></th>
     </tr>
   </thead>
   <tbody>
