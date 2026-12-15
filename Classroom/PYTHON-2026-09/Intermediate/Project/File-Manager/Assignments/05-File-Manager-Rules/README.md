@@ -1,6 +1,6 @@
 <p align="center"><strong>과제 05</strong></p>
 <h1 align="center">축제 요청 자동 분류 규칙 적용하기</h1>
-<p align="center"><a href="../README.md">과제 목록</a> &nbsp;·&nbsp; <a href="../../Resources/05-Automatic-Classification-Rules/README.md">학습자료 05</a></p>
+<p align="center"><a href="../../Resources/05-Automatic-Classification-Rules/README.md">학습자료 05</a></p>
 
 ---
 
@@ -83,8 +83,6 @@ for request in requests:
 <h2 id="submit">제출</h2>
 
 <p><code>classify_festival_requests.py</code>와 실행 결과를 제출하세요. <code>R102</code>가 두 조건에 맞는데도 ‘우선 처리’로 분류되는 이유를 한 줄로 설명하세요.</p>
-
-<p>이미 프로젝트 연계형을 진행한 경우 <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/36b76b4bd449b394a65fe0d39e6b26db38636ba1/Classroom/PYTHON-2026-09/Intermediate/Project/File-Manager/Assignments/05-File-Manager-Rules/README.md">기존 과제 05 안내</a>에 따라 제출해도 됩니다.</p>
 
 ---
 
