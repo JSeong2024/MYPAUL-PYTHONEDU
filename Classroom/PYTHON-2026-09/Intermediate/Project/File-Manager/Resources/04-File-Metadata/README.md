@@ -1,130 +1,106 @@
 <p align="center"><strong>학습자료 04</strong></p>
-<h1 align="center">파일 메모와 분류 정보 관리하기</h1>
-<p align="center"><a href="../../Assignments/04-File-Manager-Metadata/README.md">과제 04</a></p>
+<h1 align="center">기록 번호로 메모와 분류 관리하기</h1>
+<p align="center"><a href="../README.md">학습자료 목록</a> &nbsp;·&nbsp; <a href="../../Assignments/04-File-Manager-Metadata/README.md">과제 04</a></p>
 
 ---
 
-방송부의 작업 폴더에는 원고와 게시용 자료가 함께 있습니다. 두 폴더에 모두 `안내문.txt`가 있을 때, 게시용 파일에만 ‘배포용 최종본’이라는 메모를 남기려면 두 파일을 어떻게 구별해야 할까요?
+<p>동아리에는 ‘삼각대’라는 이름의 장비가 두 대 있습니다. 한 대는 방송실에 있고, 다른 한 대는 강당에 있습니다. 강당의 삼각대에만 ‘고정 나사 점검’이라는 메모를 남기려면 어떤 값을 기준으로 찾아야 할까요?</p>
 
-이번 실습에서는 파일을 경로로 구별하고, 메모와 분류 정보를 관리한 뒤 프로그램을 다시 실행해 복원합니다.
+<h2 id="record-id">1. 기록 번호로 한 건 찾기</h2>
 
-## 1. 경로로 파일 구별하기
+<table align="center">
+  <thead>
+    <tr><th align="center">관리 번호</th><th align="center">장비명</th><th align="center">보관 장소</th><th align="center">종류</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>E101</code></td><td align="center">삼각대</td><td align="center">방송실</td><td align="center">촬영</td></tr>
+    <tr><td align="center"><code>E102</code></td><td align="center">삼각대</td><td align="center">강당</td><td align="center">촬영</td></tr>
+    <tr><td align="center"><code>E103</code></td><td align="center">연장선</td><td align="center">동아리실</td><td align="center">전기</td></tr>
+  </tbody>
+</table>
 
-| 파일명 | 선택한 폴더 기준 경로 | 메모 |
-| --- | --- | --- |
-| 안내문.txt | `원고/안내문.txt` | 없음 |
-| 안내문.txt | `게시/안내문.txt` | 배포용 최종본 |
-| 포스터.jpg | `이미지/포스터.jpg` | 없음 |
+<p>이름은 같을 수 있지만 관리 번호는 장비마다 다릅니다. 학습자료 03에서 자료 번호로 기록을 구분한 것처럼, 이 예제에서는 관리 번호로 장비 한 건을 골라 메모를 업데이트합니다.</p>
 
-학습자료 03에서 자료 번호로 같은 제목의 기록을 구별했습니다. 여기서는 파일의 경로가 같은 역할을 합니다. 아래 예제에서는 한 폴더를 기준으로 상대 경로를 키로 사용합니다.
+<pre><code class="language-python">equipment = [
+    {"id": "E101", "name": "삼각대", "kind": "촬영", "memo": "", "manual_category": ""},
+    {"id": "E102", "name": "삼각대", "kind": "촬영", "memo": "", "manual_category": ""},
+    {"id": "E103", "name": "연장선", "kind": "전기", "memo": "", "manual_category": ""},
+]
 
-```python
-metadata = {
-    "게시/안내문.txt": {
-        "memo": "배포용 최종본",
-        "manual_category": ""
-    }
-}
+for item in equipment:
+    if item["id"] == "E102":
+        item["memo"] = "고정 나사 점검"
+        break</code></pre>
 
-file_key = "원고/안내문.txt"
-info = metadata.get(file_key, {})
-print(info.get("memo", "") or "메모 없음")
-```
+<h2 id="category">2. 수동 지정과 기본 분류 구별하기</h2>
 
-여러 폴더를 관리하는 프로그램에서는 전체 경로나 `(기준 폴더, 상대 경로)`를 사용해 서로 다른 폴더의 기록을 구별합니다. 전체 경로를 키로 쓰면 JSON의 객체 키에 그대로 저장할 수 있습니다.
+<p>담당자가 분류를 직접 지정했다면 그 값을 우선 표시합니다. 직접 지정한 값이 없으면 종류별 기본 분류를 표시합니다. 기본 분류표에 없는 종류는 ‘미분류’로 표시합니다.</p>
 
-## 2. 선택한 파일의 메모 수정하기
+<pre><code class="language-python">default_categories = {"촬영": "촬영 장비", "전기": "전기 장비"}
 
-표에서 파일을 선택하면 그 행에 연결된 경로를 가져옵니다. 검색하거나 정렬하면 같은 파일의 행 번호가 바뀔 수 있으므로, 행 번호는 화면에서 선택한 항목을 찾는 데 사용하고 메모는 해당 항목의 경로에 연결합니다.
 
-```python
-file_key = "게시/안내문.txt"
-memo_text = "최종 문구 확인 후 배포"
+def get_category(item):
+    if item["manual_category"]:
+        return item["manual_category"]
 
-info = metadata.setdefault(file_key, {})
-info["memo"] = memo_text
-```
+    return default_categories.get(item["kind"], "미분류")</code></pre>
 
-`setdefault()`는 해당 경로의 관리 정보를 가져옵니다. 처음 메모를 쓰는 파일이면 빈 딕셔너리를 만들어 연결합니다. 메모가 바뀌면 현재 검색 조건으로 목록을 다시 표시합니다. 검색 함수에서 수정한 메모를 함께 검사하면 ‘최종’이라는 검색어로 게시용 안내문을 찾을 수 있습니다.
+<p><code>E102</code>의 <code>manual_category</code>에 ‘점검 대기’를 넣으면 ‘점검 대기’로 표시됩니다. 다시 빈 문자열로 바꾸면 종류에 맞는 ‘촬영 장비’가 표시됩니다.</p>
 
-## 3. 수동 분류와 자동 분류 적용하기
+<h2 id="save">3. 변경된 기록 저장하고 불러오기</h2>
 
-자동 분류는 파일 이름, 확장자, 메모의 조건을 검사해서 표시할 카테고리를 정하는 기능입니다. 실습에서는 아래 순서대로 규칙을 확인합니다.
+<p>메모와 수동 분류는 프로그램을 종료한 뒤에도 유지되어야 하므로 기록과 함께 JSON에 저장합니다. 표시할 기본 분류는 불러온 기록의 종류를 기준으로 다시 계산할 수 있습니다.</p>
 
-| 순서 | 기준 | 비교할 값 | 카테고리 |
-| --- | --- | --- | --- |
-| 1 | 메모에 포함 | 배포 | 배포 자료 |
-| 2 | 확장자 일치 | txt | 문서 |
+<pre><code class="language-python">import json
+from pathlib import Path
 
-1. 수동으로 지정한 카테고리가 있으면 그 값을 표시합니다.
-2. 수동 분류를 해제하면 목록의 앞에서부터 규칙을 확인합니다. 먼저 일치한 규칙의 카테고리를 표시합니다.
-3. 두 규칙에 모두 해당하지 않으면 ‘미분류’를 표시합니다.
+data_path = Path("equipment.json")
 
-`게시/안내문.txt`는 메모와 확장자 조건을 모두 충족하므로 ‘배포 자료’입니다. 직접 ‘보관’으로 지정하면 ‘보관’이 표시되고, 수동 분류를 해제하면 다시 ‘배포 자료’가 표시됩니다. 분류 작업 중 원본 파일의 경로와 내용은 그대로 유지합니다.
-
-## 4. JSON에 저장하고 다시 불러오기
-
-메모와 수동 분류는 사용자가 입력한 값이므로 JSON에 기록합니다. 이 실습에서는 자동 분류 결과를 파일 목록에 규칙을 적용해 다시 계산합니다.
-
-```python
 with data_path.open("w", encoding="utf-8") as file:
-    json.dump(metadata, file, ensure_ascii=False, indent=2)
-```
+    json.dump(equipment, file, ensure_ascii=False, indent=2)
 
-`ensure_ascii=False`를 지정하면 JSON 파일을 열었을 때 한글 메모를 그대로 읽을 수 있습니다. 첫 실행처럼 저장 파일이 없으면 빈 딕셔너리로 시작합니다. 파일이 있지만 읽을 수 없거나 형식이 잘못되었으면 오류를 표시하고 기존 파일을 덮어쓰지 않습니다.
+with data_path.open(encoding="utf-8") as file:
+    restored_equipment = json.load(file)
 
-## 5. 실행해 보기
+print(restored_equipment[1]["memo"])</code></pre>
 
-[file_metadata.py](./file_metadata.py)를 내려받아 실행하세요. 세 경로는 코드에 준비되어 있으며, 실습에 필요한 관리 파일 `metadata_demo.json`은 첫 실행 때 Python 파일 옆에 만들어집니다.
+<p><code>ensure_ascii=False</code>를 지정하면 JSON 파일에서 한글 메모를 그대로 읽을 수 있습니다. 예제의 실행 결과는 <code>고정 나사 점검</code>입니다.</p>
 
-```text
-원고/안내문.txt | (메모 없음) | 문서
-게시/안내문.txt | 배포용 최종본 | 배포 자료
-이미지/포스터.jpg | (메모 없음) | 미분류
-```
+<h2 id="check">확인 문제</h2>
 
-생성된 JSON 파일에서 `게시/안내문.txt`의 `manual_category`를 `"보관"`으로 변경하고 다시 실행하세요. 게시용 안내문은 ‘보관’으로 표시됩니다. 다음으로 `manual_category`를 빈 문자열로 되돌리고 메모를 ‘최종본’으로 바꿔 보세요. 메모에 ‘배포’가 없어졌으므로 확장자 규칙에 따라 ‘문서’로 표시됩니다.
+<h3>01. 이름이 같은 장비 구별하기</h3>
 
-[Week 10 GUI 연결 실습](../../../../Lecture/Week-10/GUI_Integration.md)에서 만든 목록 화면에도 같은 흐름을 적용할 수 있습니다. 선택된 경로를 조회하고, 메모를 변경한 뒤 현재 조건으로 화면을 다시 그립니다.
-
-## 확인 문제
-
-### 01. 경로로 파일 구별하기
-
-검색 결과에서 첫 번째에 보이는 안내문의 메모를 수정했습니다. 어떤 값을 사용해야 전체 목록에서도 같은 파일을 찾을 수 있나요?
+<p>강당의 삼각대에만 메모를 남기려면 어떤 번호를 사용해야 하나요?</p>
 
 <details>
 <summary>정답 및 해설</summary>
 
-**정답** 선택한 파일의 경로를 사용합니다.
-
-**해설** 검색 조건이 바뀌면 같은 파일의 행 번호도 달라질 수 있습니다. `원고/안내문.txt`와 `게시/안내문.txt`는 파일명이 같아도 경로가 다릅니다. 선택한 행에서 가져온 경로로 메모를 저장하면 해당 파일 한 건의 메모만 바뀝니다.
+<p><strong>정답</strong> <code>E102</code>를 사용합니다.</p>
+<p><strong>해설</strong> 삼각대라는 이름은 두 기록에 공통으로 들어 있습니다. 한 건을 골라 수정할 때에는 장비마다 다른 관리 번호를 사용합니다.</p>
 
 </details>
 
-### 02. 수동 분류와 자동 분류의 우선순위
+<h3>02. 수동 분류를 해제한 결과</h3>
 
-‘배포용 최종본’이라는 메모가 붙은 `게시/안내문.TXT`의 카테고리는 무엇인가요? 수동 분류로 ‘보관’을 지정했다가 해제하면 어떻게 바뀌나요?
+<p><code>E102</code>의 분류를 ‘점검 대기’로 직접 지정한 뒤 해제하면 무엇이 표시되나요?</p>
 
 <details>
 <summary>정답 및 해설</summary>
 
-**정답** ‘배포 자료’로 표시됩니다. 수동 분류를 지정하면 ‘보관’, 해제하면 다시 ‘배포 자료’로 표시됩니다.
-
-**해설** 메모에 ‘배포’가 포함되어 있고 확장자 `.TXT`도 `txt` 규칙과 일치합니다. 자동 분류는 앞에 있는 메모 규칙을 먼저 적용합니다. 수동 분류가 적용된 동안에는 직접 지정한 ‘보관’을 표시하고, 해제하면 현재 메모와 확장자로 자동 분류를 다시 계산합니다.
+<p><strong>정답</strong> ‘촬영 장비’가 표시됩니다.</p>
+<p><strong>해설</strong> 수동 분류가 비어 있으므로 <code>kind</code>에 들어 있는 ‘촬영’에 대응하는 기본 분류를 사용합니다. 메모는 그대로 유지됩니다.</p>
 
 </details>
 
-### 03. JSON에 저장할 정보
+<h3>03. 다시 실행해도 남아 있어야 할 값</h3>
 
-JSON에 저장할 값 중 사용자가 직접 입력하는 값 두 가지는 무엇인가요?
+<p>프로그램을 다시 실행했을 때 이전 상태를 복원하려면, 장비 정보와 함께 어떤 값을 저장해야 하나요?</p>
 
 <details>
 <summary>정답 및 해설</summary>
 
-**정답** 파일별 메모와 수동으로 지정한 카테고리입니다.
-
-**해설** 메모와 수동 분류는 사용자가 파일마다 정한 값이므로 경로와 함께 저장해야 다음 실행에서 같은 파일에 연결할 수 있습니다. 자동 분류 결과는 파일 정보, 복원한 메모, 분류 규칙을 바탕으로 다시 계산할 수 있습니다.
+<p><strong>정답</strong> 메모와 수동으로 지정한 분류입니다.</p>
+<p><strong>해설</strong> 두 값은 사용자가 기록마다 입력한 값입니다. 기본 분류는 불러온 기록의 종류로 다시 결정할 수 있습니다.</p>
 
 </details>
 
