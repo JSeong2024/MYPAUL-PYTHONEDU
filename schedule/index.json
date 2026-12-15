@@ -222,15 +222,6 @@
       "title": "11주차"
     },
     {
-      "id": "intermediate-2026-09-week-11",
-      "date": "2026-12-19",
-      "course": "Intermediate",
-      "week": 11,
-      "start": "10:30",
-      "end": "11:50",
-      "title": "11주차"
-    },
-    {
       "id": "basic-2026-09-week-12",
       "date": "2027-01-09",
       "course": "Basic",
@@ -240,12 +231,21 @@
       "title": "12주차"
     },
     {
+      "id": "intermediate-2026-09-week-11",
+      "date": "2027-01-09",
+      "course": "Intermediate",
+      "week": 11,
+      "start": "10:40",
+      "end": "12:00",
+      "title": "11주차"
+    },
+    {
       "id": "intermediate-2026-09-week-12",
       "date": "2027-01-09",
       "course": "Intermediate",
       "week": 12,
-      "start": "10:30",
-      "end": "11:50",
+      "start": "15:30",
+      "end": "17:20",
       "title": "12주차"
     }
   ]
