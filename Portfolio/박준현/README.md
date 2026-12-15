@@ -4,8 +4,6 @@
   </picture>
 </p>
 
----
-
 ## 수강 이력
 
 <table align="center">
