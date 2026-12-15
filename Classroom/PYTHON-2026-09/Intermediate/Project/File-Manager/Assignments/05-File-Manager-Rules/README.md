@@ -80,9 +80,9 @@ for request in requests:
     <tr><th align="center">요청 번호</th><th align="center">조건에 맞는 규칙</th><th align="center">적용된 규칙</th><th align="left">분류 결과</th></tr>
   </thead>
   <tbody>
-    <tr><td align="center"><code>R101</code></td><td align="center">2번</td><td align="center">2번</td><td align="left">전기 지원</td></tr>
-    <tr><td align="center"><code>R102</code></td><td align="center">1번, 2번</td><td align="center">1번</td><td align="left">개장 전 준비</td></tr>
-    <tr><td align="center"><code>R103</code></td><td align="center">3번</td><td align="center">3번</td><td align="left">비품 지원</td></tr>
+    <tr><td align="center"><code>R101</code></td><td>2번</td><td align="center">2번</td><td align="left">전기 지원</td></tr>
+    <tr><td align="center"><code>R102</code></td><td>1번, 2번</td><td align="center">1번</td><td align="left">개장 전 준비</td></tr>
+    <tr><td align="center"><code>R103</code></td><td>3번</td><td align="center">3번</td><td align="left">비품 지원</td></tr>
   </tbody>
 </table>
 
