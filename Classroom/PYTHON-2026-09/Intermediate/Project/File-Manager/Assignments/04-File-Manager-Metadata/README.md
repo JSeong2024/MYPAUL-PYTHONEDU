@@ -1,6 +1,6 @@
 <p align="center"><strong>과제 04</strong></p>
 <h1 align="center">같은 이름의 축제 요청 구분하기</h1>
-<p align="center"><a href="../README.md">과제 목록</a> &nbsp;·&nbsp; <a href="../../Resources/04-File-Metadata/README.md">학습자료 04</a></p>
+<p align="center"><a href="../../Resources/04-File-Metadata/README.md">학습자료 04</a></p>
 
 ---
 
