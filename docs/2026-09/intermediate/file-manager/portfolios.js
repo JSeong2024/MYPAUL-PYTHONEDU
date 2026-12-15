@@ -1,3 +1,5 @@
 // 공개에 동의한 학생의 실제 포트폴리오만 등록합니다.
 // 각 항목: { folder: "학생 폴더명", name: "공개용 이름", summary: "학습 활동 소개" }
-const portfolios = [];
+const portfolios = [
+  { folder: "박준현", name: "박준현", summary: "과제 01·02, LAB 10.1" }
+];
