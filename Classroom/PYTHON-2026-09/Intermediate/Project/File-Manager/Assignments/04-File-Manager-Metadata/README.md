@@ -6,6 +6,12 @@
 
 <p>축제 준비위원회에 전시부와 체험부가 각각 ‘멀티탭 지원’을 요청했습니다. 체험부 요청에만 ‘개장 전’이라는 메모를 남기고, 두 요청의 담당 분류를 따로 관리하는 프로그램을 작성하세요.</p>
 
+<p align="center">
+  <picture>
+    <img src="images/festival-request-management.svg" width="100%" alt="축제 요청을 번호로 구별하여 메모와 분류를 입력하고 JSON 파일에 저장 및 복원하는 과정">
+  </picture>
+</p>
+
 <h2 id="prepare">요청 목록</h2>
 
 <table align="center">
