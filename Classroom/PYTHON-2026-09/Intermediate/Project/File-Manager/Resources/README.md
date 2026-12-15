@@ -53,6 +53,7 @@ Python 문법은 [Python Guide](../../../../../../PythonGuide)에서 찾아볼 �
     <tr><td><a href="./03-Record-Management/README.md">03. 데이터의 조회와 관리</a></td><td>기록 불러오기, 필터링, 검색, 수정, 분류 및 저장</td></tr>
     <tr><td><a href="./04-File-Metadata/README.md">04. 기록 번호로 메모와 분류 관리하기</a></td><td>기록 번호로 한 건을 찾아 메모·분류를 수정하고 JSON에 저장</td></tr>
     <tr><td><a href="./05-Automatic-Classification-Rules/README.md">05. 자동 분류 규칙을 순서대로 적용하기</a></td><td>조건 비교와 규칙 순서에 따라 담당 분류 결정</td></tr>
+    <tr><td><a href="./06-Category-Cleanup/README.md">06. 삭제한 분류의 연결 정리하기</a></td><td>분류 삭제 후 수동 지정과 자동 규칙 정리하기</td></tr>
   </tbody>
 </table>
 
