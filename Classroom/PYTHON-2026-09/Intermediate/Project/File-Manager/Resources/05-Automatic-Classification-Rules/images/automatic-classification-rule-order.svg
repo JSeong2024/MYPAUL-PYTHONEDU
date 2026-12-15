@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc"><title id="title">자동 분류 규칙은 어떤 순서로 적용될까?</title><desc id="desc">E101은 1번 불일치 후 2번 일치, E102는 1번 일치 후 검사 종료, E103은 두 규칙 모두 불일치하여 미분류.</desc>
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F6F8" stroke="none" stroke-width="1.7"/>
 <text x="48" y="70" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="45" font-weight="700" fill="#243548" text-anchor="start">자동 분류 규칙은 어떤 순서로 적용될까?</text>
-<text x="50" y="117" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="400" fill="#607287" text-anchor="start">규칙을 순서대로 검사하고, 처음 일치한 규칙의 분류 결과를 반환합니다.</text>
+<text x="50" y="117" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="400" fill="#607287" text-anchor="start">첫 번째 규칙부터 순서대로 검사하고, 처음 일치한 규칙의 분류 결과를 반환합니다.</text>
 <rect x="48" y="155" width="332" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
 <text x="214" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">장비 기록</text>
 <rect x="400" y="155" width="335" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
@@ -17,7 +17,7 @@
 <text x="952.5" y="251" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#2D4055" text-anchor="middle">종류가 ‘촬영’과 일치</text>
 <text x="952.5" y="281" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">→ 촬영 장비</text>
 <text x="64" y="252" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="start">관리 번호 · 종류 · 메모</text>
-<text x="1361" y="252" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">처음 일치한 규칙의 결과</text>
+<text x="1361" y="252" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">처음 일치한 규칙의 분류 결과</text>
 <rect x="48" y="315" width="1504" height="146" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
 <rect x="80" y="355" width="28" height="16" rx="0" fill="#2D4055" stroke="none" stroke-width="0"/>
 <rect x="108" y="359" width="8" height="8" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
@@ -71,8 +71,8 @@
 <text x="1361" y="600" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="middle">규칙 1 적용</text>
 <path d="M373 538 H404 M395 531 L404 538 395 545" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M567 574 V600 H1151 V538 H1170 M1161 531 L1170 538 1161 545" fill="none" stroke="#286A53" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="739" y="584" width="234" height="29" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1.7"/>
-<text x="856" y="606" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#286A53" text-anchor="middle">반환 후 검사 종료</text>
+<rect x="706" y="584" width="300" height="29" rx="5" fill="#FFFFFF" stroke="none" stroke-width="1.7"/>
+<text x="856" y="606" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#286A53" text-anchor="middle">분류 결과 반환 · 검사 종료</text>
 <rect x="48" y="635" width="1504" height="146" rx="12" fill="#FFFFFF" stroke="#D2DCE6" stroke-width="1.7"/>
 <rect x="78" y="679" width="8" height="17" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
 <rect x="96" y="679" width="8" height="17" rx="0" fill="#8798AA" stroke="none" stroke-width="0"/>
@@ -91,11 +91,11 @@
 <text x="964.5" y="707" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#607287" text-anchor="middle">불일치</text>
 <rect x="1186" y="662" width="350" height="72" rx="10" fill="#F4F6F8" stroke="#D2DCE6" stroke-width="1.7"/>
 <text x="1361" y="707" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="29" font-weight="700" fill="#243548" text-anchor="middle">미분류</text>
-<text x="1361" y="760" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="middle">일치하는 규칙 없음</text>
+<text x="1361" y="760" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="400" fill="#607287" text-anchor="middle">모든 규칙 검사 완료</text>
 <path d="M373 698 H404 M395 691 L404 698 395 705" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M736 698 H785 M776 691 L785 698 776 705" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1120 698 H1170 M1161 691 L1170 698 1161 705" fill="none" stroke="#607287" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="760" y="683" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="17" font-weight="400" fill="#607287" text-anchor="middle">다음</text>
 <rect x="48" y="811" width="1504" height="60" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
-<text x="800" y="850" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#243548" text-anchor="middle">조건에 맞으면 즉시 반환하고, 모든 규칙이 불일치할 때만 ‘미분류’를 반환합니다.</text>
+<text x="800" y="850" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#243548" text-anchor="middle">처음 일치한 규칙에서 검사를 종료하고, 맞는 조건이 없으면 ‘미분류’로 처리합니다.</text>
 </svg>
