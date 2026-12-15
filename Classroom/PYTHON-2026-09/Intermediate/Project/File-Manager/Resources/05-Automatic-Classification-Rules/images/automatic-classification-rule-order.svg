@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc"><title id="title">자동 분류 규칙은 어떤 순서로 적용될까?</title><desc id="desc">E101은 1번 불일치 후 2번 일치, E102는 1번 일치 후 검사 종료, E103은 두 규칙 모두 불일치하여 미분류.</desc>
 <rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F6F8" stroke="none" stroke-width="1.7"/>
 <text x="48" y="70" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="45" font-weight="700" fill="#243548" text-anchor="start">자동 분류 규칙은 어떤 순서로 적용될까?</text>
-<text x="50" y="117" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="400" fill="#607287" text-anchor="start">규칙을 앞에서부터 검사하고, 처음 일치한 규칙의 담당 분류를 반환합니다.</text>
+<text x="50" y="117" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="400" fill="#607287" text-anchor="start">규칙을 순서대로 검사하고, 처음 일치한 규칙의 분류 결과를 반환합니다.</text>
 <rect x="48" y="155" width="332" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
 <text x="214" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">장비 기록</text>
 <rect x="400" y="155" width="335" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
@@ -9,7 +9,7 @@
 <rect x="785" y="155" width="335" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
 <text x="952.5" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">규칙 2</text>
 <rect x="1170" y="155" width="382" height="51" rx="10" fill="#243548" stroke="none" stroke-width="1.7"/>
-<text x="1361" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">담당 분류</text>
+<text x="1361" y="189" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle">분류 결과</text>
 <rect x="400" y="218" width="335" height="81" rx="10" fill="#EAF0F4" stroke="none" stroke-width="1.7"/>
 <text x="567.5" y="251" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#2D4055" text-anchor="middle">메모에 ‘점검’ 포함</text>
 <text x="567.5" y="281" font-family="Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="400" fill="#607287" text-anchor="middle">→ 점검 대상</text>

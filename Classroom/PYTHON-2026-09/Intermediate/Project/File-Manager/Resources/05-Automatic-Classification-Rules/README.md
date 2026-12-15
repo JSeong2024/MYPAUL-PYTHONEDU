@@ -4,13 +4,13 @@
 
 ---
 
-<p><strong>학습자료 04</strong>에서는 강당 삼각대 <code>E102</code>에 ‘고정 나사 점검’이라는 메모를 남겼습니다. 이 장비는 촬영 장비이면서 점검이 필요한 장비입니다. 담당 분류를 하나만 표시한다면 어느 조건을 먼저 확인해야 할까요?</p>
+<p><strong>학습자료 04</strong>에서는 강당 삼각대(<code>E102</code>)에 ‘고정 나사 점검’이라는 메모를 남겼습니다. 이 장비는 촬영 장비이면서 동시에 점검이 필요한 장비입니다. <strong>분류 결과</strong>를 하나만 표시해야 한다면, 어떤 조건부터 확인해야 할까요?</p>
 
 <h2 id="rule-fields">1. 조건을 규칙으로 표현하기</h2>
 
 <table align="center">
   <thead>
-    <tr><th align="center">순서</th><th align="left">검사 조건</th><th align="left">담당 분류</th></tr>
+    <tr><th align="center">순서</th><th align="left">검사 조건</th><th align="left">분류 결과</th></tr>
   </thead>
   <tbody>
     <tr><td align="center">1</td><td align="left">메모에 <code>점검</code>이 포함된 경우</td><td align="left">점검 대상</td></tr>
@@ -18,14 +18,14 @@
   </tbody>
 </table>
 
-<p>규칙에는 <strong>검사할 항목</strong>, <strong>비교 방법</strong>, <strong>비교할 값</strong>, <strong>담당 분류</strong>가 들어갑니다. 메모에 특정 문구가 들어 있는지는 <code>in</code>으로 확인하고, 종류가 같은 값인지는 <code>==</code>로 확인합니다.</p>
+<p>하나의 규칙에는 <strong>검사할 항목</strong>, <strong>비교 방법</strong>, <strong>비교할 값</strong>, 그리고 <strong>분류 결과</strong>가 들어갑니다. 메모에 특정 문구가 들어 있는지 확인할 때는 <code>in</code>을 사용하고, 종류가 같은 값인지 비교할 때는 <code>==</code>를 사용합니다.</p>
 
 <h2 id="rule-order">2. 처음 일치한 규칙 적용하기</h2>
 
 <ol>
-  <li>기록 한 건에 대해 리스트의 첫 번째 규칙부터 검사합니다.</li>
-  <li>조건에 맞으면 그 규칙의 담당 분류를 반환하고 검사를 끝냅니다.</li>
-  <li>모든 규칙을 검사해도 맞는 조건이 없으면 ‘미분류’를 반환합니다.</li>
+  <li>기록 한 건을 가져와 리스트의 첫 번째 규칙부터 순서대로 검사합니다.</li>
+  <li>조건에 맞는 규칙을 찾으면 해당 <strong>분류 결과</strong>를 반환하고 검사를 바로 종료합니다.</li>
+  <li>마지막 규칙까지 검사했는데도 맞는 조건이 없다면 ‘미분류’로 처리합니다.</li>
 </ol>
 
 <p align="center">
@@ -67,7 +67,7 @@ for item in equipment:
 
 <table align="center">
   <thead>
-    <tr><th align="center">관리 번호</th><th align="left">일치하는 규칙</th><th align="left">담당 분류</th></tr>
+    <tr><th align="center">관리 번호</th><th align="left">일치하는 규칙</th><th align="left">분류 결과</th></tr>
   </thead>
   <tbody>
     <tr><td align="center"><code>E101</code></td><td align="left">2번</td><td align="left">촬영 장비</td></tr>
@@ -86,13 +86,13 @@ for item in equipment:
 
 <h3>01. 두 조건에 모두 해당하는 장비</h3>
 
-<p>표의 순서대로 검사했을 때 <code>E102</code>의 담당 분류는 무엇인가요?</p>
+<p>표의 순서대로 검사했을 때 <code>E102</code>의 분류 결과는 무엇인가요?</p>
 
 <details>
 <summary>정답 및 해설</summary>
 
 <p><strong>정답</strong> ‘점검 대상’입니다.</p>
-<p><strong>해설</strong> 두 규칙이 모두 맞지만, 1번에서 결과를 반환하므로 ‘촬영 장비’로 덮어쓰지 않습니다.</p>
+<p><strong>해설</strong> 두 규칙의 조건에 모두 맞지만, 1번 규칙에서 ‘점검 대상’을 반환하고 검사를 종료하므로 2번 규칙은 검사하지 않습니다.</p>
 
 </details>
 
@@ -110,13 +110,13 @@ for item in equipment:
 
 <h3>03. 모든 규칙에 맞지 않는 장비</h3>
 
-<p>메모가 비어 있고 종류가 ‘전기’인 <code>E103</code>의 담당 분류는 무엇인가요?</p>
+<p>메모가 비어 있고 종류가 ‘전기’인 <code>E103</code>의 분류 결과는 무엇인가요?</p>
 
 <details>
 <summary>정답 및 해설</summary>
 
 <p><strong>정답</strong> ‘미분류’입니다.</p>
-<p><strong>해설</strong> 메모에 ‘점검’이 없고 촬영 장비에도 해당하지 않아 두 규칙 모두 통과하지 못합니다.</p>
+<p><strong>해설</strong> 메모에 ‘점검’이 없고 종류도 ‘촬영’이 아니므로 어느 규칙의 조건에도 맞지 않습니다.</p>
 
 </details>
 
