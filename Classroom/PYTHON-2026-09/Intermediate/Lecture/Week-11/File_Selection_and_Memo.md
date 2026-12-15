@@ -50,12 +50,32 @@ def apply_memo(self):
 3. ‘배포용 최종본’을 입력하고 **메모 반영**을 누릅니다.
 4. 검색란에 ‘배포’를 입력한 뒤, 검색어를 지워 두 안내문의 메모를 비교합니다.
 
-| 조작 | 기대 결과 |
-| :--- | :--- |
-| ‘배포’ 검색 | 게시 폴더의 안내문 한 건 표시 |
-| 검색어 삭제 | 전체 세 건 표시, 원고의 메모는 빈 칸 |
-| 게시본을 선택한 뒤 검색어 ‘배포’ 입력 | 게시본이 조회 결과에 남아 선택 유지 |
-| 메모를 비운 상태에서 **메모 반영** | 검색 조건을 만족하는 파일이 없어 0건 표시 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">조작</th>
+      <th align="center">기대 결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">‘배포’ 검색</td>
+      <td align="center">게시 폴더의 안내문 한 건 표시</td>
+    </tr>
+    <tr>
+      <td align="center">검색어 삭제</td>
+      <td align="center">전체 세 건 표시, 원고의 메모는 빈 칸</td>
+    </tr>
+    <tr>
+      <td align="center">게시본을 선택한 뒤 검색어 ‘배포’ 입력</td>
+      <td align="center">게시본이 조회 결과에 남아 선택 유지</td>
+    </tr>
+    <tr>
+      <td align="center">메모를 비운 상태에서 <strong>메모 반영</strong></td>
+      <td align="center">검색 조건을 만족하는 파일이 없어 0건 표시</td>
+    </tr>
+  </tbody>
+</table>
 
 마지막 점검에서 메모를 지웠다면 검색을 해제한 뒤 ‘배포용 최종본’을 다시 입력하세요. 다음 실습에서 이 메모로 자동 분류를 확인합니다.
 

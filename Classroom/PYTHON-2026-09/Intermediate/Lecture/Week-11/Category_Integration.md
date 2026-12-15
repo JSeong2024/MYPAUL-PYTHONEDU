@@ -6,10 +6,30 @@
 
 ## 1. 적용할 규칙 확인하기
 
-| 확인 순서 | 기준 | 값 | 표시할 카테고리 |
-| :---: | :--- | :--- | :--- |
-| 1 | 메모에 포함 | 배포 | 배포 자료 |
-| 2 | 확장자가 일치 | txt | 문서 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">확인 순서</th>
+      <th align="center">기준</th>
+      <th align="center">값</th>
+      <th align="center">표시할 카테고리</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">1</td>
+      <td align="center">메모에 포함</td>
+      <td align="center">배포</td>
+      <td align="center">배포 자료</td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
+      <td align="center">확장자가 일치</td>
+      <td align="center">txt</td>
+      <td align="center">문서</td>
+    </tr>
+  </tbody>
+</table>
 
 `게시/안내문.txt`에 ‘배포용 최종본’이라는 메모가 있으면 두 규칙이 모두 맞습니다. 이 실습에서는 먼저 일치한 1번 규칙을 적용합니다. 확장자는 앞의 마침표를 제거하고 영문 대소문자를 구분하지 않습니다.
 
@@ -56,12 +76,32 @@ def set_manual_category(self, category):
 
 LAB 11.1에서 수정한 `main.py`에 위 코드를 적용하세요. 프로그램을 다시 실행했다면, 게시본의 메모에 ‘배포용 최종본’을 다시 입력하고 **메모 반영**을 누릅니다.
 
-| 조작 | 기대 결과 |
-| :--- | :--- |
-| 게시본에 ‘배포용 최종본’ 메모 반영 | 게시본은 ‘배포 자료’, 원고는 ‘문서’, 포스터는 ‘미분류’ |
-| 게시본에 **보관 지정** | 게시본의 카테고리는 ‘보관’ |
-| 게시본에 **수동 분류 해제** | 게시본이 다시 ‘배포 자료’로 표시 |
-| 게시본의 메모를 ‘최종본’으로 바꾸고 반영 | 확장자 규칙에 따라 게시본이 ‘문서’로 표시 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">조작</th>
+      <th align="center">기대 결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">게시본에 ‘배포용 최종본’ 메모 반영</td>
+      <td align="center">게시본은 ‘배포 자료’, 원고는 ‘문서’, 포스터는 ‘미분류’</td>
+    </tr>
+    <tr>
+      <td align="center">게시본에 <strong>보관 지정</strong></td>
+      <td align="center">게시본의 카테고리는 ‘보관’</td>
+    </tr>
+    <tr>
+      <td align="center">게시본에 <strong>수동 분류 해제</strong></td>
+      <td align="center">게시본이 다시 ‘배포 자료’로 표시</td>
+    </tr>
+    <tr>
+      <td align="center">게시본의 메모를 ‘최종본’으로 바꾸고 반영</td>
+      <td align="center">확장자 규칙에 따라 게시본이 ‘문서’로 표시</td>
+    </tr>
+  </tbody>
+</table>
 
 실습에서는 두 규칙이 코드에 준비되어 있습니다. 사용자 규칙 등록·변경 기능은 [Project Guide](../Week-09/Project_Guide.md)의 요구사항을 적용하세요.
 

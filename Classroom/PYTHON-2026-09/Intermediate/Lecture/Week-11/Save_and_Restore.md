@@ -64,13 +64,36 @@ def save_metadata(path, metadata):
 3. **JSON 저장**을 누릅니다. `main.py` 옆의 `file_metadata.json`에 게시본의 경로와 관리 정보가 있는지 확인합니다.
 4. 앱을 종료하고 다시 실행한 뒤 같은 샘플 폴더를 엽니다. 아래 항목을 차례로 점검합니다.
 
-| 조작 | 기대 결과 |
-| :--- | :--- |
-| 재실행 후 게시본 선택 | ‘배포용 최종본’과 ‘보관’ 복원 |
-| 재실행 후 원고 선택 | 원고 메모는 비어 있고 확장자 규칙으로 ‘문서’ 표시 |
-| 게시본의 수동 분류 해제 | 메모 규칙을 적용해 ‘배포 자료’ 표시 |
-| 샘플 폴더에 새 TXT를 만들고 **새로고침** | 새 TXT에는 ‘문서’가 표시되며 기존 파일의 메모는 유지 |
-| 앱을 닫고 실습 JSON의 복사본을 만든 뒤, JSON 내용 일부를 깨뜨려 재실행 | 오류 안내 표시, **JSON 저장** 비활성화. 점검 뒤 복사본으로 복원 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">조작</th>
+      <th align="center">기대 결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">재실행 후 게시본 선택</td>
+      <td align="center">‘배포용 최종본’과 ‘보관’ 복원</td>
+    </tr>
+    <tr>
+      <td align="center">재실행 후 원고 선택</td>
+      <td align="center">원고 메모는 비어 있고 확장자 규칙으로 ‘문서’ 표시</td>
+    </tr>
+    <tr>
+      <td align="center">게시본의 수동 분류 해제</td>
+      <td align="center">메모 규칙을 적용해 ‘배포 자료’ 표시</td>
+    </tr>
+    <tr>
+      <td align="center">샘플 폴더에 새 TXT를 만들고 <strong>새로고침</strong></td>
+      <td align="center">새 TXT에는 ‘문서’가 표시되며 기존 파일의 메모는 유지</td>
+    </tr>
+    <tr>
+      <td align="center">앱을 닫고 실습 JSON의 복사본을 만든 뒤, JSON 내용 일부를 깨뜨려 재실행</td>
+      <td align="center">오류 안내 표시, <strong>JSON 저장</strong> 비활성화. 점검 뒤 복사본으로 복원</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 확인 문제
 

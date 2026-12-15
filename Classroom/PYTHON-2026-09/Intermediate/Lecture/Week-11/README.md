@@ -39,12 +39,37 @@ practice/
 
 ## Mini Project — File Manager
 
-| 순서 | 진행 점검 | 확인할 결과 |
-| :---: | :--- | :--- |
-| LAB 11.1 | `게시/안내문.txt`에 ‘배포용 최종본’을 반영한 뒤 ‘배포’ 검색 | 게시본 한 건만 조회됩니다. 검색을 해제해도 원고의 메모는 비어 있습니다. |
-| LAB 11.2 | 게시본을 ‘보관’으로 지정한 후 해제 | ‘배포 자료’ → ‘보관’ → ‘배포 자료’ 순으로 표시됩니다. |
-| LAB 11.3 | 게시본을 다시 ‘보관’으로 지정하고 저장한 뒤 재실행 | 같은 폴더를 열면 게시본의 메모와 ‘보관’ 분류가 복원됩니다. |
-| 최종 확인 | 샘플 폴더에 새 TXT를 추가하고 새로고침 | 새 파일에는 ‘문서’가 표시되며 기존 메모와 원본 파일은 그대로 유지됩니다. |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">순서</th>
+      <th align="center">진행 점검</th>
+      <th align="center">확인할 결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">LAB 11.1</td>
+      <td align="center"><code>게시/안내문.txt</code>에 ‘배포용 최종본’을 반영한 뒤 ‘배포’ 검색</td>
+      <td align="center">게시본 한 건만 조회됩니다. 검색을 해제해도 원고의 메모는 비어 있습니다.</td>
+    </tr>
+    <tr>
+      <td align="center">LAB 11.2</td>
+      <td align="center">게시본을 ‘보관’으로 지정한 후 해제</td>
+      <td align="center">‘배포 자료’ → ‘보관’ → ‘배포 자료’ 순으로 표시됩니다.</td>
+    </tr>
+    <tr>
+      <td align="center">LAB 11.3</td>
+      <td align="center">게시본을 다시 ‘보관’으로 지정하고 저장한 뒤 재실행</td>
+      <td align="center">같은 폴더를 열면 게시본의 메모와 ‘보관’ 분류가 복원됩니다.</td>
+    </tr>
+    <tr>
+      <td align="center">최종 확인</td>
+      <td align="center">샘플 폴더에 새 TXT를 추가하고 새로고침</td>
+      <td align="center">새 파일에는 ‘문서’가 표시되며 기존 메모와 원본 파일은 그대로 유지됩니다.</td>
+    </tr>
+  </tbody>
+</table>
 
 프로젝트 전체 요구사항과 제출 안내는 [Project Guide](../Week-09/Project_Guide.md)를 확인하세요. [학습자료 04](../../Project/File-Manager/Resources/04-File-Metadata/)와 [과제 04](../../Project/File-Manager/Assignments/04-File-Manager-Metadata/)는 프로젝트의 별도 복습 자료와 과제입니다.
 
