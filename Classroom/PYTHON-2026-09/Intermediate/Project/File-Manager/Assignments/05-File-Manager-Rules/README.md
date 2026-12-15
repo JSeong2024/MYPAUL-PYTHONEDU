@@ -34,6 +34,12 @@
   </tbody>
 </table>
 
+<p align="center">
+  <picture>
+    <img src="images/festival-request-rule-order.svg" width="100%" alt="축제 요청별로 세 가지 자동 분류 규칙을 순서대로 검사하고 처음 일치한 규칙의 분류 결과를 반환하는 과정">
+  </picture>
+</p>
+
 <h2 id="spec">요구사항</h2>
 
 <ol>
