@@ -19,6 +19,12 @@
   </tbody>
 </table>
 
+<p align="center">
+  <picture>
+    <img src="images/festival-category-cleanup.svg" width="100%" alt="임시 지원 분류 삭제 전후의 요청 기록, 직접 입력한 분류, 자동 분류 규칙 및 분류 결과 비교">
+  </picture>
+</p>
+
 <h2 id="spec">구현 요구사항</h2>
 
 <ol>
