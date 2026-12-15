@@ -20,6 +20,7 @@
     <tr><td><a href="./03-Lost-and-Found/README.md">과제 03. 분실물 관리 프로그램 만들기</a></td><td>분실물 등록, 필터링, 검색, 수정, 삭제 및 저장</td></tr>
     <tr><td><a href="./04-File-Manager-Metadata/README.md">과제 04. 같은 이름의 축제 요청 구분하기</a></td><td>축제 요청별 메모와 담당 분류를 저장하고 복원</td></tr>
     <tr><td><a href="./05-File-Manager-Rules/README.md">과제 05. 축제 요청 자동 분류 규칙 적용하기</a></td><td>축제 요청에 첫 일치 규칙 적용 및 미분류 처리</td></tr>
+    <tr><td><a href="./06-Festival-Category-Cleanup/README.md">과제 06. 삭제한 담당 분류의 축제 요청 다시 분류하기</a></td><td>축제 요청의 담당 분류 삭제 및 재분류</td></tr>
   </tbody>
 </table>
 
