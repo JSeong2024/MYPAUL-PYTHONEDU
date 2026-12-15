@@ -8,10 +8,24 @@
 
 중급반 11주차와 12주차 수업은 2027년 1월 9일(토)에 진행합니다.
 
-| 주차 | 시간 |
-| :--- | :--- |
-| 11주차 | 10:40 ~ 12:00 |
-| 12주차 | 15:30 ~ 17:20 |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">주차</th>
+      <th align="center">시간</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">11주차</td>
+      <td align="center">10:40 ~ 12:00</td>
+    </tr>
+    <tr>
+      <td align="center">12주차</td>
+      <td align="center">15:30 ~ 17:20</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 📚 Lecture Materials
 
