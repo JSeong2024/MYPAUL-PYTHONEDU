@@ -99,6 +99,12 @@
       <td align="center">폴더 탐색, 검색 및 필터링,<br>GUI 연결</td>
       <td align="center"><a href="./Week-10">바로가기</a></td>
     </tr>
+    <tr>
+      <td align="center">Week 11</td>
+      <td align="center"><strong>File Manager Integration</strong></td>
+      <td align="center">파일별 메모, 수동·자동 분류,<br>JSON 저장 및 복원</td>
+      <td align="center"><a href="./Week-11">바로가기</a></td>
+    </tr>
   </tbody>
 </table>
 

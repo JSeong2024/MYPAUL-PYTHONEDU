@@ -176,8 +176,8 @@ Python의 핵심 개념을 바탕으로 데이터 처리, 자료구조와 알고
     <tr>
       <td align="center">Week 11</td>
       <td align="center">2027.01.09.</td>
-      <td align="center">10:30 ~ 11:50</td>
-      <td align="center">미등록</td>
+      <td align="center">10:40 ~ 12:00</td>
+      <td align="center"><a href="./Lecture/Week-11">바로가기</a></td>
     </tr>
     <tr>
       <td align="center">Week 12</td>

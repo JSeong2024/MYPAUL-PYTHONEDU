@@ -119,6 +119,6 @@ python -m venv .venv
 
 ---
 
-<p align="center"><a href="../">← Lecture 목록</a> &nbsp;·&nbsp; <a href="./File_System.md">File System →</a></p>
+<p align="center"><a href="../">← Lecture 목록</a> &nbsp;·&nbsp; <a href="./File_System.md">File System →</a> &nbsp;·&nbsp; <a href="../Week-11/">Week 11 →</a></p>
 
 <p align="center"><sub>© 2026 Choi Jae-Seong · ONEUL</sub><br><sub>Educational Content · <a href="https://github.com/JSeong2024/MYPAUL-PYTHONEDU/blob/main/LICENSE-CONTENT.md">CC BY-NC 4.0</a></sub></p>

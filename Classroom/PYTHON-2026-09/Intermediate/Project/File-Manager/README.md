@@ -30,6 +30,7 @@
 
 1. [Project Guide](../../Lecture/Week-09/Project_Guide.md)에서 구현 범위와 기능별 요구사항을 확인해 주세요.
 2. Windows의 로컬 Python 환경에서 [Week 10 실습 준비](../../Lecture/Week-10/README.md#실습-준비)에 따라 PySide6를 설치하고 [기본 창 예제](../../Lecture/Week-10/PySide6_Guide.md)를 실행해 주세요.
+3. [Week 11 실습](../../Lecture/Week-11/)에서 메모, 분류, JSON 복원을 연결하고 제출 전에 결과를 점검해 주세요.
 
 ## 프로젝트 자료
 
