@@ -2,8 +2,6 @@
 
 <p align="center"><strong>Mini Project — File Manager</strong></p>
 
-<p align="center"><a href="../README.md">← 포트폴리오 목록</a></p>
-
 ---
 
 ## 과제
