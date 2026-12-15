@@ -94,11 +94,21 @@ remove_category("임시 지원", categories, requests, rules)
 show_requests("[삭제 후]", requests, rules)</code></pre>
 
 <details>
-<summary>힌트 · 남길 규칙은 어떻게 정리할까요?</summary>
+<summary><strong>Hint! 남길 규칙은 어떻게 정리할까요?</strong></summary>
 
-<p>규칙을 앞에서부터 차례로 읽으면서 <strong>삭제할 분류를 결과로 지정하지 않는 규칙만</strong> 새 리스트에 담으세요. 그런 다음 기존 <code>rules</code> 리스트의 내용 전체를 새 리스트의 내용으로 바꾸면 호출한 쪽에서도 변경을 확인할 수 있습니다.</p>
+<p>규칙 목록을 앞에서부터 차례로 확인하면서 <strong>삭제할 분류를 결과로 지정하지 않는 규칙만</strong> 새 리스트에 담으세요. 그런 다음 기존 <code>rules</code> 리스트의 내용 전체를 새 리스트의 내용으로 교체하면, 함수를 호출한 쪽에서도 변경된 규칙 목록을 그대로 확인할 수 있습니다.</p>
 
+<pre><code class="language-python"># 예시: 리스트 자체를 새로 대입(=)하지 않고, 내부 내용([:])만 교체하기
+new_rules = []
+for rule in rules:
+    if rule["category"] != target_category:
+        new_rules.append(rule)
+
+rules[:] = new_rules
+</code></pre>
 </details>
+
+
 
 <h2 id="check">실행 점검</h2>
 
