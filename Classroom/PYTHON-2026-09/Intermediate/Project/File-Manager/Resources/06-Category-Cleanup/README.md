@@ -33,6 +33,12 @@
   <li>분류 목록에서 ‘점검 대기’를 제거합니다.</li>
 </ol>
 
+<p align="center">
+  <picture>
+    <img src="./images/category-cleanup-before-after.png" width="900" alt="점검 대기 분류를 삭제한 전후 비교. 분류 목록의 항목, E101의 수동 지정, E102의 메모 규칙은 정리되고 E102의 메모는 유지됩니다.">
+  </picture>
+</p>
+
 <p>관리 번호, 장비명, 종류, 메모는 그대로 유지합니다.</p>
 
 <h2 id="reclassify">3. 남은 규칙으로 다시 분류하기</h2>
