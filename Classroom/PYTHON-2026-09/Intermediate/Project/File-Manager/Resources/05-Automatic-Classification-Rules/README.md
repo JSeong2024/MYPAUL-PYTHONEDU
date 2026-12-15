@@ -1,6 +1,6 @@
 <p align="center"><strong>학습자료 05</strong></p>
 <h1 align="center">자동 분류 규칙을 순서대로 적용하기</h1>
-<p align="center"><a href="../README.md">학습자료 목록</a> &nbsp;·&nbsp; <a href="../../Assignments/05-File-Manager-Rules/README.md">과제 05</a></p>
+<p align="center"><a href="../../Assignments/05-File-Manager-Rules/README.md">과제 05</a></p>
 
 ---
 
