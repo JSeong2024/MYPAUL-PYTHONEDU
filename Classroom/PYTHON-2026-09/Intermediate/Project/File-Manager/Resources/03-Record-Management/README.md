@@ -13,10 +13,10 @@
 <table align="center">
   <thead><tr><th align="center">자료 번호</th><th align="center">제목</th><th align="center">종류</th><th align="center">메모</th></tr></thead>
   <tbody>
-    <tr><td align="center">101</td><td align="center">운동회</td><td align="center">영상</td><td align="center">오전 계주 결승</td></tr>
-    <tr><td align="center">102</td><td align="center">운동회</td><td align="center">영상</td><td align="center">오후 응원전</td></tr>
-    <tr><td align="center">103</td><td align="center">운동회</td><td align="center">사진</td><td align="center">계주 출발선</td></tr>
-    <tr><td align="center">104</td><td align="center">동아리 발표회</td><td align="center">영상</td><td align="center">밴드부 공연</td></tr>
+    <tr><td align="center">101</td><td align="center">운동회</td><td align="center">영상</td><td>오전 계주 결승</td></tr>
+    <tr><td align="center">102</td><td align="center">운동회</td><td align="center">영상</td><td>오후 응원전</td></tr>
+    <tr><td align="center">103</td><td align="center">운동회</td><td align="center">사진</td><td>계주 출발선</td></tr>
+    <tr><td align="center">104</td><td align="center">동아리 발표회</td><td align="center">영상</td><td>밴드부 공연</td></tr>
   </tbody>
 </table>
 
@@ -118,10 +118,10 @@ for record in records:
 <table align="center">
   <thead><tr><th align="center">종류</th><th align="center">검색어</th><th align="center">표시할 자료 번호</th></tr></thead>
   <tbody>
-    <tr><td align="center">전체</td><td align="center">없음</td><td align="center">101, 102, 103, 104</td></tr>
-    <tr><td align="center">영상</td><td align="center">없음</td><td align="center">101, 102, 104</td></tr>
-    <tr><td align="center">영상</td><td align="center">계주</td><td align="center">101</td></tr>
-    <tr><td align="center">전체</td><td align="center">계주</td><td align="center">101, 103</td></tr>
+    <tr><td align="center">전체</td><td align="center">없음</td><td>101, 102, 103, 104</td></tr>
+    <tr><td align="center">영상</td><td align="center">없음</td><td>101, 102, 104</td></tr>
+    <tr><td align="center">영상</td><td align="center">계주</td><td>101</td></tr>
+    <tr><td align="center">전체</td><td align="center">계주</td><td>101, 103</td></tr>
   </tbody>
 </table>
 
@@ -184,11 +184,11 @@ print(len(records))
 방송부에서는 촬영 자료의 종류와 메모를 기준으로 자료를 검토할 담당 팀을 정합니다. 이번에는 아래 규칙을 위에서부터 순서대로 검사하고, **처음 일치한 규칙을 적용하여 담당 팀을 결정한다**고 가정해 보겠습니다.
 
 <table align="center">
-  <thead><tr><th align="center">순서</th><th align="center">검사 조건</th><th align="center">담당 팀</th></tr></thead>
+  <thead><tr><th align="center">순서</th><th>검사 조건</th><th align="center">담당 팀</th></tr></thead>
   <tbody>
-    <tr><td align="center">1</td><td align="center">메모에 <code>공연</code>이 포함된 경우</td><td align="center">공연팀</td></tr>
-    <tr><td align="center">2</td><td align="center">종류가 <code>영상</code>과 일치하는 경우</td><td align="center">편집팀</td></tr>
-    <tr><td align="center">3</td><td align="center">종류가 <code>사진</code>과 일치하는 경우</td><td align="center">사진팀</td></tr>
+    <tr><td align="center">1</td><td>메모에 <code>공연</code>이 포함된 경우</td><td align="center">공연팀</td></tr>
+    <tr><td align="center">2</td><td>종류가 <code>영상</code>과 일치하는 경우</td><td align="center">편집팀</td></tr>
+    <tr><td align="center">3</td><td>종류가 <code>사진</code>과 일치하는 경우</td><td align="center">사진팀</td></tr>
   </tbody>
 </table>
 
