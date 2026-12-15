@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <img src="./assets/student-portfolio-card.webp" width="85%" alt="Student Portfolio - 박준현">
+    <img src="./assets/student-portfolio-card.webp" width="50%" alt="Student Portfolio - 박준현">
   </picture>
 </p>
 
