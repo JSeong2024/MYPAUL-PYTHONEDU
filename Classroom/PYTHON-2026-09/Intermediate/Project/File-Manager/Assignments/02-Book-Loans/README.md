@@ -4,46 +4,88 @@
 
 ---
 
-도서관에 『파이썬 따라하기』가 두 권 있습니다. 한 권을 빌려 가도 다른 한 권은 빌릴 수 있어야 합니다. 같은 제목의 두 책을 각각 대여하고 반납할 수 있도록 프로그램을 작성하세요.
+도서관에는 『파이썬 따라하기』 두 권과 『바다의 지도』 한 권이 있습니다. 같은 제목의 책이라도 한 권을 대여했을 때 다른 한 권의 대여 상태는 변경되지 않아야 합니다.
+
+각 책을 구별하여 대여 및 반납 상태를 개별적으로 관리하는 프로그램을 작성하세요.
 
 ## 보유 도서
 
 <table align="center">
-  <thead><tr><th align="center">책 제목</th><th align="center">보유 수량</th><th align="center">처음 상태</th></tr></thead>
+  <thead><tr><th align="center">도서명</th><th align="center">보유 수량</th><th align="center">초기 상태</th></tr></thead>
   <tbody>
     <tr><td align="center">파이썬 따라하기</td><td align="center">2권</td><td align="center">모두 대여 가능</td></tr>
     <tr><td align="center">바다의 지도</td><td align="center">1권</td><td align="center">대여 가능</td></tr>
   </tbody>
 </table>
 
-## 요구사항
+<p align="center">
+  <picture>
+    <img src="images/book-loan-status.svg" width="100%" alt="같은 제목의 두 책과 다른 제목의 책을 구별하여 대여 및 반납할 때 각 책의 상태가 어떻게 바뀌는지 비교">
+  </picture>
+</p>
 
-1. 세 권 중 빌리거나 반납할 책 한 권을 선택할 수 있게 하세요. 제목이 같은 두 권을 어떻게 구별할지는 직접 정하세요.
-2. 선택한 책을 대여하면 그 책의 상태를 ‘대여 중’으로, 반납하면 ‘대여 가능’으로 바꾸세요.
-3. 대여하거나 반납한 뒤에는 세 권의 대여 상태를 각각 확인할 수 있게 하세요. 화면에 표시하는 형식은 자유입니다.
+## 구현 요구사항
 
+1. 세 권의 책을 개별적으로 구별하고, 대여하거나 반납할 책을 선택할 수 있도록 하세요.
+2. 선택한 책을 대여하면 ‘대여 중’으로, 반납하면 ‘대여 가능’으로 상태를 변경하세요.
+3. 이미 대여 중인 책을 다시 대여하거나 대여 가능한 책을 반납하려는 경우에는 안내 문구를 표시하고 기존 상태를 유지하세요.
+4. 대여하거나 반납한 뒤에는 세 권의 대여 상태를 각각 확인할 수 있도록 하세요.
+5. 프로그램을 종료하지 않고 대여와 반납을 연속으로 진행할 수 있도록 하세요.
+
+같은 제목의 책을 구별하는 방법과 메뉴 구성, 출력 형식은 자유롭게 설계해도 됩니다.
+
+## 실행 예시
+
+아래는 도서 번호를 이용하여 책을 구별한 경우의 예시입니다. 도서 번호와 메뉴 구성, 출력 형식은 예시와 동일할 필요가 없습니다.
+
+```text
+===== 도서 관리 =====
+101 | 파이썬 따라하기 | 대여 가능
+102 | 파이썬 따라하기 | 대여 가능
+103 | 바다의 지도     | 대여 가능
+
+1. 대여
+2. 반납
+3. 목록 조회
+0. 종료
+
+메뉴 선택: 1
+대여할 도서 번호: 102
+
+[대여 결과]
+101 | 파이썬 따라하기 | 대여 가능
+102 | 파이썬 따라하기 | 대여 중
+103 | 바다의 지도     | 대여 가능
+```
 
 <a id="check"></a>
 
 ## 실행 점검
 
-프로그램을 한 번 실행한 뒤, 아래 순서대로 대여와 반납을 진행하세요. 각 단계에서 세 권의 상태를 표와 비교하세요. 표에서 ‘첫째 권’과 ‘둘째 권’은 『파이썬 따라하기』 두 권을 가리킵니다.
+모든 책이 대여 가능한 초기 상태에서 아래 순서대로 실행 결과를 확인하세요. 표에서 ‘첫 번째 책’과 ‘두 번째 책’은 『파이썬 따라하기』 두 권을 가리킵니다.
 
 <table align="center">
-  <thead><tr><th align="center">순서</th><th align="center">첫째 권</th><th align="center">둘째 권</th><th align="center">바다의 지도</th></tr></thead>
+  <thead><tr><th align="center">순서</th><th>상태 및 조작</th><th align="center">첫 번째 책</th><th align="center">두 번째 책</th><th align="center">바다의 지도</th></tr></thead>
   <tbody>
-    <tr><td align="center">처음 실행</td><td align="center">대여 가능</td><td align="center">대여 가능</td><td align="center">대여 가능</td></tr>
-    <tr><td align="center">둘째 권 대여</td><td align="center">대여 가능</td><td align="center"><strong>대여 중</strong></td><td align="center">대여 가능</td></tr>
-    <tr><td align="center">첫째 권 대여</td><td align="center"><strong>대여 중</strong></td><td align="center">대여 중</td><td align="center">대여 가능</td></tr>
-    <tr><td align="center">둘째 권 반납</td><td align="center">대여 중</td><td align="center"><strong>대여 가능</strong></td><td align="center">대여 가능</td></tr>
+    <tr><td align="center">1</td><td>초기 상태</td><td align="center">대여 가능</td><td align="center">대여 가능</td><td align="center">대여 가능</td></tr>
+    <tr><td align="center">2</td><td>두 번째 책 대여</td><td align="center">대여 가능</td><td align="center"><strong>대여 중</strong></td><td align="center">대여 가능</td></tr>
+    <tr><td align="center">3</td><td>첫 번째 책 대여</td><td align="center"><strong>대여 중</strong></td><td align="center">대여 중</td><td align="center">대여 가능</td></tr>
+    <tr><td align="center">4</td><td>두 번째 책 반납</td><td align="center">대여 중</td><td align="center"><strong>대여 가능</strong></td><td align="center">대여 가능</td></tr>
+    <tr><td align="center">5</td><td>첫 번째 책 재대여 시도</td><td align="center">대여 중</td><td align="center">대여 가능</td><td align="center">대여 가능</td></tr>
+    <tr><td align="center">6</td><td>두 번째 책 재반납 시도</td><td align="center">대여 중</td><td align="center">대여 가능</td><td align="center">대여 가능</td></tr>
+    <tr><td align="center">7</td><td>『바다의 지도』 대여</td><td align="center">대여 중</td><td align="center">대여 가능</td><td align="center"><strong>대여 중</strong></td></tr>
+    <tr><td align="center">8</td><td>첫 번째 책 반납</td><td align="center"><strong>대여 가능</strong></td><td align="center">대여 가능</td><td align="center">대여 중</td></tr>
   </tbody>
 </table>
 
+5번과 6번에서는 안내 문구가 표시되고 세 권의 대여 상태가 모두 그대로 유지되는지 확인하세요.
+
 <a id="submit"></a>
 
-## 제출
+## 제출 안내
 
-작성한 파이썬 파일(`.py`)을 제출하세요. 코드 첫 줄에 같은 제목의 책 두 권을 어떻게 구별했는지 주석으로 적어 주세요.
+작성한 Python 파일(`.py`)을 제출하세요. 코드 상단에 같은 제목의 책 두 권을 구별하기 위해 사용한 방법을 주석으로 간단히 설명해 주세요.
+
 
 ---
 
