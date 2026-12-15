@@ -42,7 +42,7 @@
   </picture>
 </p>
 
-<h2 id="spec">요구사항</h2>
+<h2 id="spec">구현 요구사항</h2>
 
 <ol>
   <li><code>classify_request(request, rules)</code> 함수에서 첫 번째 규칙부터 순서대로 검사하세요.</li>
@@ -50,7 +50,9 @@
   <li>각 요청에 대해 함수를 호출하고, 요청 번호와 분류 결과를 터미널에 표시하세요.</li>
 </ol>
 
-<p>아래 코드를 <code>classify_festival_requests.py</code>로 저장한 뒤 함수의 TODO를 채우세요.</p>
+<h2 id="starter">시작 코드</h2>
+
+<p>아래 코드를 <code>classify_festival_requests.py</code>로 저장한 뒤 <code>classify_request()</code> 함수의 TODO를 채우세요.</p>
 
 <pre><code class="language-python">requests = [
     {"id": "R101", "booth": "전시부", "item": "멀티탭 지원", "kind": "전기", "memo": ""},
@@ -68,12 +70,41 @@ rules = [
 def classify_request(request, rules):
     # TODO: 규칙을 순서대로 검사하고 분류 결과를 반환하세요.
     pass
+</code></pre>
 
+<h2 id="example">실행 예시</h2>
 
-for request in requests:
-    print(request["id"], classify_request(request, rules))</code></pre>
+<p>함수 구현을 완료한 뒤 아래 예시 코드를 프로그램 하단에 추가하여 실행하세요.</p>
+
+<h3>예시 1. 자동 분류 규칙 적용</h3>
+
+<pre><code class="language-python">for request in requests:
+    print(request["id"], classify_request(request, rules))
+</code></pre>
+
+<p><strong>실행 결과</strong></p>
+
+<pre><code>R101 전기 지원
+R102 개장 전 준비
+R103 비품 지원</code></pre>
+
+<h3>예시 2. 일치하는 규칙이 없는 요청</h3>
+
+<pre><code class="language-python">request = {
+    "id": "R104", "booth": "안내부", "item": "안내 책자 지원",
+    "kind": "인쇄", "memo": "",
+}
+
+print(request["id"], classify_request(request, rules))
+</code></pre>
+
+<p><strong>실행 결과</strong></p>
+
+<pre><code>R104 미분류</code></pre>
 
 <h2 id="check">실행 점검</h2>
+
+<p>각 요청이 어떤 규칙의 조건에 맞는지, 실제로 어떤 규칙이 적용되는지 확인하세요.</p>
 
 <table align="center">
   <thead>
@@ -83,12 +114,13 @@ for request in requests:
     <tr><td align="center"><code>R101</code></td><td>2번</td><td align="center">2번</td><td align="left">전기 지원</td></tr>
     <tr><td align="center"><code>R102</code></td><td>1번, 2번</td><td align="center">1번</td><td align="left">개장 전 준비</td></tr>
     <tr><td align="center"><code>R103</code></td><td>3번</td><td align="center">3번</td><td align="left">비품 지원</td></tr>
+    <tr><td align="center"><code>R104</code></td><td>없음</td><td align="center">없음</td><td align="left">미분류</td></tr>
   </tbody>
 </table>
 
-<p>추가로 메모가 비어 있고, 요청 항목이 ‘안내 책자 지원’, 지원 분야가 ‘인쇄’인 요청을 함수에 전달하세요. 어느 규칙의 조건에도 맞지 않으므로 ‘미분류’가 반환되어야 합니다.</p>
+<p><code>R102</code>처럼 여러 규칙의 조건에 맞는 요청은 처음 일치한 규칙에서 검사가 종료되는지 확인하세요.</p>
 
-<h2 id="submit">제출</h2>
+<h2 id="submit">제출 안내</h2>
 
 <p><code>classify_festival_requests.py</code>와 실행 결과를 제출하세요. <code>R102</code>가 두 조건에 맞는데도 ‘개장 전 준비’로 분류되는 이유를 한 줄로 설명하세요.</p>
 
