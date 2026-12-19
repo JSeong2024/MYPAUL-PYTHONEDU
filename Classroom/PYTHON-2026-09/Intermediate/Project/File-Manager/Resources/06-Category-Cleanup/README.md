@@ -21,17 +21,24 @@
 
 <h2 id="find-links">1. 삭제할 분류가 어디에 쓰이는지 찾기</h2>
 
-<p>분류를 삭제하기 전에 <strong>분류 목록</strong>, <strong>장비별로 직접 입력한 분류</strong>, <strong>자동 분류 규칙</strong>을 확인해야 합니다. 화면에는 두 장비 모두 ‘점검 대기’로 표시되지만, <code>E101</code>은 담당자가 직접 입력한 분류이고 <code>E102</code>는 자동 분류 규칙을 적용한 결과입니다. 분류 목록에서 이름만 지우면 장비에 입력된 값과 자동 분류 규칙은 그대로 남습니다.</p>
+<p>화면에서 <code>E101</code>과 <code>E102</code>는 모두 ‘점검 대기’로 표시됩니다. 하지만 <code>E101</code>에는 담당자가 분류를 직접 입력했고, <code>E102</code>에는 메모를 검사하는 자동 분류 규칙이 적용되었습니다.</p>
 
-<h2 id="remove-links">2. 해당 분류를 가리키는 값만 정리하기</h2>
+<p>분류 목록에서 ‘점검 대기’라는 이름만 지우면 직접 입력한 분류와 자동 분류 규칙에는 여전히 해당 이름이 남습니다. 따라서 분류를 삭제하려면 그 이름이 사용되는 세 곳을 함께 살펴야 합니다.</p>
 
-<p>먼저 삭제할 분류가 목록에 있는지 확인합니다. 목록에 없는 분류이거나 ‘미분류’라면 기존 기록과 규칙을 그대로 둡니다. 삭제할 수 있는 분류라면 다음 순서로 처리합니다.</p>
+<h2 id="remove-links">2. 해결 방법 설계하기</h2>
 
-<ol>
-  <li>장비 기록을 하나씩 확인하고, 직접 입력한 분류가 ‘점검 대기’라면 <strong>그 값만</strong> 빈 문자열로 바꿉니다.</li>
-  <li>자동 분류 규칙을 순서대로 확인하고, 분류 결과가 ‘점검 대기’인 규칙만 제거합니다. <strong>나머지 규칙의 순서는 그대로 유지합니다.</strong></li>
-  <li>분류 목록에서 ‘점검 대기’를 제거합니다.</li>
-</ol>
+<p>먼저 어떤 정보를 변경하고 어떤 정보를 그대로 유지할지 결정합니다. 장비 기록을 삭제하는 것이 아니라 분류와의 연결만 정리하는 작업이므로, 관리 번호와 장비명, 종류, 메모는 수정하지 않습니다.</p>
+
+<table align="center">
+  <thead>
+    <tr><th align="center">관리할 데이터</th><th align="left">변경할 정보</th><th align="left">유지할 정보</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">장비 기록<br><code>equipment</code></td><td align="left">삭제 대상과 일치하는 직접 입력 값(<code>manual_category</code>)</td><td align="left">관리 번호, 장비명, 종류, 메모, 그 밖의 직접 입력 값</td></tr>
+    <tr><td align="center">자동 분류 규칙<br><code>rules</code></td><td align="left">분류 결과(<code>category</code>)가 삭제 대상과 일치하는 규칙</td><td align="left">나머지 규칙과 기존 순서</td></tr>
+    <tr><td align="center">분류 목록<br><code>categories</code></td><td align="left">삭제할 분류 항목</td><td align="left">나머지 분류 항목과 ‘미분류’</td></tr>
+  </tbody>
+</table>
 
 <p align="center">
   <picture>
@@ -39,17 +46,104 @@
   </picture>
 </p>
 
-<p>관리 번호, 장비명, 종류, 메모는 그대로 유지합니다.</p>
+<p>삭제할 분류가 목록에 있는지, 삭제를 허용하는 항목인지 먼저 확인합니다. 삭제할 수 있는 분류라면 연결된 정보를 정리한 뒤 목록에서 해당 항목을 제거하고, 남은 규칙으로 분류 결과를 다시 계산합니다.</p>
 
-<h2 id="reclassify">3. 남은 규칙으로 다시 분류하기</h2>
+<ol>
+  <li><strong>삭제 가능 여부 확인</strong> — 목록에 없는 분류이거나 ‘미분류’라면 아무 데이터도 변경하지 않습니다.</li>
+  <li><strong>직접 입력한 분류 정리</strong> — 삭제할 분류와 일치하는 값만 빈 문자열로 바꿉니다.</li>
+  <li><strong>자동 분류 규칙 정리</strong> — 삭제할 분류를 결과로 하는 규칙을 모두 제거하고 나머지 순서를 유지합니다.</li>
+  <li><strong>분류 목록 정리</strong> — 목록에서 해당 분류 항목을 삭제합니다.</li>
+  <li><strong>분류 결과 재계산</strong> — 남아 있는 직접 입력 값과 자동 분류 규칙을 적용합니다.</li>
+</ol>
 
-<p>직접 입력한 분류가 있다면 그 값을 우선 표시합니다. 따로 입력한 분류가 없다면 학습자료 05에서처럼 자동 분류 규칙을 순서대로 검사하고 <strong>처음 일치한 규칙</strong>을 적용합니다. 어느 규칙의 조건에도 맞지 않으면 ‘미분류’로 표시합니다.</p>
+<p>이 중 1~4단계는 데이터를 변경하는 <code>remove_category()</code> 함수로 구현합니다. 5단계는 기존 분류 함수인 <code>classify_equipment()</code>를 다시 호출하여 처리합니다. 삭제와 분류 결과 계산을 구분하면 동일한 분류 함수를 삭제 전후에 모두 사용할 수 있습니다.</p>
 
-<p>Week 11의 <a href="../../../../Lecture/Week-11/Category_Integration.md">Category Integration (LAB 11.2)</a>에서는 직접 입력한 분류를 해제한 뒤 화면을 갱신하여 자동 분류를 다시 적용했습니다. 이번 예제에서는 분류 항목 자체를 삭제한 뒤에도 같은 방식으로 남은 규칙을 적용합니다.</p>
+<h2 id="key-code">3. 단계별로 구현하기</h2>
 
-<h3>전체 예제 코드</h3>
+<p>앞에서 설계한 순서에 따라 코드를 작성합니다. <code>remove_category()</code>는 삭제할 분류명과 세 가지 데이터를 매개변수로 전달받습니다. STEP 1~4의 코드는 하나의 함수로 이어지며, 전체 실행 코드는 4절에서 확인할 수 있습니다.</p>
 
-<p>아래 코드를 <code>category_cleanup.py</code>로 저장하고 실행해 보세요. 장비 정보와 분류 목록, 자동 분류 규칙이 모두 포함되어 있어 별도의 파일 없이 실행할 수 있습니다.</p>
+<h3>STEP 1. 삭제 가능 여부 확인하기</h3>
+
+<p>‘미분류’는 직접 입력한 분류가 없고 어떤 자동 분류 규칙에도 일치하지 않을 때 표시하는 기본 결과입니다. 이 항목이나 분류 목록에 존재하지 않는 항목은 삭제하지 않도록 합니다.</p>
+
+```python
+def remove_category(category, categories, equipment, rules):
+    if category == "미분류" or category not in categories:
+        return
+```
+
+<p>두 조건 중 하나라도 참이면 <code>return</code>으로 함수를 바로 종료합니다. 이 검사를 데이터 변경보다 먼저 수행해야 삭제할 수 없는 분류명을 전달했을 때 기존 기록과 규칙이 그대로 유지됩니다.</p>
+
+<h3>STEP 2. 직접 입력한 분류 정리하기</h3>
+
+<p>삭제할 수 있는 항목이라면 장비 기록을 하나씩 확인합니다. <code>manual_category</code>의 값이 삭제할 분류명과 일치할 때만 해당 값을 비웁니다.</p>
+
+```python
+    for item in equipment:
+        if item["manual_category"] == category:
+            item["manual_category"] = ""
+```
+
+<p><code>equipment</code>의 각 항목은 장비 정보를 담은 딕셔너리입니다. 반복문에서 딕셔너리의 특정 값을 변경하면 원래 장비 기록에 반영되므로, 다른 항목까지 수정할 필요가 없습니다.</p>
+
+<p>빈 문자열은 직접 입력한 분류가 없다는 뜻입니다. ‘미분류’를 직접 입력하면 그 값이 우선 적용되어 자동 분류 규칙을 검사하지 않으므로, 해제할 때는 빈 문자열을 사용합니다.</p>
+
+<h3>STEP 3. 자동 분류 규칙 정리하기</h3>
+
+<p>직접 입력한 분류를 정리했더라도 자동 분류 규칙이 남아 있다면 삭제할 분류가 다시 표시될 수 있습니다. 따라서 규칙의 조건이 아니라 <strong>분류 결과</strong>를 확인하여 삭제할 분류와 일치하는 규칙을 제외합니다.</p>
+
+```python
+    remaining_rules = []
+    for rule in rules:
+        if rule["category"] != category:
+            remaining_rules.append(rule)
+
+    rules[:] = remaining_rules
+```
+
+<p>삭제 대상이 아닌 규칙만 앞에서부터 새 리스트에 담으면 삭제할 규칙이 여러 개 있어도 모두 제외할 수 있고, 나머지 규칙의 순서도 유지됩니다. 반복문에서 순회 중인 리스트의 항목을 직접 삭제하면 다음 항목이 앞으로 이동하여 일부 규칙을 검사하지 못할 수 있습니다.</p>
+
+<p>새 리스트에 남길 규칙을 모은 뒤에는 기존 <code>rules</code> 리스트의 내용을 교체해야 합니다. <code>[:]</code>는 리스트의 전체 범위를 나타내며, 이 범위에 다른 리스트를 대입하는 방법을 슬라이싱 대입이라고 합니다.</p>
+
+<table align="center">
+  <thead>
+    <tr><th align="center">작성 방법</th><th align="left">함수 내부에서 일어나는 일</th><th align="center">호출한 쪽의 리스트</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>rules = remaining_rules</code></td><td align="left">매개변수 <code>rules</code>가 새 리스트를 가리킴</td><td align="center">변경되지 않음</td></tr>
+    <tr><td align="center"><code>rules[:] = remaining_rules</code></td><td align="left">기존 리스트의 내용을 교체함</td><td align="center">변경됨</td></tr>
+  </tbody>
+</table>
+
+<p>이번 함수는 변경된 규칙을 별도로 반환하지 않고 전달받은 리스트를 수정하는 방식이므로 <code>rules[:] = remaining_rules</code>를 사용합니다.</p>
+
+<h3>STEP 4. 분류 목록에서 항목 삭제하기</h3>
+
+<p>장비 기록과 자동 분류 규칙의 연결을 모두 정리했으므로 이제 분류 목록에서 해당 항목을 제거합니다.</p>
+
+```python
+    categories.remove(category)
+```
+
+<p><code>remove()</code>는 리스트에서 지정한 값과 일치하는 첫 번째 항목을 삭제하는 메서드입니다. 존재하지 않는 값을 전달하면 오류가 발생하지만, STEP 1에서 분류의 존재 여부를 확인했습니다. 이 예제에서는 분류명이 중복되지 않는다고 가정합니다.</p>
+
+<h3 id="reclassify">STEP 5. 남은 규칙으로 다시 분류하기</h3>
+
+<p>분류 삭제가 끝나면 각 장비의 분류 결과를 다시 계산합니다. Week 11의 <a href="../../../../Lecture/Week-11/Category_Integration.md">Category Integration (LAB 11.2)</a>에서 직접 입력한 분류를 해제하고 남은 규칙을 적용했던 것과 같은 원리입니다.</p>
+
+```python
+def classify_equipment(item, rules):
+    if item["manual_category"]:
+        return item["manual_category"]
+```
+
+<p><code>classify_equipment()</code>의 첫 부분에서 직접 입력한 분류가 있는지 검사합니다. 값이 비어 있다면 학습자료 05에서 배운 것처럼 자동 분류 규칙을 순서대로 검사하고 처음 일치한 규칙의 결과를 반환합니다. 일치하는 규칙이 없으면 ‘미분류’를 반환합니다.</p>
+
+<p>분류 결과를 장비 기록에 새로 입력하는 것이 아니라, 정리된 데이터를 이용해 다시 계산하는 방식입니다. 이제 앞에서 작성한 삭제 함수에 분류 함수와 출력 함수를 연결하여 삭제 전후를 비교해 봅니다.</p>
+
+<h2 id="example-code">4. 전체 예제 코드</h2>
+
+<p>아래 코드를 <code>category_cleanup.py</code>로 저장하고 실행해 보세요. 장비 정보, 분류 목록, 자동 분류 규칙과 단계별로 작성한 함수가 모두 포함되어 있어 별도의 파일 없이 실행할 수 있습니다.</p>
 
 ```python
 equipment = [
@@ -132,7 +226,7 @@ for item in equipment:
         print("E102 메모:", item["memo"])
 ```
 
-<p><strong>실행 결과</strong></p>
+<h2 id="example-result">5. 실행 결과 확인하기</h2>
 
 ```text
 [삭제 전]
@@ -150,67 +244,9 @@ E103 전기 장비
 E102 메모: 고정 나사 점검
 ```
 
-<p><code>E101</code>은 직접 입력한 분류를 해제했기 때문에, <code>E102</code>는 기존에 적용되던 규칙이 제거되었기 때문에 ‘촬영 장비’로 표시됩니다. 두 장비의 분류 결과는 같지만, 정리해야 할 정보는 서로 다릅니다.</p>
+<p><code>E101</code>은 직접 입력한 분류가 해제되고, <code>E102</code>는 기존에 적용되던 규칙이 제거되어 두 장비 모두 종류 규칙에 따라 ‘촬영 장비’로 표시됩니다. <code>E103</code>은 삭제 대상과 연결되어 있지 않으므로 기존 분류를 유지합니다.</p>
 
-<h2 id="key-code">4. 핵심 코드 이해하기</h2>
-
-<h3>삭제할 수 있는 분류인지 먼저 확인하기</h3>
-
-```python
-if category == "미분류" or category not in categories:
-    return
-```
-
-<p>‘미분류’는 어느 자동 분류 규칙에도 일치하지 않을 때 사용하는 기본 항목입니다. 이 항목이나 목록에 없는 분류명을 전달받으면 <code>return</code>으로 함수를 바로 종료합니다. 확인하는 코드를 데이터 변경보다 앞에 두어야 삭제할 수 없는 분류명을 전달했을 때 기존 기록과 규칙이 모두 유지됩니다.</p>
-
-<p><code>categories.remove(category)</code>는 목록에서 일치하는 항목을 제거하는 메서드입니다. 목록에 없는 값을 전달하면 오류가 발생하므로 위 조건에서 존재 여부를 먼저 확인합니다.</p>
-
-<h3>직접 입력한 분류만 변경하기</h3>
-
-```python
-for item in equipment:
-    if item["manual_category"] == category:
-        item["manual_category"] = ""
-```
-
-<p><code>equipment</code>의 각 항목은 장비 정보를 담은 딕셔너리입니다. 반복문에서 해당 딕셔너리의 값을 수정하면 원래 장비 기록에도 변경 사항이 반영됩니다.</p>
-
-<p>분류명이 일치하는 장비의 <code>manual_category</code>만 빈 문자열로 바꿉니다. 빈 문자열은 직접 입력한 분류가 없다는 뜻이므로 <code>classify_equipment()</code>는 자동 분류 규칙을 검사합니다. '미분류'를 직접 입력하면 그 값이 우선 적용되어 남아 있는 규칙을 검사하지 않으므로 주의합니다.</p>
-
-<h3>남길 규칙을 순서대로 모으기</h3>
-
-```python
-remaining_rules = []
-for rule in rules:
-    if rule["category"] != category:
-        remaining_rules.append(rule)
-```
-
-<p>삭제하려는 분류를 결과로 하는 규칙만 제외하고 나머지는 새 리스트에 차례대로 추가합니다. 같은 분류를 결과로 하는 규칙이 여러 개 있어도 모두 제외되며, 남은 규칙 사이의 순서는 바뀌지 않습니다.</p>
-
-<p>반복문으로 <code>rules</code>를 순회하면서 그 리스트에서 바로 항목을 삭제하면 뒤의 항목이 앞으로 이동해 일부 규칙을 검사하지 못할 수 있습니다. 순회와 삭제를 분리하기 위해 남겨야 할 규칙을 먼저 모읍니다.</p>
-
-<h3>기존 리스트의 내용을 변경하기</h3>
-
-```python
-rules[:] = remaining_rules
-```
-
-<p>함수는 호출할 때 전달받은 리스트를 직접 변경해야 합니다. <code>[:]</code>는 리스트의 전체 범위를 나타냅니다. 이 범위에 새 리스트를 대입하면 기존 리스트의 내용 전체가 교체됩니다.</p>
-
-<table align="center">
-  <thead>
-    <tr><th align="center">작성 방법</th><th align="left">함수 내부에서 일어나는 일</th><th align="center">호출한 쪽의 리스트</th></tr>
-  </thead>
-  <tbody>
-    <tr><td align="center"><code>rules = remaining_rules</code></td><td align="left">매개변수 <code>rules</code>가 새 리스트를 가리킴</td><td align="center">변경되지 않음</td></tr>
-    <tr><td align="center"><code>rules[:] = remaining_rules</code></td><td align="left">기존 리스트의 내용을 교체함</td><td align="center">변경됨</td></tr>
-  </tbody>
-</table>
-
-<p>이처럼 슬라이싱 대입을 사용하면 함수를 호출한 쪽에서도 정리된 규칙 목록을 그대로 사용할 수 있습니다. 마지막으로 <code>categories.remove(category)</code>를 실행하여 분류 목록의 항목을 제거합니다.</p>
-
-<p>예제의 분류 결과는 따로 저장하지 않고 <code>classify_equipment()</code>를 호출할 때마다 계산합니다. 분류 목록과 연결 정보가 정리되면 기존 메모나 종류를 변경하지 않고도 새로운 결과를 얻을 수 있습니다.</p>
+<p>분류 결과뿐 아니라 분류 목록에서 ‘점검 대기’가 제거되었는지, 남은 규칙의 순서와 <code>E102</code>의 메모가 유지되는지 확인합니다. 삭제 함수에 ‘미분류’ 또는 목록에 없는 분류명을 전달하여 실행했을 때는 어떤 데이터도 변경되지 않아야 합니다.</p>
 
 <h2 id="check">확인 문제</h2>
 
@@ -234,7 +270,6 @@ rules[:] = remaining_rules
 <p><strong>정답 및 해설</strong><br>두 개 이상의 규칙에 해당하는 장비의 분류 결과가 달라질 수 있습니다. 처음 일치한 규칙을 적용하므로 삭제 대상과 관계없는 규칙의 순서는 그대로 유지해야 합니다.</p>
 
 </details>
-
 
 <details>
 <summary>04. 함수 안에서 <code>rules[:] = remaining_rules</code> 대신 <code>rules = remaining_rules</code>를 사용하면 어떤 문제가 생길까요?</summary>
