@@ -4,18 +4,64 @@
 
 ---
 
-<p>동아리에서 임시로 쓰던 ‘점검 대기’ 분류를 없애기로 했습니다. 담당자는 방송실 삼각대의 분류에 ‘점검 대기’를 직접 입력했습니다. 강당 삼각대는 메모에 ‘점검’이 포함되어 자동 분류 규칙에 따라 같은 분류로 표시됩니다.</p>
+<h2 id="problem">문제 설명</h2>
 
-<p>이번 예제에서는 메모에 <strong>‘점검’이 포함되면 ‘점검 대기’</strong>, 종류가 <strong>‘촬영’이면 ‘촬영 장비’</strong>, <strong>‘전기’이면 ‘전기 장비’</strong>로 분류합니다. 메모 규칙을 종류 규칙보다 먼저 검사합니다.</p>
+<p>동아리에서는 임시로 사용하던 ‘점검 대기’ 분류를 삭제하기로 했습니다. 방송실 삼각대에는 이 분류가 직접 입력되어 있으며, 강당 삼각대는 메모에 ‘점검’이 포함되어 자동 분류 규칙에 따라 같은 분류로 표시됩니다.</p>
+
+<h3>장비 목록</h3>
 
 <table align="center">
   <thead>
-    <tr><th align="center">관리 번호</th><th align="left">장비</th><th align="left">삭제 전 분류 근거</th><th align="left">삭제 후 분류 결과</th></tr>
+    <tr><th align="center">관리 번호</th><th align="left">장비</th><th align="left">종류</th><th align="left">메모</th><th align="left">직접 입력한 분류</th></tr>
   </thead>
   <tbody>
-    <tr><td align="center"><code>E101</code></td><td align="left">방송실 삼각대</td><td align="left">‘점검 대기’를 직접 입력</td><td align="left">직접 입력한 분류를 지우고 종류 규칙에 따라 <strong>촬영 장비</strong>로 분류</td></tr>
-    <tr><td align="center"><code>E102</code></td><td align="left">강당 삼각대</td><td align="left">메모에 ‘점검’이 포함되어 자동 분류</td><td align="left">‘점검 대기’를 결과로 하는 규칙을 제거하고 종류 규칙에 따라 <strong>촬영 장비</strong>로 분류</td></tr>
-    <tr><td align="center"><code>E103</code></td><td align="left">동아리실 연장선</td><td align="left">전기 장비 규칙으로 분류</td><td align="left"><strong>전기 장비</strong> 유지</td></tr>
+    <tr><td align="center"><code>E101</code></td><td>방송실 삼각대</td><td>촬영</td><td>없음</td><td>점검 대기</td></tr>
+    <tr><td align="center"><code>E102</code></td><td>강당 삼각대</td><td>촬영</td><td>고정 나사 점검</td><td>없음</td></tr>
+    <tr><td align="center"><code>E103</code></td><td>동아리실 연장선</td><td>전기</td><td>없음</td><td>없음</td></tr>
+  </tbody>
+</table>
+
+<h3>분류 목록 및 자동 분류 규칙</h3>
+
+<p>분류 목록은 ‘점검 대기’, ‘촬영 장비’, ‘전기 장비’, ‘미분류’로 구성합니다. 학습자료 05에서 사용한 규칙에 전기 장비에 관한 규칙을 추가합니다.</p>
+
+<table align="center">
+  <thead>
+    <tr><th align="center">순서</th><th align="left">조건</th><th align="left">분류 결과</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">1</td><td>메모에 ‘점검’이 포함된 경우</td><td>점검 대기</td></tr>
+    <tr><td align="center">2</td><td>종류가 ‘촬영’과 일치하는 경우</td><td>촬영 장비</td></tr>
+    <tr><td align="center">3</td><td>종류가 ‘전기’와 일치하는 경우</td><td>전기 장비</td></tr>
+  </tbody>
+</table>
+
+<p>직접 입력한 분류가 있다면 그 값을 우선 적용하고, 없다면 자동 분류 규칙을 순서대로 검사합니다. 어느 규칙의 조건도 만족하지 않으면 ‘미분류’로 표시합니다. 표에서 ‘없음’으로 표시한 값은 코드에서 빈 문자열로 표현합니다.</p>
+
+<p>삭제할 분류명과 분류 목록, 장비 목록, 자동 분류 규칙 목록을 전달받아 삭제 대상 분류와 연결된 정보를 정리하는 <code>remove_category(category, categories, equipment, rules)</code> 함수를 구현하시오.</p>
+
+<h3>처리 조건</h3>
+
+<ol>
+  <li>삭제할 분류가 ‘미분류’이거나 분류 목록에 없다면 아무 데이터도 변경하지 않는다.</li>
+  <li>직접 입력한 분류가 삭제 대상과 일치하면 해당 값만 빈 문자열로 바꾼다.</li>
+  <li>분류 결과가 삭제 대상과 일치하는 자동 분류 규칙을 모두 제거한다. 남은 규칙의 순서는 유지한다.</li>
+  <li>분류 목록에서 삭제할 항목을 제거한다. 관리 번호, 장비명, 종류, 메모는 유지한다.</li>
+  <li>함수 호출이 끝난 뒤에도 변경 사항이 유지되도록 전달받은 데이터를 직접 수정한다.</li>
+</ol>
+
+<h3>예상 결과</h3>
+
+<p>‘점검 대기’를 삭제한 뒤 남은 규칙을 이용하여 다시 분류하면 다음과 같은 결과가 나타납니다.</p>
+
+<table align="center">
+  <thead>
+    <tr><th align="center">관리 번호</th><th align="left">삭제 전 분류 및 근거</th><th align="left">삭제 후 분류 결과</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>E101</code></td><td>점검 대기 · 직접 입력</td><td>촬영 장비</td></tr>
+    <tr><td align="center"><code>E102</code></td><td>점검 대기 · 메모 규칙</td><td>촬영 장비</td></tr>
+    <tr><td align="center"><code>E103</code></td><td>전기 장비 · 종류 규칙</td><td>전기 장비</td></tr>
   </tbody>
 </table>
 
@@ -23,7 +69,7 @@
 
 <p>화면에서 <code>E101</code>과 <code>E102</code>는 모두 ‘점검 대기’로 표시됩니다. 하지만 <code>E101</code>에는 담당자가 분류를 직접 입력했고, <code>E102</code>에는 메모를 검사하는 자동 분류 규칙이 적용되었습니다.</p>
 
-<p>분류 목록에서 ‘점검 대기’라는 이름만 지우면 직접 입력한 분류와 자동 분류 규칙에는 여전히 해당 이름이 남습니다. 따라서 분류를 삭제하려면 그 이름이 사용되는 세 곳을 함께 살펴야 합니다.</p>
+<p>분류 목록에서 ‘점검 대기’라는 이름만 지우면 직접 입력한 분류와 자동 분류 규칙에는 여전히 해당 이름이 남습니다. 따라서 분류를 삭제하려면 분류 목록, 장비별로 직접 입력한 분류, 자동 분류 규칙을 함께 살펴야 합니다.</p>
 
 <h2 id="remove-links">2. 해결 방법 설계하기</h2>
 
@@ -34,7 +80,7 @@
     <tr><th align="center">관리할 데이터</th><th align="left">변경할 정보</th><th align="left">유지할 정보</th></tr>
   </thead>
   <tbody>
-    <tr><td align="center">장비 기록<br><code>equipment</code></td><td align="left">삭제 대상과 일치하는 직접 입력 값(<code>manual_category</code>)</td><td align="left">관리 번호, 장비명, 종류, 메모, 그 밖의 직접 입력 값</td></tr>
+    <tr><td align="center">장비 기록<br><code>equipment</code></td><td align="left">삭제 대상과 일치하는 직접 입력한 분류(<code>manual_category</code>)</td><td align="left">관리 번호, 장비명, 종류, 메모, 그 밖의 직접 입력 값</td></tr>
     <tr><td align="center">자동 분류 규칙<br><code>rules</code></td><td align="left">분류 결과(<code>category</code>)가 삭제 대상과 일치하는 규칙</td><td align="left">나머지 규칙과 기존 순서</td></tr>
     <tr><td align="center">분류 목록<br><code>categories</code></td><td align="left">삭제할 분류 항목</td><td align="left">나머지 분류 항목과 ‘미분류’</td></tr>
   </tbody>
@@ -46,7 +92,7 @@
   </picture>
 </p>
 
-<p>삭제할 분류가 목록에 있는지, 삭제를 허용하는 항목인지 먼저 확인합니다. 삭제할 수 있는 분류라면 연결된 정보를 정리한 뒤 목록에서 해당 항목을 제거하고, 남은 규칙으로 분류 결과를 다시 계산합니다.</p>
+<p>삭제할 수 없는 항목을 수정하지 않도록 먼저 분류의 존재 여부를 확인합니다. 삭제할 수 있는 분류라면 연결된 정보를 정리한 뒤 목록에서 해당 항목을 제거하고, 남은 규칙으로 분류 결과를 다시 계산합니다.</p>
 
 <ol>
   <li><strong>삭제 가능 여부 확인</strong> — 목록에 없는 분류이거나 ‘미분류’라면 아무 데이터도 변경하지 않습니다.</li>
@@ -64,7 +110,7 @@
 
 <h3>STEP 1. 삭제 가능 여부 확인하기</h3>
 
-<p>‘미분류’는 직접 입력한 분류가 없고 어떤 자동 분류 규칙에도 일치하지 않을 때 표시하는 기본 결과입니다. 이 항목이나 분류 목록에 존재하지 않는 항목은 삭제하지 않도록 합니다.</p>
+<p>‘미분류’는 직접 입력한 분류가 없고 어느 자동 분류 규칙의 조건도 만족하지 않을 때 표시하는 기본 결과입니다. 이 항목이나 분류 목록에 존재하지 않는 항목은 삭제하지 않도록 합니다.</p>
 
 ```python
 def remove_category(category, categories, equipment, rules):
@@ -137,7 +183,7 @@ def classify_equipment(item, rules):
         return item["manual_category"]
 ```
 
-<p><code>classify_equipment()</code>의 첫 부분에서 직접 입력한 분류가 있는지 검사합니다. 값이 비어 있다면 학습자료 05에서 배운 것처럼 자동 분류 규칙을 순서대로 검사하고 처음 일치한 규칙의 결과를 반환합니다. 일치하는 규칙이 없으면 ‘미분류’를 반환합니다.</p>
+<p><code>classify_equipment()</code>의 첫 부분에서 직접 입력한 분류가 있는지 검사합니다. 값이 비어 있다면 학습자료 05에서 배운 것처럼 자동 분류 규칙을 순서대로 검사하고 조건을 만족하는 첫 번째 규칙의 분류 결과를 반환합니다. 어느 규칙의 조건도 만족하지 않으면 ‘미분류’를 반환합니다.</p>
 
 <p>분류 결과를 장비 기록에 새로 입력하는 것이 아니라, 정리된 데이터를 이용해 다시 계산하는 방식입니다. 이제 앞에서 작성한 삭제 함수에 분류 함수와 출력 함수를 연결하여 삭제 전후를 비교해 봅니다.</p>
 
@@ -267,7 +313,7 @@ E102 메모: 고정 나사 점검
 <details>
 <summary>03. 남은 규칙의 순서까지 바꾸면 어떤 일이 생길 수 있을까요?</summary>
 
-<p><strong>정답 및 해설</strong><br>두 개 이상의 규칙에 해당하는 장비의 분류 결과가 달라질 수 있습니다. 처음 일치한 규칙을 적용하므로 삭제 대상과 관계없는 규칙의 순서는 그대로 유지해야 합니다.</p>
+<p><strong>정답 및 해설</strong><br>두 개 이상의 규칙의 조건을 만족하는 장비의 분류 결과가 달라질 수 있습니다. 조건을 만족하는 첫 번째 규칙을 적용하므로 삭제 대상과 관계없는 규칙의 순서는 그대로 유지해야 합니다.</p>
 
 </details>
 
